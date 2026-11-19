@@ -1,0 +1,20 @@
+/* Esqueleto gris con «Cargando…» (estados transversales, docs/ux.md §2). */
+.loading {
+  display: grid;
+  gap: var(--esp-4);
+  max-width: var(--ancho-lectura);
+}
+
+.bar {
+  height: var(--esp-6);
+  border-radius: var(--radio-chico);
+  background: var(--color-deshabilitado-fondo);
+}
+
+.barShort {
+  width: 60%;
+}
+
+.text {
+  color: var(--color-texto-suave);
+}

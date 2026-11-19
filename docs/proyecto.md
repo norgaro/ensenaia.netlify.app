@@ -48,7 +48,7 @@
 | Navegación | **React Router** | Estándar, liviano, URLs claras por pantalla (`/`, `/introduccion`, `/laboratorios/:id`). |
 | Estilos | **CSS Modules + variables CSS** | Sin dependencias pesadas; fácil de mantener un sistema de diseño simple y accesible. |
 | Contenido | **Archivos JSON/Markdown en el repositorio** (`content/`) | Agregar un laboratorio = agregar un archivo. Sin base de datos ni costos en el MVP. Validado con un esquema (Zod). |
-| Videos | **Archivos MP4 locales** en `public/videos/` (alternativa: YouTube "no listado") | Lo más simple para probar en tu PC. Si los videos pesan mucho o se publica en internet, se pasa a YouTube no listado. → *D-03* |
+| Videos | ~~Archivos MP4 locales~~ → **YouTube Shorts incrustados** (actualizado 2026-11-19, D-03 rev.) | Los videos del PO ya están en YouTube; la app los muestra con el reproductor de YouTube y detecta cuándo terminan. Requiere conexión a internet. |
 | Progreso | **localStorage del navegador** | No requiere cuentas ni servidor. Limitación: el progreso queda en ese navegador/dispositivo. |
 | Certificado | **jsPDF** (generación en el navegador) | El PDF se arma en la PC del usuario, sin servidor. Incluye nombre, nivel, fecha y código único. |
 | Tests | **Vitest + React Testing Library** (unitarios) y **Playwright** (punta a punta en navegador) | Equivalentes web de Jest/RNTL y Maestro; Playwright prueba la app real en Chrome/Edge y saca capturas para la documentación. |

@@ -1,0 +1,57 @@
+# Release y ejecución — EnseñaIA
+
+Última actualización: Sprint 1. Responsable: DevOps/Release.
+
+## Cómo ejecutar la app (persona no técnica)
+1. Abrir la carpeta del proyecto.
+2. Hacer doble clic en **`iniciar_app.bat`**.
+3. Esperar unos segundos: se abre sola en el navegador, en `http://localhost:4173`.
+4. Para cerrarla: **cerrar la ventana negra**.
+
+## Qué hace `iniciar_app.bat`
+1. Verifica que Node.js esté instalado (si no, explica qué hacer).
+2. Si falta la carpeta `node_modules`, ejecuta `npm install` (la primera vez, necesita internet).
+3. Ejecuta `npm run build`: valida el contenido, revisa los tipos y compila la app en `dist/`.
+4. Si el puerto 4173 ya está ocupado, avisa y se detiene.
+5. Sirve la app con `npm run preview` (puerto fijo 4173, `--strictPort`) y abre el navegador predeterminado cuando el servidor responde.
+
+Ante cualquier error muestra un mensaje en español y deja la ventana abierta (`pause`). Usa `chcp 65001` y comillas, por lo que funciona con la «ñ» en la ruta.
+
+Para pruebas automáticas: definir la variable `ENSENAIA_SIN_NAVEGADOR=1` evita que se abra el navegador.
+
+## Requisitos
+- Windows con Node.js >= 22.18 (instalado: v26.13.1). Descarga: https://nodejs.org
+- Internet solo para la primera instalación y para ver los videos de YouTube.
+- Navegador: Chrome o Edge.
+
+## Scripts de `package.json`
+| Script | Uso |
+|---|---|
+| `npm run dev` | Desarrollo con recarga en vivo |
+| `npm run build` | Valida contenido + tipos + compila a `dist/` |
+| `npm run preview` | Sirve `dist/` (lo usa el .bat) |
+| `npm run lint` | ESLint sin advertencias |
+| `npm test` | Valida contenido + tests unitarios (Vitest) |
+| `npm run test:e2e` / `test:a11y` | Playwright / accesibilidad (axe) |
+| `npm run check` | Contenido + tipos + lint + unitarios |
+| `npm run validate:content` | Solo valida `content/` |
+
+## Problemas comunes
+| Síntoma | Causa y solución |
+|---|---|
+| «No se encontró Node.js» | Instalar la versión LTS desde nodejs.org y reiniciar la PC. |
+| Falla la instalación | Revisar internet y reintentar. Si persiste, borrar `node_modules` y repetir. |
+| «La aplicación no se pudo preparar» | Error de contenido o de código; mostrar el mensaje a quien mantiene el proyecto. |
+| «El puerto 4173 ya está en uso» | La app ya está abierta en otra ventana negra: cerrarla, o abrir `http://localhost:4173`. |
+| Tras actualizar dependencias falla | Borrar `node_modules` para que el .bat reinstale. |
+| El navegador no se abrió | Abrir a mano `http://localhost:4173`. |
+| Videos no se ven | Falta internet (los videos son de YouTube); la app permite continuar con «Ya lo vi». |
+
+## Prueba real (Sprint 1)
+Ejecutado `iniciar_app.bat`: verificó Node, build correcto, servidor respondió HTTP 200 en `/` y en `/laboratorios` (reescritura SPA); con el puerto ocupado mostró el aviso y pausó; al terminar se detuvo el proceso. No se probó la apertura automática del navegador (se desactivó con la variable) ni una instalación desde cero.
+
+## Variables de entorno
+Ninguna en el MVP.
+
+## Publicación (Netlify) y CI
+Pendiente: no configurado. Requiere aprobación explícita del PO (HU-14). Se necesitará `netlify.toml` con la regla `/* /index.html 200`. No se publicó nada ni se hizo push.

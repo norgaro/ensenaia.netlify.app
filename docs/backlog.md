@@ -10,9 +10,9 @@
 
 | Orden | ID | Historia | Épica | Prioridad | Sprint | Estado |
 |---|---|---|---|---|---|---|
-| 1 | HU-01 | Pantalla de bienvenida | E1 Inicio | Must | 1 | Pendiente |
-| 2 | HU-03 | Navegación simple y volver al inicio | E1 Inicio | Must | 1 | Pendiente |
-| 3 | HU-02 | Introducción a la IA | E1 Inicio | Must | 1 | Pendiente |
+| 1 | HU-01 | Pantalla de bienvenida | E1 Inicio | Must | 1 | Hecho (S1) |
+| 2 | HU-03 | Navegación simple y volver al inicio | E1 Inicio | Must | 1 | Hecho (S1) |
+| 3 | HU-02 | Introducción a la IA | E1 Inicio | Must | 1 | Hecho (S1) |
 | 4 | HU-04 | Catálogo de laboratorios por nivel | E2 Laboratorios | Must | 2 | Pendiente |
 | 5 | HU-05 | Ver el video del laboratorio | E2 Laboratorios | Must | 2 | Pendiente |
 | 6 | HU-06 | Guardar mi progreso | E2 Laboratorios | Must | 2 | Pendiente |
@@ -36,29 +36,46 @@
 ### HU-01 · Pantalla de bienvenida — *Must*
 **Como** persona sin conocimientos técnicos, **quiero** ver al abrir la app un saludo y una explicación breve de qué voy a aprender, **para** sentirme en confianza y saber por dónde empezar.
 
-- **HU-01-CA1** Dado que abro la app, cuando carga, entonces veo un saludo, el nombre de la app y una descripción breve.
+*Pantalla P1, ruta `/`. Textos desde `content/` (bienvenida, interfaz).*
+
+- **HU-01-CA1** Dado que abro la app (`/`), cuando carga, entonces veo un saludo, el nombre de la app y una descripción breve.
 - **HU-01-CA2** La descripción tiene **como máximo 1000 palabras** (verificado por un test automático que cuenta las palabras).
-- **HU-01-CA3** Veo dos opciones grandes y claras: **"Introducción a la IA"** y **"Laboratorios de capacitación"**.
-- **HU-01-CA4** Al tocar cada opción, voy a la pantalla correspondiente.
+- **HU-01-CA3** Veo dos opciones grandes y claras (tarjetas-enlace): **"Introducción a la IA"** y **"Laboratorios de capacitación"**, ubicadas arriba de la descripción larga, visibles sin desplazarse en un celular de 375 × 667 px (refinado S1).
+- **HU-01-CA4** Al tocar «Introducción a la IA» voy a `/introduccion/1`; al tocar «Laboratorios de capacitación» voy a `/laboratorios`.
 - **HU-01-CA5** El texto no usa términos técnicos sin explicar (revisión del Contenidista).
-- **HU-01-CA6** La pantalla se ve bien en PC y en celular (ancho 375 px) sin desplazamiento horizontal.
+- **HU-01-CA6** La pantalla se ve bien en PC y en celular (anchos 320, 375, 768 y 1280 px) sin desplazamiento horizontal.
+- **HU-01-CA7** (refinado S1) Mientras carga el contenido se ve un esqueleto con «Cargando…»; si el contenido falla se ve un aviso con «Probar de nuevo» y los nombres de las dos opciones siguen disponibles.
+- **HU-01-CA8** (refinado S1) El pie de página muestra «EnseñaIA · Aprendé inteligencia artificial paso a paso.» (D-11).
 
 ### HU-02 · Introducción a la IA — *Must*
 **Como** principiante, **quiero** leer una introducción simple a la IA dividida en partes cortas, **para** entender los conceptos básicos antes de hacer los laboratorios.
 
-- **HU-02-CA1** Dado que elijo "Introducción a la IA", entonces veo el contenido dividido en secciones cortas (por ejemplo: qué es la IA, ejemplos cotidianos, qué puede y qué no puede hacer, cómo usarla de forma responsable).
-- **HU-02-CA2** Puedo avanzar y retroceder entre secciones y veo en qué sección estoy (ej.: "2 de 5").
-- **HU-02-CA3** Al terminar la última sección, veo un botón **"Ir a los laboratorios"**.
-- **HU-02-CA4** Cada sección se lee en menos de 3 minutos.
-- **HU-02-CA5** El contenido se carga desde un archivo de contenido (se puede corregir el texto sin tocar código).
+*Pantalla P2, rutas `/introduccion` (redirige a `/introduccion/1`) y `/introduccion/:seccion`.*
+
+- **HU-02-CA1** Dado que elijo "Introducción a la IA", entonces veo el contenido dividido en **5 secciones** cortas, una por pantalla (qué es la IA, ejemplos cotidianos, cómo pedirle algo, qué puede y qué no puede hacer, usarla con cuidado; la última cierra presentando los 3 laboratorios), cada una en su dirección `/introduccion/1` a `/introduccion/5`.
+- **HU-02-CA2** Puedo avanzar y retroceder entre secciones con «Anterior» / «Siguiente» y veo en qué sección estoy (texto "Sección 2 de 5" y barra de progreso). En la sección 1 no se muestra «Anterior». En escritorio (≥ 1024 px) además hay un índice lateral para saltar a cualquier sección (refinado S1).
+- **HU-02-CA3** En la última sección (5 de 5), el botón principal es **"Ir a los laboratorios"** y lleva a `/laboratorios`.
+- **HU-02-CA4** Cada sección se lee en menos de 3 minutos (máx. ~450 palabras; test automático que cuenta palabras por sección).
+- **HU-02-CA5** El contenido se carga desde un archivo de contenido (`content/introduccion.json`; se puede corregir el texto sin tocar código) y se valida con Zod.
+- **HU-02-CA6** (refinado S1) Al cambiar de sección la vista vuelve arriba, el título recibe el foco, cambia el título de la pestaña y se anuncia «Sección N de 5» a lectores de pantalla.
+- **HU-02-CA7** (refinado S1) Una sección inexistente (`/introduccion/9`, `/introduccion/abc`, `/introduccion/0`) muestra la página no encontrada (variante «sección»).
+- **HU-02-CA8** (refinado S1) Estados de carga («Cargando…») y de error de contenido («Probar de nuevo» + «Volver al inicio»).
+- **HU-02-CA9** (refinado S1) El consejo sobre pedir permiso al usar fotos de otras personas figura en la sección 5 «Usarla con cuidado» (D-12).
 
 ### HU-03 · Navegación simple y volver al inicio — *Must*
 **Como** usuario, **quiero** poder volver siempre al inicio o a la pantalla anterior, **para** no perderme dentro de la app.
 
-- **HU-03-CA1** En todas las pantallas hay una forma visible de volver al inicio.
-- **HU-03-CA2** El botón "atrás" del navegador funciona como se espera.
-- **HU-03-CA3** Si ingreso una dirección inexistente, veo un mensaje amable y un botón para volver al inicio.
-- **HU-03-CA4** Se puede navegar con teclado (Tab / Enter) y el foco se ve.
+*Pantallas P8 (no encontrada) y P9 (error inesperado), navegación y estados transversales.*
+
+- **HU-03-CA1** En todas las pantallas hay una forma visible de volver al inicio: el nombre de la app (enlace a `/`) y la pestaña «Inicio», en barra **inferior en celular (< 768 px)** y **superior en escritorio (≥ 768 px)**.
+- **HU-03-CA2** El botón "atrás" del navegador funciona como se espera: cada pantalla y cada sección de la introducción es una entrada del historial; `/introduccion` redirige sin dejar entrada extra.
+- **HU-03-CA3** Si ingreso una dirección inexistente (ej. `/hola`), veo la página «No encontramos esta página» con mensaje amable, botón «Ir al inicio» y botón «Ver los laboratorios».
+- **HU-03-CA4** Se puede navegar con teclado (Tab / Enter) en el orden: «Saltar al contenido» → navegación → contenido → pie; el foco se ve siempre.
+- **HU-03-CA5** (refinado S1) «Laboratorios» (`/laboratorios`) muestra el aviso «Próximamente» con botones «Leer la introducción» y «Volver al inicio».
+- **HU-03-CA6** (refinado S1) Ante un error inesperado de la app se ve la pantalla «Algo no salió bien» con «Volver al inicio» y «Probar de nuevo», sin detalles técnicos.
+- **HU-03-CA7** (refinado S1) Sin conexión, se ve una franja arriba del contenido («Sin conexión a internet…») que desaparece sola al volver la conexión; la app sigue usable.
+- **HU-03-CA8** (refinado S1) Todas las pantallas muestran el pie de página de D-11 y la pestaña de la pantalla actual está marcada (`aria-current="page"`).
+- **HU-03-CA9** (refinado S1) Al cambiar de pantalla, la vista vuelve arriba, el título (`h1`) recibe el foco y cambia el título de la pestaña del navegador.
 
 ## E2 — Laboratorios
 

@@ -1,0 +1,26 @@
+/* Marco de página (docs/ux.md §4.1): saltar → cabecera con navegación → main → pie. */
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  /* En celular la navegación está fija abajo: se deja su espacio libre. */
+  padding-bottom: calc(var(--nav-inferior-alto) + env(safe-area-inset-bottom, 0px));
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--ancho-contenedor);
+  margin: 0 auto;
+  padding: var(--esp-4) var(--margen-lateral) var(--esp-7);
+}
+
+@media (min-width: 768px) {
+  .layout {
+    padding-bottom: 0;
+  }
+
+  .main {
+    padding-top: var(--esp-6);
+  }
+}

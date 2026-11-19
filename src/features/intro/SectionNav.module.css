@@ -1,0 +1,40 @@
+/* Celular: Anterior y Siguiente al 50 %; en la primera, Siguiente a todo el ancho;
+   en la última, «Ir a los laboratorios» a todo el ancho y Anterior debajo. */
+.nav {
+  display: grid;
+  gap: var(--esp-3);
+  max-width: var(--ancho-lectura);
+}
+
+.middle {
+  grid-template-columns: 1fr 1fr;
+}
+
+.middle .previous,
+.middle .primary {
+  min-width: 0;
+  padding-right: var(--esp-3);
+  padding-left: var(--esp-3);
+}
+
+/* Desde 768 px: ancho automático (mín. 160 px), a los extremos de la columna de lectura. */
+@media (min-width: 768px) {
+  .nav {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .nav .previous,
+  .nav .primary {
+    min-width: var(--boton-ancho-min-escritorio);
+  }
+
+  .first {
+    justify-content: flex-end;
+  }
+
+  /* Última sección: «Anterior» a la izquierda y el botón principal a la derecha. */
+  .last {
+    flex-direction: row-reverse;
+  }
+}

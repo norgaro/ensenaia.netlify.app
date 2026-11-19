@@ -1,0 +1,48 @@
+/* Botón primario y secundario (docs/ux.md §3.5). Sirve para <button> y para enlaces con aspecto de botón. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2);
+  width: 100%;
+  min-width: var(--boton-ancho-min);
+  min-height: var(--boton-alto);
+  padding: var(--esp-3) var(--esp-5);
+  border: 2px solid var(--color-primario);
+  border-radius: var(--radio);
+  font-family: inherit;
+  font-size: var(--texto-boton);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--transicion),
+    color var(--transicion);
+}
+
+.primary {
+  background: var(--color-primario);
+  color: var(--color-blanco);
+}
+
+.primary:hover {
+  background: var(--color-primario-hover);
+  border-color: var(--color-primario-hover);
+}
+
+.secondary {
+  background: var(--color-superficie);
+  color: var(--color-primario);
+}
+
+.secondary:hover {
+  background: var(--color-primario-suave);
+}
+
+@media (min-width: 768px) {
+  .button {
+    width: auto;
+  }
+}

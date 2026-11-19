@@ -1,0 +1,12 @@
+/* Enlace «Volver»: flecha + texto, subrayado, área táctil de 44 px. */
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: var(--tactil-min);
+  padding: var(--esp-2) 0;
+  color: var(--color-primario);
+  font-size: var(--texto-base);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

@@ -1,0 +1,65 @@
+{
+  "titulo": "¡Hola! Te damos la bienvenida a EnseñaIA",
+  "introCorta": "Acá vas a aprender a usar la inteligencia artificial paso a paso, a tu ritmo y sin palabras difíciles. ¿Por dónde querés empezar?",
+  "opciones": {
+    "introduccion": {
+      "titulo": "Introducción a la IA",
+      "apoyo": "Entendé qué es la IA y para qué sirve, en pocos minutos."
+    },
+    "laboratorios": {
+      "titulo": "Laboratorios de capacitación",
+      "apoyo": "Videos cortos y un examen para practicar lo que aprendiste."
+    }
+  },
+  "descripcion": [
+    {
+      "subtitulo": "Sobre EnseñaIA",
+      "cuerpo": [
+        {
+          "tipo": "parrafo",
+          "texto": "La inteligencia artificial (IA) ya está en el celular, en la computadora y en muchas aplicaciones que usás todos los días. EnseñaIA te ayuda a conocerla de a poco, sin apuro y sin palabras difíciles."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "No necesitás saber de computación ni crear una cuenta. Alcanza con tener ganas de aprender."
+        }
+      ]
+    },
+    {
+      "subtitulo": "Qué vas a encontrar",
+      "cuerpo": [
+        {
+          "tipo": "lista",
+          "items": [
+            "**Una introducción corta:** qué es la IA, para qué sirve y cómo usarla con cuidado.",
+            "**Laboratorios:** cada uno tiene un video de alrededor de un minuto y un examen corto para practicar lo que viste.",
+            "**Un certificado:** cuando aprobás todos los laboratorios de un nivel, podés descargarlo para guardarlo, imprimirlo o compartirlo."
+          ]
+        }
+      ]
+    },
+    {
+      "subtitulo": "Cómo funciona",
+      "cuerpo": [
+        {
+          "tipo": "pasos",
+          "items": [
+            "Si es tu primera vez, empezá por la introducción. Se lee en pocos minutos.",
+            "Después elegí un laboratorio y mirá el video completo.",
+            "Respondé el examen. Para aprobar tenés que acertar 7 de cada 10 respuestas (70 %).",
+            "Si no aprobás, no pasa nada: podés volver a ver el video e intentarlo las veces que quieras."
+          ]
+        }
+      ]
+    },
+    {
+      "subtitulo": "A tu ritmo",
+      "cuerpo": [
+        {
+          "tipo": "parrafo",
+          "texto": "No hay límite de tiempo ni apuro. Podés hacer una pausa y volver al inicio cuando quieras. Para ver los videos necesitás conexión a internet."
+        }
+      ]
+    }
+  ]
+}

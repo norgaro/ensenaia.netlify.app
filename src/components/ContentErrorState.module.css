@@ -1,0 +1,17 @@
+.state {
+  display: grid;
+  gap: var(--esp-5);
+  max-width: var(--ancho-lectura);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+}
+
+@media (min-width: 768px) {
+  .actions {
+    flex-direction: row;
+  }
+}

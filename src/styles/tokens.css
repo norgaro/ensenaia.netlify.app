@@ -1,0 +1,96 @@
+/* Variables de diseño (docs/ux.md §3). Único lugar con colores, tamaños y espaciados.
+   Los puntos de corte no pueden ser variables CSS en @media: se usan 768px (tablet) y 1024px (escritorio). */
+:root {
+  /* Paleta (§3.1) */
+  --color-fondo: #f8fafc;
+  --color-superficie: #ffffff;
+  --color-texto: #1f2937;
+  --color-texto-suave: #4b5563;
+  --color-primario: #1d4ed8;
+  --color-primario-hover: #1e3a8a;
+  --color-primario-suave: #dbeafe;
+  --color-borde: #6b7280;
+  --color-borde-suave: #d1d5db;
+  --color-borde-punteado: #9ca3af;
+  --color-exito: #166534;
+  --color-exito-fondo: #dcfce7;
+  --color-error: #b91c1c;
+  --color-error-fondo: #fee2e2;
+  --color-aviso: #92400e;
+  --color-aviso-fondo: #fef3c7;
+  --color-deshabilitado-fondo: #e5e7eb;
+  --color-bloqueado-fondo: #f3f4f6;
+  --color-blanco: #ffffff;
+
+  /* Tipografía (§3.2): fuente del sistema, sin descargas */
+  --fuente: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --texto-base: 1.125rem;
+  --texto-chico: 1rem;
+  --texto-h1: 1.75rem;
+  --texto-h2: 1.375rem;
+  --texto-h3: 1.25rem;
+  --texto-boton: 1.125rem;
+  --texto-nota: 3rem;
+  --interlineado-base: 1.6;
+  --interlineado-chico: 1.5;
+  --interlineado-titulo: 1.25;
+  --ancho-lectura: 40rem;
+
+  /* Espaciados (§3.3) */
+  --esp-1: 4px;
+  --esp-2: 8px;
+  --esp-3: 12px;
+  --esp-4: 16px;
+  --esp-5: 24px;
+  --esp-6: 32px;
+  --esp-7: 48px;
+  --esp-8: 64px;
+  --margen-lateral: var(--esp-4);
+  --ancho-contenedor: 1120px;
+
+  /* Forma y sombras */
+  --radio: 12px;
+  --radio-chico: 8px;
+  --radio-pastilla: 999px;
+  --sombra-tarjeta: 0 1px 3px rgba(31, 41, 55, 0.15);
+  --sombra-tarjeta-hover: 0 4px 12px rgba(31, 41, 55, 0.2);
+  --sombra-cabecera: 0 1px 0 var(--color-borde-suave);
+
+  /* Foco (§3.3) */
+  --foco-ancho: 3px;
+  --foco-separacion: 3px;
+
+  /* Tamaños de controles */
+  --tactil-min: 44px;
+  --boton-alto: 52px;
+  --boton-ancho-min: 120px;
+  --boton-ancho-min-escritorio: 160px;
+  --tarjeta-opcion-alto: 96px;
+  --icono: 24px;
+  --cabecera-alto: 56px;
+  --nav-inferior-alto: 64px;
+  --indicador-pestana: 4px;
+  --barra-alto: 12px;
+  --indice-ancho: 280px;
+  --borde-aviso: 6px;
+  --ilustracion-alto-celular: 48px; /* chica para que las 2 opciones de la bienvenida se vean sin desplazarse (375 × 667) */
+  --ilustracion-alto: 180px;
+
+  /* Movimiento */
+  --transicion: 150ms ease-out;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --texto-h1: 2.25rem;
+    --texto-h2: 1.75rem;
+    --margen-lateral: var(--esp-5);
+    --cabecera-alto: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transicion: 0ms;
+  }
+}

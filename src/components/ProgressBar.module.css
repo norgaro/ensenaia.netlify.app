@@ -1,0 +1,13 @@
+.track {
+  height: var(--barra-alto);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-pastilla);
+  background: var(--color-borde-suave);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: var(--color-primario);
+  transition: width var(--transicion);
+}

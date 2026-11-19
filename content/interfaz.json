@@ -1,0 +1,69 @@
+{
+  "comun": {
+    "nombreApp": "EnseñaIA",
+    "saltarAlContenido": "Saltar al contenido",
+    "nav": {
+      "etiqueta": "Principal",
+      "inicio": "Inicio",
+      "introduccion": "Introducción a la IA",
+      "introduccionCorto": "Introducción",
+      "laboratorios": "Laboratorios"
+    },
+    "volverAlInicio": "Volver al inicio",
+    "irAlInicio": "Ir al inicio",
+    "pie": "EnseñaIA · Aprendé inteligencia artificial paso a paso.",
+    "tituloPagina": {
+      "bienvenida": "Bienvenida — EnseñaIA",
+      "introduccion": "{tituloSeccion} — Introducción a la IA — EnseñaIA",
+      "laboratorios": "Laboratorios de capacitación — EnseñaIA",
+      "noEncontrada": "Página no encontrada — EnseñaIA",
+      "error": "Algo no salió bien — EnseñaIA"
+    }
+  },
+  "estado": {
+    "cargando": "Cargando…",
+    "errorContenido": {
+      "titulo": "No pudimos cargar esta página",
+      "texto": "Puede ser un problema momentáneo. Probá de nuevo en unos segundos.",
+      "botonReintentar": "Probar de nuevo",
+      "botonInicio": "Ir al inicio"
+    },
+    "sinConexion": "No hay conexión a internet. Podés seguir leyendo, pero los videos necesitan internet para verse.",
+    "conexionRecuperada": "Volvió la conexión a internet."
+  },
+  "laboratorios": {
+    "titulo": "Laboratorios de capacitación",
+    "proximamente": {
+      "titulo": "Próximamente",
+      "texto": "Estamos preparando los primeros laboratorios: videos cortos con un examen para practicar. Mientras tanto, te recomendamos leer la introducción.",
+      "botonIntroduccion": "Leer la introducción",
+      "botonInicio": "Volver al inicio"
+    }
+  },
+  "noEncontrada": {
+    "general": {
+      "titulo": "No encontramos esta página",
+      "texto": "Puede que la dirección esté mal escrita o que la página ya no exista. No te preocupes: desde acá podés volver a empezar.",
+      "botonPrincipal": "Ir al inicio",
+      "botonSecundario": "Ver los laboratorios"
+    },
+    "laboratorio": {
+      "titulo": "No encontramos este laboratorio",
+      "texto": "Puede que la dirección esté mal escrita o que el laboratorio ya no esté disponible. En la lista vas a ver todos los que hay.",
+      "botonPrincipal": "Ver los laboratorios",
+      "botonSecundario": "Ir al inicio"
+    },
+    "seccion": {
+      "titulo": "No encontramos esta parte de la introducción",
+      "texto": "La introducción tiene {total} secciones. Podés empezar desde la primera.",
+      "botonPrincipal": "Ir a la primera sección",
+      "botonSecundario": "Ir al inicio"
+    }
+  },
+  "errorInesperado": {
+    "titulo": "Algo no salió bien",
+    "texto": "Tuvimos un problema para mostrar esta pantalla. No es culpa tuya. Probá de nuevo o volvé al inicio.",
+    "botonPrincipal": "Volver al inicio",
+    "botonSecundario": "Probar de nuevo"
+  }
+}

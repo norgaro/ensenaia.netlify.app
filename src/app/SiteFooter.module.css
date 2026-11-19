@@ -1,0 +1,13 @@
+.footer {
+  border-top: 1px solid var(--color-borde-suave);
+  background: var(--color-superficie);
+}
+
+.inner {
+  max-width: var(--ancho-contenedor);
+  margin: 0 auto;
+  padding: var(--esp-4) var(--margen-lateral);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-chico);
+  line-height: var(--interlineado-chico);
+}

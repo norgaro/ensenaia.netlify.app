@@ -1,0 +1,57 @@
+.page {
+  display: grid;
+  gap: var(--esp-4);
+}
+
+.layout {
+  display: grid;
+  gap: var(--esp-6);
+}
+
+.article {
+  display: grid;
+  gap: var(--esp-5);
+  min-width: 0;
+  max-width: var(--ancho-lectura);
+}
+
+.progress {
+  display: grid;
+  gap: var(--esp-2);
+}
+
+.label {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-chico);
+}
+
+.counter {
+  font-size: var(--texto-chico);
+  font-weight: 700;
+}
+
+/* Recuadro «Para recordar». */
+.remember {
+  display: grid;
+  gap: var(--esp-2);
+  padding: var(--esp-4);
+  border: 1px solid var(--color-borde-suave);
+  border-left: var(--borde-aviso) solid var(--color-primario);
+  border-radius: var(--radio-chico);
+  background: var(--color-primario-suave);
+}
+
+.rememberTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  color: var(--color-primario);
+  font-size: var(--texto-h3);
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: var(--indice-ancho) 1fr;
+    align-items: start;
+  }
+}

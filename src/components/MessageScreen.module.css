@@ -1,0 +1,27 @@
+.screen {
+  display: grid;
+  gap: var(--esp-5);
+  max-width: var(--ancho-lectura);
+  margin: 0 auto;
+}
+
+.illustration {
+  color: var(--color-primario);
+}
+
+.text {
+  color: var(--color-texto);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+}
+
+@media (min-width: 768px) {
+  .actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}

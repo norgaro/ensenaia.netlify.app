@@ -1,0 +1,46 @@
+/* Aviso: fondo claro + borde izquierdo de 6 px + icono + texto (docs/ux.md §3.5). */
+.alert {
+  display: flex;
+  gap: var(--esp-3);
+  align-items: flex-start;
+  padding: var(--esp-4);
+  border-left: var(--borde-aviso) solid currentColor;
+  border-radius: var(--radio-chico);
+}
+
+.icon {
+  flex: none;
+  margin-top: 2px;
+}
+
+.body {
+  display: grid;
+  gap: var(--esp-1);
+  color: var(--color-texto);
+}
+
+.title {
+  font-size: var(--texto-base);
+  font-weight: 700;
+  line-height: var(--interlineado-titulo);
+}
+
+.info {
+  background: var(--color-primario-suave);
+  color: var(--color-primario);
+}
+
+.success {
+  background: var(--color-exito-fondo);
+  color: var(--color-exito);
+}
+
+.error {
+  background: var(--color-error-fondo);
+  color: var(--color-error);
+}
+
+.warning {
+  background: var(--color-aviso-fondo);
+  color: var(--color-aviso);
+}

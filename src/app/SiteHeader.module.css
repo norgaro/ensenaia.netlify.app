@@ -1,0 +1,30 @@
+.header {
+  background: var(--color-superficie);
+  box-shadow: var(--sombra-cabecera);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-4);
+  max-width: var(--ancho-contenedor);
+  min-height: var(--cabecera-alto);
+  margin: 0 auto;
+  padding: 0 var(--margen-lateral);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: var(--tactil-min);
+  color: var(--color-texto);
+  font-size: var(--texto-h3);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brandIcon {
+  color: var(--color-primario);
+}

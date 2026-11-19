@@ -1,0 +1,225 @@
+{
+  "rotulo": "Introducción a la IA",
+  "contador": "Sección {actual} de {total}",
+  "anuncioCambio": "Sección {actual} de {total}: {tituloSeccion}",
+  "botonAnterior": "Anterior",
+  "botonSiguiente": "Siguiente",
+  "botonIrALaboratorios": "Ir a los laboratorios",
+  "terminaste": "¡Terminaste la introducción! Ya podés pasar a los laboratorios.",
+  "indice": {
+    "titulo": "Secciones",
+    "etiqueta": "Secciones de la introducción",
+    "leida": "leída"
+  },
+  "paraRecordar": "Para recordar",
+  "secciones": [
+    {
+      "id": "que-es-la-ia",
+      "titulo": "¿Qué es la inteligencia artificial?",
+      "tituloCorto": "Qué es la IA",
+      "cuerpo": [
+        {
+          "tipo": "parrafo",
+          "texto": "La inteligencia artificial, o **IA**, es un tipo de programa de computadora que aprendió a partir de muchísimos ejemplos: textos, fotos, sonidos y videos."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Gracias a esos ejemplos, puede hacer cosas que antes solo hacíamos las personas. Por ejemplo:"
+        },
+        {
+          "tipo": "lista",
+          "items": [
+            "entender lo que le escribís o le decís,",
+            "responder preguntas,",
+            "resumir un texto largo,",
+            "crear una imagen a partir de una descripción."
+          ]
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Pensalo así: un chico aprende a reconocer un perro después de ver muchos perros distintos. La IA aprende de una manera parecida, pero con millones de ejemplos."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Lo bueno es que **no hace falta saber de computación para usarla**. A la mayoría de las herramientas de IA les pedís las cosas con palabras comunes, como si le mandaras un mensaje a alguien."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Eso sí: la IA no piensa ni siente como una persona. Es una herramienta, como una calculadora o un buscador de internet, pero sirve para muchas más cosas."
+        }
+      ],
+      "paraRecordar": "La IA es una herramienta que aprendió de muchos ejemplos. Le pedís cosas con tus propias palabras."
+    },
+    {
+      "id": "la-ia-en-la-vida-diaria",
+      "titulo": "La IA en la vida de todos los días",
+      "tituloCorto": "Ejemplos cotidianos",
+      "cuerpo": [
+        {
+          "tipo": "parrafo",
+          "texto": "Seguramente ya usaste IA sin darte cuenta. Algunos ejemplos:"
+        },
+        {
+          "tipo": "lista",
+          "items": [
+            "El teclado del celular, que te sugiere la palabra que sigue.",
+            "El mapa que te avisa que hay tránsito y te propone otro camino.",
+            "Las series o las canciones que una aplicación te recomienda según lo que te gusta.",
+            "El asistente al que le hablás para poner una alarma o preguntar el clima."
+          ]
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Además, hoy hay herramientas de IA a las que les pedís cosas directamente. En los laboratorios vas a conocer algunas:"
+        },
+        {
+          "tipo": "lista",
+          "items": [
+            "**Gemini** (de Google) y **ChatGPT**: les escribís una pregunta y te responden con un texto. Gemini, además, puede crear y editar fotos.",
+            "**Meta IA**: está dentro de WhatsApp, Instagram y la página meta.ai. Entre otras cosas, puede darle movimiento a una foto."
+          ]
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "¿Qué se puede hacer con ellas? Por ejemplo:"
+        },
+        {
+          "tipo": "lista",
+          "items": [
+            "Pedir una receta con lo que tenés en la heladera.",
+            "Que te explique con palabras simples un tema que no entendés.",
+            "Escribir un saludo de cumpleaños o una carta.",
+            "Cambiar el fondo o la ropa de una foto.",
+            "Convertir una foto o un meme en un video corto."
+          ]
+        }
+      ],
+      "paraRecordar": "La IA ya está en muchas cosas que usás. Y hay herramientas a las que les podés pedir ayuda directamente, desde el celular o la computadora."
+    },
+    {
+      "id": "como-pedirle-algo",
+      "titulo": "Cómo pedirle algo a la IA",
+      "tituloCorto": "Cómo pedirle algo",
+      "cuerpo": [
+        {
+          "tipo": "parrafo",
+          "texto": "A la IA le pedís las cosas escribiendo, como en un mensaje. A ese pedido se lo llama **prompt**. Es una palabra en inglés; acá la usamos para decir «el pedido que le escribís a la IA»."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La regla más importante es esta: **cuanto más claro y completo es tu pedido, mejor es la respuesta.**"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Mirá la diferencia:"
+        },
+        {
+          "tipo": "lista",
+          "items": [
+            "Pedido corto: «Dame una receta». La IA no sabe qué te gusta ni qué tenés, así que te va a dar cualquier receta.",
+            "Pedido claro: «Quiero cocinar una cena para 4 personas. Tengo arroz, pollo y zapallo, y no tengo horno. Explicame los pasos uno por uno». Ahora la respuesta te sirve de verdad."
+          ]
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Tres ideas para pedir mejor:"
+        },
+        {
+          "tipo": "pasos",
+          "items": [
+            "**Decí qué querés** que haga: explicar, escribir, resumir, crear una imagen.",
+            "**Contá tu situación:** para qué lo necesitás o qué sabés del tema.",
+            "**Aclará cómo querés la respuesta:** corta, en una lista, con palabras simples."
+          ]
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Si la respuesta no te convence, no pasa nada. Podés pedirle que la cambie: «Hacelo más corto» o «Explicalo de otra forma». Es como una conversación."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "En los laboratorios vas a practicar esto: escribir el pedido para editar una foto, para animar una imagen y para buscar información."
+        }
+      ],
+      "paraRecordar": "Un prompt es el pedido que le escribís a la IA. Un buen prompt dice qué querés, cuenta tu situación y aclara cómo querés la respuesta."
+    },
+    {
+      "id": "que-puede-y-que-no",
+      "titulo": "Qué puede hacer la IA y qué no",
+      "tituloCorto": "Qué puede y qué no",
+      "cuerpo": [
+        {
+          "tipo": "parrafo",
+          "texto": "**La IA te puede ayudar a:**"
+        },
+        {
+          "tipo": "lista",
+          "items": [
+            "Responder preguntas y explicarte un tema con palabras simples.",
+            "Escribir mensajes, cartas o resúmenes.",
+            "Crear o cambiar imágenes a partir de lo que le describís.",
+            "Darte ideas cuando no sabés por dónde empezar.",
+            "Traducir un texto de un idioma a otro."
+          ]
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "**Lo que la IA no puede hacer (o no conviene confiarle):**"
+        },
+        {
+          "tipo": "lista",
+          "items": [
+            "**Acertar siempre.** A veces se equivoca o inventa datos, y lo dice con total seguridad. Por eso conviene revisar lo importante.",
+            "**Reemplazar a un profesional.** Puede ayudarte a entender un tema de salud, de dinero o legal, pero las decisiones importantes consultalas con un médico, un contador o un abogado.",
+            "**Adivinar tu situación.** Si no le contás lo que necesitás, te va a dar una respuesta general.",
+            "**Sentir u opinar como una persona.** Aunque escriba de manera amable, no tiene sentimientos.",
+            "**Estar siempre al día.** Algunas herramientas no saben lo que pasó en los últimos días o meses."
+          ]
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Nada de esto quiere decir que la IA no sirva. Quiere decir que es una ayuda, y que la última palabra la tenés vos."
+        }
+      ],
+      "paraRecordar": "La IA es una gran ayuda, pero se puede equivocar. Si algo es importante, verificalo."
+    },
+    {
+      "id": "usarla-con-cuidado",
+      "titulo": "Cómo usar la IA con cuidado",
+      "tituloCorto": "Usarla con cuidado",
+      "cuerpo": [
+        {
+          "tipo": "parrafo",
+          "texto": "Algunos consejos para usar la IA de forma segura y responsable:"
+        },
+        {
+          "tipo": "lista",
+          "items": [
+            "**Cuidá tus datos.** No escribas contraseñas, claves del banco, números de tarjeta ni datos personales que no compartirías con un desconocido.",
+            "**Revisá lo que te responde.** Si se trata de salud, dinero o trámites, comparalo con una fuente confiable.",
+            "**Respetá a las personas.** Usá fotos de otras personas con respeto. Si es alguien que conocés, pedile permiso. No armes imágenes para engañar ni para burlarte de nadie.",
+            "**Contá cuando algo lo hizo una IA.** Las fotos y los videos hechos con IA pueden parecer reales. Si compartís uno, aclaralo.",
+            "**Desconfiá un poco.** Si te llega una foto o un video muy sorprendente, puede estar hecho con IA. Antes de reenviarlo, fijate de dónde salió."
+          ]
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "**Listo: ya tenés lo básico.** Ahora te toca practicar. En los laboratorios vas a ver videos de alrededor de un minuto para:"
+        },
+        {
+          "tipo": "lista",
+          "items": [
+            "editar una foto con IA,",
+            "animar una imagen o un meme,",
+            "escribir un buen prompt para buscar información."
+          ]
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Cada laboratorio termina con un examen corto. No hay apuro: podés intentarlo las veces que quieras."
+        }
+      ],
+      "paraRecordar": "Cuidá tus datos, revisá lo importante y usá la IA con respeto por los demás."
+    }
+  ]
+}

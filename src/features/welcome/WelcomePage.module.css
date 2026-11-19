@@ -1,0 +1,74 @@
+.page {
+  display: grid;
+  gap: var(--esp-4);
+}
+
+.hero {
+  display: grid;
+  gap: var(--esp-3);
+}
+
+.illustration {
+  width: auto;
+  height: var(--ilustracion-alto-celular);
+  justify-self: start;
+}
+
+.heroText {
+  display: grid;
+  gap: var(--esp-3);
+}
+
+.intro {
+  max-width: var(--ancho-lectura);
+}
+
+.options {
+  display: grid;
+  gap: var(--esp-3);
+}
+
+.description {
+  display: grid;
+  gap: var(--esp-6);
+  width: 100%;
+  max-width: var(--ancho-lectura);
+  margin: 0 auto;
+}
+
+.part {
+  display: grid;
+  gap: var(--esp-4);
+}
+
+/* Desde 768 px: texto a la izquierda (7/12) e ilustración a la derecha (5/12). */
+@media (min-width: 768px) {
+  .page {
+    gap: var(--esp-6);
+  }
+
+  .hero {
+    grid-template-columns: 7fr 5fr;
+    align-items: center;
+  }
+
+  .heroText {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .illustration {
+    grid-column: 2;
+    grid-row: 1;
+    height: var(--ilustracion-alto);
+    justify-self: center;
+  }
+}
+
+/* Desde 1024 px: las dos tarjetas lado a lado. */
+@media (min-width: 1024px) {
+  .options {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--esp-5);
+  }
+}

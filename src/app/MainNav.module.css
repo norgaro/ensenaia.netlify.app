@@ -1,0 +1,87 @@
+/* Celular: barra de 3 pestañas fija abajo (64 px). */
+.nav {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  border-top: 1px solid var(--color-borde-suave);
+  background: var(--color-superficie);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+}
+
+.link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: var(--nav-inferior-alto);
+  padding: var(--esp-1);
+  border-top: var(--indicador-pestana) solid transparent;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-chico);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--color-primario);
+}
+
+.active {
+  border-top-color: var(--color-primario);
+  background: var(--color-primario-suave);
+  color: var(--color-primario);
+  font-weight: 700;
+}
+
+.longLabel {
+  display: none;
+}
+
+/* Desde 768 px: navegación arriba, dentro de la cabecera. */
+@media (min-width: 768px) {
+  .nav {
+    position: static;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .list {
+    display: flex;
+    gap: var(--esp-2);
+  }
+
+  .link {
+    flex-direction: row;
+    gap: var(--esp-2);
+    min-height: var(--tactil-min);
+    padding: var(--esp-2) var(--esp-3);
+    border-radius: 0 0 var(--radio-chico) var(--radio-chico);
+    color: var(--color-texto);
+  }
+
+  .shortLabel {
+    display: none;
+  }
+
+  .longLabel {
+    display: inline;
+  }
+}
