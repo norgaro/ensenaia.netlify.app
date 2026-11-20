@@ -201,13 +201,159 @@ export const Intro = z
 export type Intro = z.infer<typeof Intro>;
 
 // ---------------------------------------------------------------------------
-// interfaz.json (textos comunes, Sprint 1)
+// niveles.json (HU-04, HU-09, HU-11)
+
+const Level = z.strictObject({
+  numero: z
+    .number({ error: 'debe ser un número' })
+    .int({ error: 'debe ser un número entero' })
+    .min(1, { error: 'los niveles se numeran desde 1' }),
+  titulo: ShortText,
+  descripcion: ShortText,
+  textoBloqueado: ShortText,
+});
+
+export type Level = z.infer<typeof Level>;
+
+export const Levels = z
+  .strictObject({
+    niveles: z.array(Level).min(1, { error: 'hace falta al menos un nivel' }),
+  })
+  .superRefine((levels, ctx) => {
+    // Números consecutivos desde 1, sin repetir, en orden.
+    levels.niveles.forEach((level, index) => {
+      if (level.numero !== index + 1) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['niveles', index, 'numero'],
+          message: `se esperaba el nivel ${index + 1}: los niveles van en orden, desde 1, sin repetir ni saltear números`,
+        });
+      }
+    });
+  });
+
+export type Levels = z.infer<typeof Levels>;
+
+// ---------------------------------------------------------------------------
+// laboratorios/<id>.json (HU-04, HU-05, HU-07, HU-08)
+
+/** Cantidad de preguntas admitida por examen (D-05, D-09). */
+export const MIN_QUESTIONS = 5;
+export const MAX_QUESTIONS = 8;
+
+/** Texto sin variables ni negrita, con un largo máximo propio. */
+const PlainText = (max: number) =>
+  baseText()
+    .max(max, { error: `es demasiado largo (máximo ${max} caracteres)` })
+    .refine((text) => !hasBraces(text), { error: MSG_NO_VARS })
+    .refine((text) => !text.includes('*'), { error: 'este texto no admite negrita ni asteriscos' });
+
+const PositiveInt = (minMessage: string) =>
+  z
+    .number({ error: 'debe ser un número' })
+    .int({ error: 'debe ser un número entero' })
+    .min(1, { error: minMessage });
+
+const Option = z.strictObject({ id: Slug, texto: ShortText });
+
+const Question = z.strictObject({
+  id: Slug,
+  enunciado: PlainText(200),
+  opciones: z
+    .array(Option)
+    .min(3, { error: 'cada pregunta necesita entre 3 y 4 opciones' })
+    .max(4, { error: 'cada pregunta necesita entre 3 y 4 opciones' }),
+  correcta: Slug,
+  explicacion: PlainText(400),
+});
+
+export type Question = z.infer<typeof Question>;
+
+const LabShape = z.strictObject({
+  id: Slug,
+  nivel: PositiveInt('el nivel empieza en 1'),
+  orden: PositiveInt('el orden empieza en 1'),
+  titulo: ShortText,
+  descripcion: PlainText(200),
+  objetivo: ShortText,
+  video: z.strictObject({
+    proveedor: z.literal('youtube', { error: 'por ahora el único proveedor de video es "youtube"' }),
+    youtubeId: z.string({ error: 'debe ser un texto' }).regex(/^[A-Za-z0-9_-]{11}$/, {
+      error: 'el código de YouTube tiene 11 caracteres (letras, números, - y _), p. ej. "HrKwGN-9W20"',
+    }),
+    duracionSegundos: PositiveInt('la duración debe ser de al menos 1 segundo'),
+    tieneSubtitulos: z.boolean({ error: 'debe ser true o false' }),
+  }),
+  fuente: z.string({ error: 'debe ser un texto' }).trim().min(1, { error: MSG_EMPTY }),
+  examen: z.strictObject({
+    preguntas: z
+      .array(Question)
+      .min(MIN_QUESTIONS, { error: `el examen necesita entre ${MIN_QUESTIONS} y ${MAX_QUESTIONS} preguntas` })
+      .max(MAX_QUESTIONS, { error: `el examen necesita entre ${MIN_QUESTIONS} y ${MAX_QUESTIONS} preguntas` }),
+  }),
+});
+
+export const Lab = LabShape.superRefine((lab, ctx) => {
+  const questionIds = new Set<string>();
+  lab.examen.preguntas.forEach((question, qIndex) => {
+    const base = ['examen', 'preguntas', qIndex];
+    if (questionIds.has(question.id)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: [...base, 'id'],
+        message: `el identificador "${question.id}" está repetido: cada pregunta necesita uno distinto`,
+      });
+    }
+    questionIds.add(question.id);
+    const optionIds = new Set<string>();
+    const optionTexts = new Set<string>();
+    question.opciones.forEach((option, oIndex) => {
+      if (optionIds.has(option.id)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: [...base, 'opciones', oIndex, 'id'],
+          message: `el identificador "${option.id}" está repetido en esta pregunta`,
+        });
+      }
+      optionIds.add(option.id);
+      const text = option.texto.toLocaleLowerCase('es');
+      if (optionTexts.has(text)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: [...base, 'opciones', oIndex, 'texto'],
+          message: 'hay dos opciones con el mismo texto en esta pregunta',
+        });
+      }
+      optionTexts.add(text);
+    });
+    if (!optionIds.has(question.correcta)) {
+      const valid = [...optionIds].map((id) => `"${id}"`).join(', ');
+      ctx.addIssue({
+        code: 'custom',
+        path: [...base, 'correcta'],
+        message: `"${question.correcta}" no es ninguna de las opciones (se puede usar: ${valid})`,
+      });
+    }
+  });
+});
+
+export type Lab = z.infer<typeof Lab>;
+
+// ---------------------------------------------------------------------------
+// interfaz.json (textos comunes; desde el Sprint 2: laboratorios, laboratorio y video)
 
 const NotFoundVariant = z.strictObject({
   titulo: ShortText,
   texto: ShortText,
   botonPrincipal: ShortText,
   botonSecundario: ShortText,
+});
+
+/** Un texto por estado del laboratorio (insignia y botón de la tarjeta). */
+const LabStatusTexts = z.strictObject({
+  noIniciado: ShortText,
+  videoVisto: ShortText,
+  aprobado: ShortText,
 });
 
 export const Interface = z.strictObject({
@@ -228,6 +374,9 @@ export const Interface = z.strictObject({
       bienvenida: ShortText,
       introduccion: Template(['tituloSeccion']),
       laboratorios: ShortText,
+      laboratorio: Template(['tituloLaboratorio']),
+      examen: Template(['tituloLaboratorio']),
+      planes: ShortText,
       noEncontrada: ShortText,
       error: ShortText,
     }),
@@ -251,6 +400,74 @@ export const Interface = z.strictObject({
       botonIntroduccion: ShortText,
       botonInicio: ShortText,
     }),
+    avisoGuardado: ShortText,
+    recomendacionOrden: ShortText,
+    avance: Template(['aprobados', 'total']),
+    avanceEtiqueta: ShortText,
+    nivelBloqueado: ShortText,
+    // D-15: nivel anterior completado y este sin laboratorios → «Activar» (lleva a /planes).
+    nivelDisponible: z.strictObject({
+      texto: ShortText,
+      botonActivar: ShortText,
+    }),
+    estados: LabStatusTexts,
+    botonTarjeta: LabStatusTexts,
+    reiniciar: z.strictObject({
+      boton: ShortText,
+      dialogo: z.strictObject({
+        titulo: ShortText,
+        texto: ShortText,
+        botonConfirmar: ShortText,
+        botonCancelar: ShortText,
+      }),
+      hecho: ShortText,
+    }),
+    avisos: z.strictObject({
+      sinGuardado: ShortText,
+      datosDanados: ShortText,
+      noSePudoGuardar: ShortText,
+    }),
+  }),
+  laboratorio: z.strictObject({
+    volver: ShortText,
+    rotulo: Template(['numero']),
+    objetivoTitulo: ShortText,
+    estadoVideo: z.strictObject({
+      pendiente: ShortText,
+      terminado: ShortText,
+      yaVisto: ShortText,
+    }),
+    botonExamen: ShortText,
+    ayudaExamen: ShortText,
+    avisoPrimeroVideo: ShortText,
+    examenProximamente: z.strictObject({
+      titulo: ShortText,
+      texto: ShortText,
+      botonLaboratorio: ShortText,
+      botonCatalogo: ShortText,
+    }),
+  }),
+  video: z.strictObject({
+    tituloReproductor: Template(['titulo']),
+    duracion: Template(['minutos']),
+    cargando: ShortText,
+    ayudaSubtitulos: ShortText,
+    error: z.strictObject({
+      titulo: ShortText,
+      texto: ShortText,
+      botonReintentar: ShortText,
+      botonYouTube: ShortText,
+      avisoPestanaNueva: ShortText,
+      botonYaLoVi: ShortText,
+      ayudaYaLoVi: ShortText,
+    }),
+  }),
+  // P10 provisoria — planes pagos (D-15).
+  planes: z.strictObject({
+    titulo: ShortText,
+    texto: ShortText,
+    botonCatalogo: ShortText,
+    botonInicio: ShortText,
   }),
   noEncontrada: z.strictObject({
     general: NotFoundVariant,

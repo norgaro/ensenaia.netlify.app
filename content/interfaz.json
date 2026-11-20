@@ -16,6 +16,9 @@
       "bienvenida": "Bienvenida — EnseñaIA",
       "introduccion": "{tituloSeccion} — Introducción a la IA — EnseñaIA",
       "laboratorios": "Laboratorios de capacitación — EnseñaIA",
+      "laboratorio": "{tituloLaboratorio} — Laboratorios — EnseñaIA",
+      "examen": "Examen: {tituloLaboratorio} — EnseñaIA",
+      "planes": "Planes para seguir aprendiendo — EnseñaIA",
       "noEncontrada": "Página no encontrada — EnseñaIA",
       "error": "Algo no salió bien — EnseñaIA"
     }
@@ -38,6 +41,80 @@
       "texto": "Estamos preparando los primeros laboratorios: videos cortos con un examen para practicar. Mientras tanto, te recomendamos leer la introducción.",
       "botonIntroduccion": "Leer la introducción",
       "botonInicio": "Volver al inicio"
+    },
+    "avisoGuardado": "Tu avance se guarda solo en este navegador. Si entrás desde otra computadora, otro celular u otro navegador, no lo vas a ver.",
+    "recomendacionOrden": "Te recomendamos hacerlos en orden, empezando por el 1. Igual podés abrir el que quieras.",
+    "avance": "{aprobados} de {total} aprobados",
+    "avanceEtiqueta": "Avance del nivel",
+    "nivelBloqueado": "Bloqueado",
+    "nivelDisponible": {
+      "texto": "¡Completaste el Nivel 1! Ya podés activar el siguiente nivel.",
+      "botonActivar": "Activar"
+    },
+    "estados": {
+      "noIniciado": "No iniciado",
+      "videoVisto": "Video visto",
+      "aprobado": "Aprobado"
+    },
+    "botonTarjeta": {
+      "noIniciado": "Empezar",
+      "videoVisto": "Hacer el examen",
+      "aprobado": "Repasar"
+    },
+    "reiniciar": {
+      "boton": "Reiniciar mi progreso",
+      "dialogo": {
+        "titulo": "¿Querés borrar todo tu avance?",
+        "texto": "Se van a borrar los videos vistos, las notas de los exámenes y los datos de tu certificado (tu nombre y el código). Los certificados que ya descargaste siguen siendo tuyos. Esto no se puede deshacer.",
+        "botonConfirmar": "Sí, borrar mi avance",
+        "botonCancelar": "No, volver"
+      },
+      "hecho": "Listo, borramos tu avance. Podés empezar de nuevo cuando quieras."
+    },
+    "avisos": {
+      "sinGuardado": "Tu navegador no deja guardar el avance. Podés seguir usando la app, pero cuando la cierres no se va a recordar lo que hiciste.",
+      "datosDanados": "No pudimos leer tu avance anterior. Empezás de cero.",
+      "noSePudoGuardar": "No pudimos guardar tu avance en este navegador. Podés seguir, pero si cerrás la app puede que no se recuerde."
+    }
+  },
+  "laboratorio": {
+    "volver": "Volver a los laboratorios",
+    "rotulo": "Laboratorio {numero}",
+    "objetivoTitulo": "Objetivo",
+    "estadoVideo": {
+      "pendiente": "Todavía no viste el video completo.",
+      "terminado": "¡Terminaste el video! Ya podés hacer el examen.",
+      "yaVisto": "Video visto. Podés volver a verlo cuando quieras."
+    },
+    "botonExamen": "Hacer el examen",
+    "ayudaExamen": "Se habilita cuando termine el video.",
+    "avisoPrimeroVideo": "Primero mirá el video completo. Después vas a poder hacer el examen.",
+    "examenProximamente": {
+      "titulo": "Próximamente",
+      "texto": "El examen de este laboratorio todavía no está listo. Lo estamos preparando. Mientras tanto, podés volver a ver el video o mirar los otros laboratorios.",
+      "botonLaboratorio": "Volver al laboratorio",
+      "botonCatalogo": "Ver los laboratorios"
+    }
+  },
+  "planes": {
+    "titulo": "Planes para seguir aprendiendo",
+    "texto": "Próximamente. Estamos preparando los planes para que puedas continuar tu capacitación. Mientras tanto, podés repasar los laboratorios que ya hiciste.",
+    "botonCatalogo": "Volver a los laboratorios",
+    "botonInicio": "Volver al inicio"
+  },
+  "video": {
+    "tituloReproductor": "Video del laboratorio: {titulo}",
+    "duracion": "Video de {minutos} min",
+    "cargando": "Cargando el video…",
+    "ayudaSubtitulos": "Para ver u ocultar los subtítulos, tocá el botón CC del reproductor.",
+    "error": {
+      "titulo": "No pudimos cargar el video",
+      "texto": "Puede que no tengas internet o que YouTube no responda. Probá de nuevo en unos segundos.",
+      "botonReintentar": "Probar de nuevo",
+      "botonYouTube": "Verlo en YouTube",
+      "avisoPestanaNueva": "(se abre en otra pestaña)",
+      "botonYaLoVi": "Ya lo vi",
+      "ayudaYaLoVi": "Si ya viste el video completo en YouTube, tocá «Ya lo vi» para habilitar el examen."
     }
   },
   "noEncontrada": {

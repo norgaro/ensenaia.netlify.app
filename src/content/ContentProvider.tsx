@@ -1,6 +1,6 @@
 // Contexto React de solo lectura con el contenido ya validado.
 import { createContext, useContext, type ReactNode } from 'react';
-import type { Interface, Intro, Welcome } from './schemas.ts';
+import type { Interface, Intro, Lab, Levels, Welcome } from './schemas.ts';
 
 export interface AppContent {
   interfaz: Interface;
@@ -8,6 +8,10 @@ export interface AppContent {
   bienvenida: Welcome | null;
   /** null si introduccion.json no pasó la validación. */
   introduccion: Intro | null;
+  /** null si niveles.json no pasó la validación. */
+  niveles: Levels | null;
+  /** Laboratorios ordenados por nivel y orden; null si alguno no pasó la validación. */
+  laboratorios: Lab[] | null;
 }
 
 const ContentContext = createContext<AppContent | null>(null);

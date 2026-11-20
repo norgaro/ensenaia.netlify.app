@@ -6,6 +6,8 @@ import { createAppRouter } from '@/app/router.tsx';
 import { ContentProvider } from '@/content/ContentProvider.tsx';
 import { loadContent } from '@/content/loadContent.ts';
 import { formatIssue } from '@/content/validate.ts';
+import { ProgressProvider } from '@/progress/ProgressProvider.tsx';
+import { createProgressStore, getBrowserStorage } from '@/progress/progressStore.ts';
 import '@/styles/global.css';
 
 const content = loadContent();
@@ -15,9 +17,13 @@ if (content.issues.length > 0) {
   // Detalle para el equipo; la persona ve el estado de error de la pantalla afectada.
   console.error(`Contenido inválido:\n${content.issues.map(formatIssue).join('\n')}`);
 }
+if (import.meta.env.DEV && content.warnings.length > 0) {
+  console.warn(`Avisos de contenido:\n${content.warnings.map(formatIssue).join('\n')}`);
+}
 
 if (rootElement !== null && content.interfaz !== null) {
   const router = createAppRouter();
+  const progressStore = createProgressStore({ storage: getBrowserStorage() });
   createRoot(rootElement).render(
     <StrictMode>
       <ContentProvider
@@ -25,9 +31,13 @@ if (rootElement !== null && content.interfaz !== null) {
           interfaz: content.interfaz,
           bienvenida: content.bienvenida,
           introduccion: content.introduccion,
+          niveles: content.niveles,
+          laboratorios: content.laboratorios,
         }}
       >
-        <RouterProvider router={router} />
+        <ProgressProvider store={progressStore}>
+          <RouterProvider router={router} />
+        </ProgressProvider>
       </ContentProvider>
     </StrictMode>,
   );

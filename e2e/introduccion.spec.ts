@@ -42,7 +42,8 @@ test.describe('HU-02 Introducción', () => {
     await expect(page.getByRole('link', { name: introduccion.botonSiguiente })).toHaveCount(0);
     await page.getByRole('link', { name: introduccion.botonIrALaboratorios }).click();
     await expect(page).toHaveURL(/\/laboratorios$/);
-    await expect(page.getByText(interfaz.laboratorios.proximamente.titulo).first()).toBeVisible();
+    // Desde el Sprint 2 /laboratorios es el catálogo (HU-04), ya no «Próximamente».
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(interfaz.laboratorios.titulo);
   });
 
   test('HU-02-CA9 sección 5 menciona pedir permiso al usar fotos de otras personas', async ({ page }) => {

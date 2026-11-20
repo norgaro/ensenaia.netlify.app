@@ -1,34 +1,56 @@
-// Ayudas de test: monta la app con un router en memoria y el contenido real (o modificado).
+// Ayudas de test: monta la app con un router en memoria, el contenido real (o modificado),
+// un progreso con almacenamiento falso y un reproductor de video falso.
 import { render } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider, type RouteObject } from 'react-router';
 import { routes } from '@/app/router.tsx';
 import { ContentProvider, type AppContent } from '@/content/ContentProvider.tsx';
 import { loadContent } from '@/content/loadContent.ts';
+import { VideoAdapterProvider } from '@/features/video/VideoAdapterContext.tsx';
+import type { VideoPlayerAdapter } from '@/features/video/videoAdapter.ts';
+import { ProgressProvider } from '@/progress/ProgressProvider.tsx';
+import { createProgressStore, type ProgressStore } from '@/progress/progressStore.ts';
+import { FakeStorage } from './fakeStorage.ts';
+import { FakeVideoAdapter } from './fakeVideoAdapter.ts';
 
 /** Contenido real de content/, validado. Falla si el contenido no es válido. */
 export function realContent(): AppContent {
   const loaded = loadContent();
-  if (loaded.interfaz === null || loaded.bienvenida === null || loaded.introduccion === null) {
+  const { interfaz, bienvenida, introduccion, niveles, laboratorios } = loaded;
+  if (interfaz === null || bienvenida === null || introduccion === null || niveles === null || laboratorios === null) {
     throw new Error('El contenido de content/ no es válido; corré npm run validate:content.');
   }
-  return { interfaz: loaded.interfaz, bienvenida: loaded.bienvenida, introduccion: loaded.introduccion };
+  return { interfaz, bienvenida, introduccion, niveles, laboratorios };
 }
 
 interface RenderAppOptions {
   content?: Partial<AppContent>;
   routes?: RouteObject[];
+  /** Almacén del progreso (por defecto, uno nuevo con almacenamiento falso vacío). */
+  progressStore?: ProgressStore;
+  /** Reproductor de video (por defecto, el doble FakeVideoAdapter). */
+  videoAdapter?: VideoPlayerAdapter;
+  /** Estado de navegación de la primera entrada (p. ej. avisos tras una redirección). */
+  state?: unknown;
 }
 
 /** Monta la app completa en la dirección indicada. */
 export function renderApp(path: string | string[], options: RenderAppOptions = {}) {
   const content = { ...realContent(), ...options.content };
-  const router = createMemoryRouter(options.routes ?? routes, {
-    initialEntries: Array.isArray(path) ? path : [path],
-  });
+  const paths = Array.isArray(path) ? path : [path];
+  const initialEntries =
+    options.state === undefined ? paths : paths.map((pathname) => ({ pathname, state: options.state }));
+  const router = createMemoryRouter(options.routes ?? routes, { initialEntries });
+  const storage = new FakeStorage();
+  const progressStore = options.progressStore ?? createProgressStore({ storage });
+  const videoAdapter = options.videoAdapter ?? new FakeVideoAdapter();
   const result = render(
     <ContentProvider content={content}>
-      <RouterProvider router={router} />
+      <ProgressProvider store={progressStore}>
+        <VideoAdapterProvider value={videoAdapter}>
+          <RouterProvider router={router} />
+        </VideoAdapterProvider>
+      </ProgressProvider>
     </ContentProvider>,
   );
-  return { ...result, router, content };
+  return { ...result, router, content, progressStore, videoAdapter, storage };
 }

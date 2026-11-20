@@ -90,21 +90,12 @@ test.describe('HU-03 Navegación y estados', () => {
     await expect(h1(page)).toHaveText(interfaz.noEncontrada.general.titulo);
   });
 
-  test('HU-03-CA5 /laboratorios muestra «Próximamente» con dos botones que funcionan', async ({ page }) => {
+  test('HU-03-CA5 (reemplazado por HU-04) /laboratorios ya no es «Próximamente»: muestra el catálogo con su enlace de vuelta', async ({ page }) => {
     await page.goto('/laboratorios');
     await expect(h1(page)).toHaveText(interfaz.laboratorios.titulo);
-    await expect(page.getByText(interfaz.laboratorios.proximamente.titulo).first()).toBeVisible();
-    await page.getByRole('link', { name: interfaz.laboratorios.proximamente.botonIntroduccion }).click();
-    await expect(page).toHaveURL(/\/introduccion\/1$/);
-    await page.goto('/laboratorios');
-    // «Volver al inicio» aparece dos veces (enlace superior y botón): ambos llevan al inicio.
-    const homeLinks = page.getByRole('main').getByRole('link', { name: interfaz.laboratorios.proximamente.botonInicio });
-    await expect(homeLinks).toHaveCount(2);
-    for (const i of [0, 1]) {
-      await page.goto('/laboratorios');
-      await homeLinks.nth(i).click();
-      await expect(page).toHaveURL(/\/$/);
-    }
+    await expect(page.getByText(interfaz.laboratorios.proximamente.titulo)).toHaveCount(0);
+    await page.getByRole('main').getByRole('link', { name: interfaz.comun.volverAlInicio }).click();
+    await expect(page).toHaveURL(/\/$/);
   });
 
   test('HU-03-CA9 al cambiar de pantalla el h1 recibe el foco y cambia el título', async ({ page }) => {

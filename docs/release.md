@@ -1,6 +1,6 @@
 # Release y ejecución — EnseñaIA
 
-Última actualización: Sprint 1. Responsable: DevOps/Release.
+Última actualización: Sprint 2. Responsable: DevOps/Release.
 
 ## Cómo ejecutar la app (persona no técnica)
 1. Abrir la carpeta del proyecto.
@@ -11,9 +11,11 @@
 ## Qué hace `iniciar_app.bat`
 1. Verifica que Node.js esté instalado (si no, explica qué hacer).
 2. Si falta la carpeta `node_modules`, ejecuta `npm install` (la primera vez, necesita internet).
-3. Ejecuta `npm run build`: valida el contenido, revisa los tipos y compila la app en `dist/`.
+3. Ejecuta `npm run build`: valida el contenido (`content/niveles.json` y `content/laboratorios/*`), revisa los tipos y compila la app en `dist/`.
 4. Si el puerto 4173 ya está ocupado, avisa y se detiene.
 5. Sirve la app con `npm run preview` (puerto fijo 4173, `--strictPort`) y abre el navegador predeterminado cuando el servidor responde.
+
+Al terminar muestra un aviso: los videos necesitan internet (sin internet la app funciona, pero los videos no se ven).
 
 Ante cualquier error muestra un mensaje en español y deja la ventana abierta (`pause`). Usa `chcp 65001` y comillas, por lo que funciona con la «ñ» en la ruta.
 
@@ -32,7 +34,10 @@ Para pruebas automáticas: definir la variable `ENSENAIA_SIN_NAVEGADOR=1` evita 
 | `npm run preview` | Sirve `dist/` (lo usa el .bat) |
 | `npm run lint` | ESLint sin advertencias |
 | `npm test` | Valida contenido + tests unitarios (Vitest) |
-| `npm run test:e2e` / `test:a11y` | Playwright / accesibilidad (axe) |
+| `npm run test:e2e` | Playwright sin `@online` ni `@captura` (YouTube simulado, no necesita internet) |
+| `npm run test:a11y` | Accesibilidad (axe) |
+| `npm run test:online` | Pruebas `@online` con YouTube real (necesita internet) |
+| `npm run capturas` | Capturas de pantalla (`@captura`) |
 | `npm run check` | Contenido + tipos + lint + unitarios |
 | `npm run validate:content` | Solo valida `content/` |
 
@@ -49,6 +54,13 @@ Para pruebas automáticas: definir la variable `ENSENAIA_SIN_NAVEGADOR=1` evita 
 
 ## Prueba real (Sprint 1)
 Ejecutado `iniciar_app.bat`: verificó Node, build correcto, servidor respondió HTTP 200 en `/` y en `/laboratorios` (reescritura SPA); con el puerto ocupado mostró el aviso y pausó; al terminar se detuvo el proceso. No se probó la apertura automática del navegador (se desactivó con la variable) ni una instalación desde cero.
+
+## Sprint 2
+- Contenido nuevo validado por `validate:content`: `content/niveles.json` y 3 laboratorios en `content/laboratorios/` (resultado: 7 archivos válidos).
+- Los e2e nuevos (`catalogo`, `laboratorio`, `a11y-laboratorios`, `capturas-sprint2`) simulan YouTube con `e2e/youtube.ts`, por lo que `test:e2e` funciona sin internet.
+- Internet: solo para instalar la primera vez y para los videos de YouTube. Aviso agregado al final del .bat.
+- Verificado el 2026-11-20: `validate:content` OK, `build` OK, `npm test` OK (26 archivos, 215 tests). `iniciar_app.bat` sin cambios de lógica (solo el aviso); no se re-ejecutó completo en esta revisión.
+- Pendiente: `npm run lint` falla por un error de sintaxis en `src/features/catalog/CatalogPage.test.tsx` (línea 25), en edición por Dev Web. No se ejecutó `test:e2e` en esta revisión.
 
 ## Variables de entorno
 Ninguna en el MVP.

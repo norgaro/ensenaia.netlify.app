@@ -26,9 +26,9 @@
 | P1 | Bienvenida | `/` | HU-01 | 1 |
 | P2 | Introducción a la IA (una sección por vista) | `/introduccion` (**PROPUESTA:** `/introduccion/:seccion`, para que «atrás» del navegador retroceda de sección; `/introduccion` redirige a la sección 1) | HU-02 | 1 |
 | P3 | Laboratorios (catálogo). En Sprint 1: «Próximamente» | `/laboratorios` | HU-04, HU-06 | 1 (aviso) / 2 |
-| P4 | Laboratorio: objetivo + video | `/laboratorios/:id` | HU-05 | 2 |
-| P5 | Examen (una pregunta por vista) | **(PROPUESTA)** `/laboratorios/:id/examen` | HU-07 | 3 |
-| P6 | Resultado del examen | **(PROPUESTA)** `/laboratorios/:id/resultado` | HU-08 | 3 |
+| P4 | Laboratorio: objetivo + video | `/laboratorios/:labId` | HU-05 | 2 |
+| P5 | Examen (una pregunta por vista) | **(PROPUESTA)** `/laboratorios/:labId/examen` | HU-07 | 3 |
+| P6 | Resultado del examen | **(PROPUESTA)** `/laboratorios/:labId/resultado` | HU-08 | 3 |
 | P7 | Nivel completado + certificado | **(PROPUESTA)** `/niveles/:n/certificado` | HU-09, HU-10, HU-11 | 4 |
 | P8 | Página no encontrada (404) | `*` | HU-03 | 1 |
 | P9 | Error inesperado (pantalla de respaldo) | **(PROPUESTA)** sin ruta propia (la muestra la app ante un fallo) | HU-03 | 1 |
@@ -36,7 +36,7 @@
 | D2 | Diálogo «Salir del examen» | sin ruta (sobre P5) | HU-07 | 3 |
 
 Notas de ruta:
-- Si se abre `/laboratorios/:id/resultado` sin haber rendido (por ejemplo, recargando la página), se redirige a `/laboratorios/:id` con el aviso «Tu resultado no se guarda si recargás. Podés rendir de nuevo.» (ejemplo). La nota **aprobada** sí queda guardada (HU-08-CA4).
+- Si se abre `/laboratorios/:labId/resultado` sin haber rendido (por ejemplo, recargando la página), se redirige a `/laboratorios/:labId` con el aviso «Tu resultado no se guarda si recargás. Podés rendir de nuevo.» (ejemplo). La nota **aprobada** sí queda guardada (HU-08-CA4).
 - Si se abre `/niveles/:n/certificado` de un nivel no completado: redirige a `/laboratorios` con el aviso «Todavía no completaste este nivel» (HU-10-CA5).
 - `:id` inexistente → P8 con variante «No encontramos este laboratorio» y botón «Ver los laboratorios».
 
@@ -510,7 +510,7 @@ Misma plantilla que P8 con título «Algo no salió bien» (ejemplo) y botones �
 └─────────────────────────────┘
 ```
 
-**Botón de cada laboratorio según estado** (textos de ejemplo): No iniciado → «Empezar»; Video visto → «Hacer el examen»; Aprobado → «Repasar». La tarjeta completa es un solo enlace con nombre accesible «Laboratorio 2: Animar una imagen. Estado: video visto.»
+**Botón de cada laboratorio según estado** (textos de ejemplo): No iniciado → «Empezar»; Video visto → «Hacer el examen»; Aprobado → «Repasar». La tarjeta completa es un solo enlace; su nombre accesible sale del texto visible (título, descripción, duración, estado y botón), sin `aria-label`, para cumplir WCAG 2.5.3 (ajuste S2, BUG-S2-01).
 
 **Nivel completado (HU-09-CA3):** el encabezado del nivel muestra la insignia **«Completado»** y, debajo, aviso de éxito con el botón primario **«Obtener mi certificado»** y el secundario **«Quiero más laboratorios»** (§9.2).
 
@@ -518,7 +518,7 @@ Misma plantilla que P8 con título «Algo no salió bien» (ejemplo) y botones �
 
 **Estados:** cargando (3 tarjetas esqueleto) · error de contenido (aviso + «Probar de nuevo») · progreso ilegible/dañado en el navegador (se ignora y se empieza de cero con un aviso suave: «No pudimos leer tu avance anterior. Empezás de cero.») · navegador sin permiso de guardado (aviso: «Tu navegador no deja guardar el avance. Podés seguir, pero no se recordará.»).
 
-### 6.2 P4 — Laboratorio: objetivo + video (`/laboratorios/:id`) — HU-05
+### 6.2 P4 — Laboratorio: objetivo + video (`/laboratorios/:labId`) — HU-05
 
 **Propósito:** entender qué se va a aprender, ver el video (YouTube Short, vertical 9:16, ~1 min) y pasar al examen. Se incrusta con el reproductor de YouTube (D-03 rev.).
 
@@ -606,7 +606,7 @@ Detalles:
 
 ## 7. Sprint 3 — Examen y resultado (HU-07, HU-08)
 
-### 7.1 P5 — Examen (**PROPUESTA** `/laboratorios/:id/examen`) — HU-07
+### 7.1 P5 — Examen (**PROPUESTA** `/laboratorios/:labId/examen`) — HU-07
 
 **Modo concentración:** en el examen se oculta la navegación principal; queda una cabecera mínima con el nombre del laboratorio y **«Salir del examen»**. Se llega desde «Hacer el examen» (solo si el video está visto; si alguien entra por URL sin haberlo visto, se redirige al laboratorio con el aviso «Primero mirá el video»).
 
@@ -667,7 +667,7 @@ Se muestra al tocar «Salir», al intentar usar «atrás» del navegador (se int
 
 **Estados:** cargando preguntas (esqueleto) · error de contenido (aviso + «Volver al laboratorio»; no se inicia un examen roto).
 
-### 7.2 P6 — Resultado (**PROPUESTA** `/laboratorios/:id/resultado`) — HU-08
+### 7.2 P6 — Resultado (**PROPUESTA** `/laboratorios/:labId/resultado`) — HU-08
 
 **Propósito:** saber si aprobó, cuánto sacó y **aprender de cada error** con la respuesta correcta y la explicación. *No hay «minuto del video»: no aplica en videos de ~1 min (D-04 conf.); en su lugar el botón «Volver a ver el video» (HU-08-CA3).*
 
@@ -864,7 +864,7 @@ Aparece en dos lugares: P7 (al completar) y en el encabezado del Nivel 1 complet
 7. **Resultado:** solo se listan las respuestas incorrectas (con tu respuesta, la correcta y la explicación); no se guarda el detalle al recargar (solo la mejor nota y «Aprobado»).
 8. **Certificado:** pedir **nombre y apellido en dos campos**; guardar nombre y código en el navegador para re-descargar con los mismos datos.
 9. **«Quiero más laboratorios»:** en el MVP muestra «Estamos preparando nuevos laboratorios» y marca el pedido como anotado (solo local).
-10. **Rutas adicionales propuestas** (a confirmar con la Arquitecta): `/introduccion/:seccion`, `/laboratorios/:id/examen`, `/laboratorios/:id/resultado`, `/niveles/:n/certificado`, y pantalla de error inesperado.
+10. **Rutas adicionales propuestas** (a confirmar con la Arquitecta): `/introduccion/:seccion`, `/laboratorios/:labId/examen`, `/laboratorios/:labId/resultado`, `/niveles/:n/certificado`, y pantalla de error inesperado.
 11. **Tamaño de texto base 18 px** (por encima del mínimo de 16 px pedido) por el público mayor.
 
 ## 13. Puntos para informar al Director (posibles ajustes de requisitos)

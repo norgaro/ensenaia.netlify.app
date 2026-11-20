@@ -1,10 +1,10 @@
 # Estado del proyecto
 
 > Lo mantiene el Director. **Leer primero al empezar cada sesión.**
-> Última actualización: 2026-11-19
+> Última actualización: 2026-11-20
 
 ## Fase actual
-**Sprint 0 cerrado** (diseño y arquitectura aprobados). **Sprint 1 APROBADO y cerrado** (2026-11-19, tag `sprint-01`). Próximo: proponer **Sprint 2** (HU-04, HU-05, HU-06: laboratorios, videos y progreso).
+**Sprint 0 cerrado** (diseño y arquitectura aprobados). **Sprint 1 APROBADO y cerrado** (2026-11-19, tag `sprint-01`). **Sprint 2 APROBADO y cerrado** (2026-11-20, tag `sprint-02`). Próximo: proponer **Sprint 3** (HU-07, HU-08: exámenes y resultado).
 
 ## Hecho
 - 2026-11-18 · Visión, MVP, tecnología, plan de sprints, roles y DoD → `docs/proyecto.md`.
@@ -22,9 +22,14 @@
 - 2026-11-19 · **Sprint 1 aprobado por el PO** sin observaciones → commit + tag `sprint-01`; retrospectiva en `docs/sprints/sprint-01/07-retrospectiva.md`.
 
 ## En curso
-- Nada. Próximo paso: el Director propone `docs/sprints/sprint-02/01-definicion-sprint.md` → aprobación del PO.
+- 2026-11-20 · Propuesta de Sprint 2 escrita en `docs/sprints/sprint-02/01-definicion-sprint.md` → **aprobada por el PO** (2026-11-20). Sprint 2 en curso.
+- 2026-11-20 · Funcional: criterios HU-04/05/06 refinados + `02-historias-desarrolladas.md`. Contenidista: `niveles.json`, 3 labs (con borrador de examen) y textos de `interfaz.json` (borrador en `content/borradores/sprint-02-textos.md`). Director alineó `:labId` en ux.md y nombres de archivo en arquitectura §2.
+- 2026-11-20 · Dev Web terminó: los 3 Shorts se pueden incrustar; P3, P4, D1, reproductor y progreso programados; 215 tests unitarios y build OK (verificado por el Director). D-14: subtítulos automáticos cuentan.
+- 2026-11-20 · Tester vuelta 1: BUG-S2-01 (accesibilidad tarjetas) → corregido por Dev Web; vuelta 2: 0 bugs. DevOps y manual listos.
+- 2026-11-20 · **Entrega LISTA PARA REVISIÓN** (`docs/sprints/sprint-02/00-entrega.md`) → PO probó: corregido `.bat` (BUG-S2-05) y pidió un cambio (D-15: Nivel 2 «Activar» → `/planes` Próximamente). D-15 implementado; Tester vuelta 3: 0 bugs. 2.ª entrega **aprobada por el PO** → commit + tag `sprint-02`; retrospectiva en `docs/sprints/sprint-02/07-retrospectiva.md`.
 
 ## Notas para próximos sprints
+- Retro S2: el `.bat` se rompió por fin de línea LF tras una edición de DevOps (BUG-S2-05). Desde ahora DevOps debe **ejecutar** el `.bat` real al terminar, no solo revisarlo; `.gitattributes` fuerza CRLF.
 - Funcional propuso reformular HU-05-CA2/CA3/CA4 (controles y subtítulos de YouTube, «Ya lo vi» D-10), HU-08-CA2 (quitar «minuto del video») y HU-06-CA2/HU-09 (orden no obligatorio). Aplicar al refinar Sprint 2 y 3.
 
 ## Decisiones

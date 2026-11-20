@@ -1,0 +1,40 @@
+/* Fondo oscurecido + caja centrada: 100 % − 32 px en celular, 480 px en escritorio. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: var(--esp-4);
+  background: rgba(31, 41, 55, 0.6);
+}
+
+.dialog {
+  display: grid;
+  gap: var(--esp-4);
+  width: 100%;
+  max-width: 480px;
+  max-height: calc(100svh - 2 * var(--esp-4));
+  overflow-y: auto;
+  padding: var(--esp-5);
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra-tarjeta-hover);
+}
+
+.title {
+  font-size: var(--texto-h3);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+}
+
+@media (min-width: 768px) {
+  .actions {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+}

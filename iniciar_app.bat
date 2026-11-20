@@ -78,6 +78,9 @@ echo ============================================
 echo   La aplicación está lista en: %DIRECCION%
 echo   Se abrirá sola en tu navegador.
 echo.
+echo   Aviso: para ver los videos hace falta internet.
+echo   Sin internet la app funciona, pero los videos no se ven.
+echo.
 echo   PARA CERRARLA: cerrá esta ventana negra.
 echo ============================================
 echo.

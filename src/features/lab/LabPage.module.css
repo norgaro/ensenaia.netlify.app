@@ -1,0 +1,111 @@
+/* P4 — Laboratorio (docs/ux.md §6.2): apilado en celular; desde 768 px, video a la izquierda
+   (300 px; 360 px desde 1024 px) y texto + acción a la derecha. */
+.page {
+  display: grid;
+  gap: var(--esp-4);
+  min-width: 0;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'header'
+    'video'
+    'status';
+  gap: var(--esp-5);
+}
+
+.header {
+  grid-area: header;
+  display: grid;
+  gap: var(--esp-2);
+  max-width: var(--ancho-lectura);
+}
+
+.label {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-chico);
+  font-weight: 600;
+}
+
+.objectiveTitle {
+  margin-top: var(--esp-3);
+  font-size: var(--texto-h3);
+}
+
+.video {
+  grid-area: video;
+  display: grid;
+  gap: var(--esp-3);
+  min-width: 0;
+}
+
+.status {
+  grid-area: status;
+  display: grid;
+  gap: var(--esp-4);
+  align-content: start;
+  max-width: var(--ancho-lectura);
+}
+
+.statusMessage {
+  display: grid;
+}
+
+.pending {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--esp-3);
+  padding: var(--esp-4);
+  border: 1px solid var(--color-borde-suave);
+  border-radius: var(--radio-chico);
+  background: var(--color-superficie);
+}
+
+.pendingIcon {
+  flex: none;
+  color: var(--color-texto-suave);
+}
+
+.action {
+  display: grid;
+  gap: var(--esp-2);
+  justify-items: stretch;
+}
+
+.help {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-chico);
+  line-height: var(--interlineado-chico);
+}
+
+.video .help {
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .layout {
+    grid-template-columns: 300px minmax(0, 1fr);
+    grid-template-areas:
+      'video header'
+      'video status';
+    grid-template-rows: auto 1fr;
+    column-gap: var(--esp-7);
+  }
+
+  .action {
+    justify-items: start;
+  }
+
+  .action > a,
+  .action > button {
+    min-width: 240px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: 360px minmax(0, 1fr);
+  }
+}

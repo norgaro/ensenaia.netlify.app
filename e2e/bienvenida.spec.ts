@@ -36,7 +36,8 @@ test.describe('HU-01 Bienvenida', () => {
     await page.goto('/');
     await page.getByRole('main').getByRole('link', { name: new RegExp(bienvenida.opciones.laboratorios.titulo) }).click();
     await expect(page).toHaveURL(/\/laboratorios$/);
-    await expect(page.getByText(interfaz.laboratorios.proximamente.titulo).first()).toBeVisible();
+    // Desde el Sprint 2 /laboratorios es el catálogo (HU-04), ya no «Próximamente».
+    await expect(h1(page)).toHaveText(interfaz.laboratorios.titulo);
   });
 
   for (const width of [320, 375, 768, 1280]) {

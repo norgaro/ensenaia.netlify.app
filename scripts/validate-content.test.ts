@@ -1,7 +1,7 @@
 // El validador por consola acepta el contenido real y rechaza uno roto con mensajes en español.
 // @vitest-environment node
-import { execFileSync } from 'node:child_process';
-import { cpSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,24 +12,18 @@ const contentDir = fileURLToPath(new URL('../content/', import.meta.url));
 const tempDirs: string[] = [];
 
 function run(folder?: string): { code: number; output: string } {
-  try {
-    const output = execFileSync(process.execPath, folder ? [script, folder] : [script], {
-      encoding: 'utf8',
-      stdio: 'pipe',
-    });
-    return { code: 0, output };
-  } catch (error) {
-    const failure = error as { status: number; stdout: string; stderr: string };
-    return { code: failure.status, output: `${failure.stdout}${failure.stderr}` };
-  }
+  // spawnSync junta stdout y stderr también cuando termina bien (los avisos salen por stderr).
+  const result = spawnSync(process.execPath, folder ? [script, folder] : [script], { encoding: 'utf8' });
+  return { code: result.status ?? 1, output: `${result.stdout}${result.stderr}` };
 }
 
 function brokenCopy(): string {
   const dir = mkdtempSync(join(tmpdir(), 'ensenaia-contenido-'));
   tempDirs.push(dir);
-  for (const file of ['interfaz.json', 'bienvenida.json', 'introduccion.json']) {
+  for (const file of ['interfaz.json', 'bienvenida.json', 'introduccion.json', 'niveles.json']) {
     cpSync(join(contentDir, file), join(dir, file));
   }
+  cpSync(join(contentDir, 'laboratorios'), join(dir, 'laboratorios'), { recursive: true });
   return dir;
 }
 
@@ -41,7 +35,7 @@ describe('npm run validate:content', () => {
   it('acepta el contenido real', () => {
     const result = run();
     expect(result.code).toBe(0);
-    expect(result.output).toMatch(/Contenido válido/);
+    expect(result.output).toMatch(/Contenido válido: 7 archivos revisados \(3 laboratorios\)/);
   });
 
   it('rechaza un JSON mal escrito y explica qué corregir', () => {
@@ -62,5 +56,32 @@ describe('npm run validate:content', () => {
     expect(result.code).toBe(1);
     expect(result.output).toContain('introduccion.json › contador: falta la variable {total}');
     expect(result.output).toMatch(/La app no se compila/);
+  });
+
+  it('rechaza un laboratorio con la respuesta correcta inexistente (HU-12-CA3)', () => {
+    const dir = brokenCopy();
+    const file = join(dir, 'laboratorios', 'lab-02-animar-imagen-con-ia.json');
+    const lab = JSON.parse(readFileSync(file, 'utf8')) as { examen: { preguntas: { correcta: string }[] } };
+    lab.examen.preguntas[2]!.correcta = 'z';
+    writeFileSync(file, JSON.stringify(lab));
+    const result = run(dir);
+    expect(result.code).toBe(1);
+    expect(result.output).toContain(
+      'laboratorios/lab-02-animar-imagen-con-ia.json › examen.preguntas[2].correcta: "z" no es ninguna de las opciones',
+    );
+  });
+
+  it('un laboratorio de más es válido pero da un aviso (D-02)', () => {
+    const dir = brokenCopy();
+    const lab = JSON.parse(readFileSync(join(dir, 'laboratorios', 'lab-01-editar-foto-con-ia.json'), 'utf8')) as {
+      id: string;
+      orden: number;
+    };
+    lab.id = 'lab-04-prueba';
+    lab.orden = 4;
+    writeFileSync(join(dir, 'laboratorios', 'lab-04-prueba.json'), JSON.stringify(lab));
+    const result = run(dir);
+    expect(result.code).toBe(0);
+    expect(result.output).toContain('Aviso: laboratorios: el Nivel 1 tiene 4 laboratorio(s)');
   });
 });

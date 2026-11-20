@@ -41,6 +41,26 @@
   background: var(--color-primario-suave);
 }
 
+/* Destructivo: solo dentro de diálogos de confirmación. */
+.danger {
+  background: var(--color-error);
+  border-color: var(--color-error);
+  color: var(--color-blanco);
+}
+
+.danger:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* No disponible: sigue enfocable, sin hover, con borde punteado. */
+.button[aria-disabled='true'] {
+  background: var(--color-deshabilitado-fondo);
+  border: 2px dashed var(--color-borde-punteado);
+  color: var(--color-texto-suave);
+  cursor: not-allowed;
+}
+
 @media (min-width: 768px) {
   .button {
     width: auto;

@@ -1,0 +1,74 @@
+{
+  "id": "lab-02-animar-imagen-con-ia",
+  "nivel": 1,
+  "orden": 2,
+  "titulo": "Animar una imagen con IA",
+  "descripcion": "Aprendé a darle movimiento a una foto o a un meme con Meta IA, gratis y sin instalar ninguna app nueva.",
+  "objetivo": "Aprender a pedirle a Meta IA que convierta una imagen fija en un video corto.",
+  "video": {
+    "proveedor": "youtube",
+    "youtubeId": "lg-rAtJiFx0",
+    "duracionSegundos": 51,
+    "tieneSubtitulos": true
+  },
+  "fuente": "content/transcripciones/lab-02-animar-imagen-con-ia.md",
+  "examen": {
+    "preguntas": [
+      {
+        "id": "que-se-aprende",
+        "enunciado": "¿Qué enseña a hacer este video?",
+        "opciones": [
+          { "id": "a", "texto": "Cambiar el fondo de una foto" },
+          { "id": "b", "texto": "Darle movimiento a una foto o imagen fija" },
+          { "id": "c", "texto": "Escribir el texto de un meme" }
+        ],
+        "correcta": "b",
+        "explicacion": "El video enseña a animar una imagen fija, como una foto o un meme: la IA la convierte en un video corto donde la imagen cobra vida."
+      },
+      {
+        "id": "que-ia",
+        "enunciado": "¿Qué inteligencia artificial se usa en el video?",
+        "opciones": [
+          { "id": "a", "texto": "Gemini, de Google" },
+          { "id": "b", "texto": "ChatGPT" },
+          { "id": "c", "texto": "Meta IA, la inteligencia artificial de Meta" }
+        ],
+        "correcta": "c",
+        "explicacion": "Se usa Meta IA, la inteligencia artificial de Meta."
+      },
+      {
+        "id": "costo",
+        "enunciado": "Según el autor del video, ¿cuánto cuesta usarla?",
+        "opciones": [
+          { "id": "a", "texto": "Es totalmente gratis" },
+          { "id": "b", "texto": "Hay que pagar todos los meses" },
+          { "id": "c", "texto": "Es gratis solo la primera vez" }
+        ],
+        "correcta": "a",
+        "explicacion": "El autor dice que es fácil y totalmente gratis."
+      },
+      {
+        "id": "como-se-hace",
+        "enunciado": "¿Qué hay que hacer para animar una imagen?",
+        "opciones": [
+          { "id": "a", "texto": "Grabar un video con el celular y subirlo" },
+          { "id": "b", "texto": "Dibujar la imagen de nuevo dentro de la app" },
+          { "id": "c", "texto": "Subir la imagen a Meta IA y pedirle que la convierta en video" }
+        ],
+        "correcta": "c",
+        "explicacion": "Subís la imagen a Meta IA y le pedís que la convierta en video. La IA genera un clip corto."
+      },
+      {
+        "id": "donde-esta",
+        "enunciado": "¿Dónde podés encontrar Meta IA?",
+        "opciones": [
+          { "id": "a", "texto": "Dentro de WhatsApp, Instagram y en meta.ai" },
+          { "id": "b", "texto": "Solo en una app que hay que instalar aparte" },
+          { "id": "c", "texto": "Solo en computadoras, no en el celular" }
+        ],
+        "correcta": "a",
+        "explicacion": "Meta IA está dentro de WhatsApp, Instagram y meta.ai, así que no hace falta instalar otra app."
+      }
+    ]
+  }
+}

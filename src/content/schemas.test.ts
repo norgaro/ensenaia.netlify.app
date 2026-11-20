@@ -109,6 +109,21 @@ describe('interfaz.json inválido', () => {
     expect(result.some((m) => m.startsWith('interfaz.json › noEncontrada.seccion:') && m.includes('otra'))).toBe(true);
   });
 
+  it('valida los textos nuevos del Sprint 2 (laboratorios, laboratorio y video)', () => {
+    const raw = copy(interfazJson);
+    raw.laboratorios.avance = '{aprobados} aprobados';
+    raw.laboratorio.rotulo = 'Laboratorio';
+    raw.comun.tituloPagina.laboratorio = '{titulo} — EnseñaIA';
+    delete (raw.video as Partial<typeof raw.video>).cargando;
+    const result = messages('interfaz', raw);
+    expect(result).toContain('interfaz.json › laboratorios.avance: falta la variable {total}');
+    expect(result).toContain('interfaz.json › laboratorio.rotulo: falta la variable {numero}');
+    expect(result.some((m) => m.startsWith('interfaz.json › comun.tituloPagina.laboratorio: la variable {titulo}'))).toBe(
+      true,
+    );
+    expect(result).toContain('interfaz.json › video.cargando: falta este texto');
+  });
+
   it('un archivo que no es objeto se rechaza sin romper', () => {
     expect(validateFile('interfaz', 'texto').data).toBeNull();
     expect(validateFile('interfaz', undefined).issues.length).toBeGreaterThan(0);

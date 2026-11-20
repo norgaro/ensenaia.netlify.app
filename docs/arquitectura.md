@@ -32,9 +32,9 @@ Proyecto_AppWeb_enseñaIA/
 │  ├─ niveles.json                  ← nombre y textos de cada nivel (HU-04, HU-09, HU-11)
 │  ├─ certificado.json              ← textos del PDF y del formulario (HU-10)
 │  ├─ laboratorios/                 ← UN archivo por laboratorio (video + objetivo + examen)
-│  │  ├─ editar-foto-con-ia.json
-│  │  ├─ animar-imagen-con-ia.json
-│  │  └─ escribir-un-buen-prompt.json
+│  │  ├─ lab-01-editar-foto-con-ia.json
+│  │  ├─ lab-02-animar-imagen-con-ia.json
+│  │  └─ lab-03-escribir-un-buen-prompt.json
 │  ├─ transcripciones/              ← insumo del PO (resúmenes .md). La app NO lo carga.
 │  └─ borradores/                   ← borradores del Contenidista. La app NO lo carga.
 ├─ public/
@@ -107,6 +107,7 @@ Resuelve las rutas marcadas PROPUESTA en `docs/ux.md` §2. Se usa `createBrowser
 | P6 Resultado | `/laboratorios/:labId/resultado` | App | Se llega con `navigate(..., { replace: true })` desde el examen: "atrás" vuelve a P4, no al examen. Sin intento en memoria (p. ej. recarga) → redirige a P4 con aviso. |
 | P7 Certificado | `/niveles/:nivel/certificado` | App | `:nivel` = número. Nivel inexistente → P8. Nivel no completado → redirige a `/laboratorios` con aviso (HU-10-CA5). |
 | P8 No encontrada | `*` | App | Variantes de texto: general, laboratorio, sección. |
+| P10 Planes (provisoria, D-15) | `/planes` | App | Carga diferida. Por ahora muestra «Próximamente» (`interfaz.json › planes`). Se llega desde «Activar» del nivel siguiente. |
 | P9 Error inesperado | **sin ruta** | — | `errorElement` en la ruta raíz (captura errores de render y de carga de pantallas). Botones "Volver al inicio" y "Probar de nuevo" (recarga). |
 
 Detalles:
@@ -259,7 +260,7 @@ Los tipos TypeScript se derivan de los esquemas (`z.infer`): una sola fuente de 
 ### 4.3 Carga y validación
 
 - **Al compilar:** Vite empaqueta los JSON (`import.meta.glob('/content/laboratorios/*.json', { eager: true })` y los archivos fijos). No hay pedidos de red para el contenido: siempre está disponible, también sin internet.
-- **Validador por consola (HU-12-CA3):** `npm run validate:content` ejecuta `scripts/validate-content.ts` con los **mismos esquemas**. Muestra, en español, archivo + ubicación + qué corregir (p. ej. `laboratorios/animar-imagen-con-ia.json › examen.preguntas[2].correcta: "c" no es ninguna de las opciones`). Se ejecuta antes de cada `build` y en `npm test`: **un contenido inválido nunca llega a la app que prueba el PO**.
+- **Validador por consola (HU-12-CA3):** `npm run validate:content` ejecuta `scripts/validate-content.ts` con los **mismos esquemas**. Muestra, en español, archivo + ubicación + qué corregir (p. ej. `laboratorios/lab-02-animar-imagen-con-ia.json › examen.preguntas[2].correcta: "c" no es ninguna de las opciones`). Se ejecuta antes de cada `build` y en `npm test`: **un contenido inválido nunca llega a la app que prueba el PO**.
 - **Al arrancar la app:** `loadContent()` valida de nuevo (defensa en profundidad, costo de milisegundos).
   - En desarrollo: pantalla de error con el detalle de Zod para el equipo.
   - En producción (caso que el validador impide): P9 sin detalles técnicos.
@@ -352,7 +353,7 @@ Qué **no** se guarda: las respuestas de un intento en curso ni el detalle del �
 - **Aprobación (D-05):** se aprueba si `correctas × 10 ≥ total × 7` (cálculo con enteros para evitar errores de redondeo: con 6 preguntas hacen falta 5; con 5, 4; con 7, 5; con 8, 6). La nota visible es `Math.round(correctas / total × 100)`.
 - **Mejor nota:** se reemplaza solo si la nueva es mayor. Un intento peor no quita *Aprobado*.
 - **Nivel completado:** todos los laboratorios de ese nivel (según el contenido actual) aprobados y al menos uno existente.
-- **Nivel desbloqueado:** el Nivel 1 siempre; el nivel N+1 cuando el N está completado **y** tiene laboratorios en el contenido.
+- **Acceso a un nivel (`levelAccess`, D-15):** el Nivel 1 siempre `unlocked`. El nivel N+1 con el N completado: `unlocked` si tiene laboratorios en el contenido; `available` si no tiene (muestra «Activar» → `/planes`, planes pagos). Si el N no está completado: `locked` («Bloqueado» + `textoBloqueado`).
 - **Orden de laboratorios:** recomendado, no obligatorio (ux.md decisión 6). Si el PO prefiere orden obligatorio, es una regla más en `selectors.ts`, sin cambiar el modelo.
 - **Mezcla del examen (HU-07-CA4):** Fisher–Yates sobre preguntas y opciones al iniciar cada intento, con generador aleatorio inyectable (tests deterministas). El orden queda fijo durante el intento.
 - **Reiniciar mi progreso (HU-06-CA3):** borra la clave completa (incluidos datos del certificado y pedidos) tras la confirmación. Ver P-1.

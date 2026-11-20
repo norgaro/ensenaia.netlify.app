@@ -1,0 +1,197 @@
+// Almacén del progreso: guardado, datos dañados, modo en memoria, reinicio y otras pestañas (HU-06).
+import { describe, expect, it, vi } from 'vitest';
+import { FakeStorage } from '@/test/fakeStorage.ts';
+import { migrateProgress, type Migration } from './migrations.ts';
+import { emptyProgress, PROGRESS_BACKUP_KEY, PROGRESS_KEY, type Progress } from './progressSchema.ts';
+import { createProgressStore, getBrowserStorage } from './progressStore.ts';
+
+const NOW = new Date('2026-11-20T12:00:00.000Z');
+const now = () => NOW;
+
+function saved(storage: FakeStorage): Progress {
+  return JSON.parse(storage.items.get(PROGRESS_KEY) ?? 'null') as Progress;
+}
+
+describe('createProgressStore', () => {
+  it('sin nada guardado empieza con el progreso vacío v1', () => {
+    const store = createProgressStore({ storage: new FakeStorage(), now });
+    expect(store.getState()).toEqual({
+      progress: emptyProgress(NOW),
+      persistence: 'local',
+      damaged: false,
+      saveFailed: false,
+    });
+  });
+
+  it('HU-06-CA1: marcar visto guarda en ensenaia.progreso y se recupera al reabrir', () => {
+    const storage = new FakeStorage();
+    createProgressStore({ storage, now }).markVideoWatched('lab-01-editar-foto-con-ia', 'reproductor');
+    expect(saved(storage).laboratorios['lab-01-editar-foto-con-ia']).toEqual({
+      videoVisto: true,
+      videoVistoOrigen: 'reproductor',
+      videoVistoEn: NOW.toISOString(),
+      intentos: 0,
+      aprobado: false,
+    });
+    const reopened = createProgressStore({ storage, now });
+    expect(reopened.getState().progress.laboratorios['lab-01-editar-foto-con-ia']?.videoVisto).toBe(true);
+  });
+
+  it('«Ya lo vi» guarda el origen manual (D-10)', () => {
+    const storage = new FakeStorage();
+    createProgressStore({ storage, now }).markVideoWatched('lab-02-animar-imagen-con-ia', 'manual');
+    expect(saved(storage).laboratorios['lab-02-animar-imagen-con-ia']?.videoVistoOrigen).toBe('manual');
+  });
+
+  it('HU-06-CA8: marcar visto es idempotente y no pisa «Aprobado»', () => {
+    const approved: Progress = {
+      ...emptyProgress(NOW),
+      laboratorios: { 'lab-01-x': { videoVisto: true, intentos: 2, mejorNota: 83, aprobado: true } },
+    };
+    const storage = new FakeStorage({ [PROGRESS_KEY]: JSON.stringify(approved) });
+    const store = createProgressStore({ storage, now });
+    const listener = vi.fn();
+    store.subscribe(listener);
+    const before = store.getState();
+    store.markVideoWatched('lab-01-x', 'reproductor');
+    store.markVideoWatched('lab-01-x', 'manual');
+    expect(store.getState()).toBe(before);
+    expect(listener).not.toHaveBeenCalled();
+    expect(saved(storage).laboratorios['lab-01-x']).toEqual(approved.laboratorios['lab-01-x']);
+  });
+
+  it('avisa a los suscriptores cuando cambia y deja de avisar al desuscribirse', () => {
+    const store = createProgressStore({ storage: new FakeStorage(), now });
+    const listener = vi.fn();
+    const unsubscribe = store.subscribe(listener);
+    store.markVideoWatched('lab-a', 'reproductor');
+    expect(listener).toHaveBeenCalledTimes(1);
+    unsubscribe();
+    store.markVideoWatched('lab-b', 'reproductor');
+    expect(listener).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ['JSON roto', '{ esto no es json'],
+    ['esquema inválido', JSON.stringify({ version: 1, laboratorios: 'x' })],
+    ['versión mayor desconocida', JSON.stringify({ ...emptyProgress(NOW), version: 99 })],
+    ['sin versión', JSON.stringify({ laboratorios: {} })],
+  ])('HU-06-CA6: datos dañados (%s) → respaldo, empezar de cero y aviso', (_, text) => {
+    const storage = new FakeStorage({ [PROGRESS_KEY]: text });
+    const store = createProgressStore({ storage, now });
+    expect(store.getState().damaged).toBe(true);
+    expect(store.getState().progress).toEqual(emptyProgress(NOW));
+    expect(storage.items.get(PROGRESS_BACKUP_KEY)).toBe(text);
+    // El dato dañado se quita: en la próxima visita no se vuelve a avisar.
+    expect(storage.items.has(PROGRESS_KEY)).toBe(false);
+    expect(createProgressStore({ storage, now }).getState().damaged).toBe(false);
+  });
+
+  it('HU-06-CA5: sin almacenamiento trabaja en memoria', () => {
+    const store = createProgressStore({ storage: null, now });
+    expect(store.getState().persistence).toBe('memory');
+    store.markVideoWatched('lab-a', 'reproductor');
+    expect(store.getState().progress.laboratorios['lab-a']?.videoVisto).toBe(true);
+    expect(store.getState().saveFailed).toBe(false);
+  });
+
+  it('HU-06-CA5: si leer falla, pasa a memoria', () => {
+    const storage = new FakeStorage();
+    storage.failOnRead = true;
+    expect(createProgressStore({ storage, now }).getState().persistence).toBe('memory');
+  });
+
+  it('si guardar falla (espacio lleno) sigue en memoria y lo avisa', () => {
+    const storage = new FakeStorage();
+    const store = createProgressStore({ storage, now });
+    storage.failOnWrite = true;
+    store.markVideoWatched('lab-a', 'reproductor');
+    expect(store.getState().saveFailed).toBe(true);
+    expect(store.getState().progress.laboratorios['lab-a']?.videoVisto).toBe(true);
+    storage.failOnWrite = false;
+    store.markVideoWatched('lab-b', 'reproductor');
+    expect(store.getState().saveFailed).toBe(false);
+  });
+
+  it('HU-06-CA7: conserva laboratorios que ya no existen en el contenido', () => {
+    const old: Progress = {
+      ...emptyProgress(NOW),
+      laboratorios: { 'lab-viejo': { videoVisto: true, intentos: 0, aprobado: false } },
+    };
+    const storage = new FakeStorage({ [PROGRESS_KEY]: JSON.stringify(old) });
+    const store = createProgressStore({ storage, now });
+    store.markVideoWatched('lab-nuevo', 'reproductor');
+    expect(Object.keys(saved(storage).laboratorios).sort()).toEqual(['lab-nuevo', 'lab-viejo']);
+  });
+
+  it('HU-06-CA3 / D-13: reiniciar borra todo (incluidos certificado y respaldo)', () => {
+    const full: Progress = {
+      ...emptyProgress(NOW),
+      laboratorios: { 'lab-a': { videoVisto: true, intentos: 1, aprobado: true } },
+      certificados: { '1': { nombre: 'Ana', apellido: 'Pérez', codigo: 'EIA-N1-AAAA-BBBB', emitidoEn: NOW.toISOString() } },
+    };
+    const storage = new FakeStorage({ [PROGRESS_KEY]: JSON.stringify(full), [PROGRESS_BACKUP_KEY]: 'viejo' });
+    const store = createProgressStore({ storage, now });
+    store.reset();
+    expect(storage.items.has(PROGRESS_KEY)).toBe(false);
+    expect(storage.items.has(PROGRESS_BACKUP_KEY)).toBe(false);
+    expect(store.getState().progress).toEqual(emptyProgress(NOW));
+  });
+
+  it('evento storage: toma los cambios de otra pestaña e ignora otras claves', () => {
+    const storage = new FakeStorage();
+    const store = createProgressStore({ storage, now });
+    const other = createProgressStore({ storage, now });
+    other.markVideoWatched('lab-a', 'reproductor');
+    store.handleStorageChange('otra.clave');
+    expect(store.getState().progress.laboratorios['lab-a']).toBeUndefined();
+    store.handleStorageChange(PROGRESS_KEY);
+    expect(store.getState().progress.laboratorios['lab-a']?.videoVisto).toBe(true);
+    other.reset();
+    store.handleStorageChange(null);
+    expect(store.getState().progress.laboratorios).toEqual({});
+  });
+});
+
+describe('getBrowserStorage', () => {
+  it('devuelve localStorage si deja escribir', () => {
+    expect(getBrowserStorage()).toBe(window.localStorage);
+  });
+
+  it('devuelve null si el navegador lo bloquea', () => {
+    const spy = vi.spyOn(window, 'localStorage', 'get').mockImplementation(() => {
+      throw new Error('SecurityError');
+    });
+    expect(getBrowserStorage()).toBeNull();
+    spy.mockRestore();
+  });
+});
+
+describe('migrateProgress', () => {
+  it('un progreso v1 válido pasa sin migrar', () => {
+    expect(migrateProgress(emptyProgress(NOW))).toEqual({ ok: true, progress: emptyProgress(NOW) });
+  });
+
+  it('aplica las migraciones en cadena, en orden, antes de validar', () => {
+    const calls: number[] = [];
+    const step =
+      (from: number): Migration =>
+      (data) => {
+        calls.push(from);
+        return { ...data, version: from + 1 };
+      };
+    // Mecanismo genérico: de v1 a v3 con dos migraciones. El resultado no es un v1, así que no valida.
+    const result = migrateProgress(emptyProgress(NOW), { 1: step(1), 2: step(2) }, 3);
+    expect(calls).toEqual([1, 2]);
+    expect(result).toEqual({ ok: false, reason: 'no cumple el esquema' });
+  });
+
+  it('falla si falta una migración intermedia', () => {
+    expect(migrateProgress({ version: 1 }, {}, 3)).toEqual({ ok: false, reason: 'falta la migración desde la versión 1' });
+  });
+
+  it('rechaza lo que no es un objeto', () => {
+    expect(migrateProgress([1, 2]).ok).toBe(false);
+    expect(migrateProgress(null).ok).toBe(false);
+  });
+});

@@ -46,6 +46,7 @@ describe('Marco de página', () => {
   it('HU-03-CA4: el orden con Tab es saltar → navegación → contenido → pie', async () => {
     const user = userEvent.setup();
     renderApp('/laboratorios');
+    await screen.findByRole('heading', { level: 1, name: interfaz.laboratorios.titulo });
     await user.tab();
     expect(screen.getByRole('link', { name: comun.saltarAlContenido })).toHaveFocus();
     await user.tab();
@@ -76,7 +77,8 @@ describe('Marco de página', () => {
     // En la primera carga no se mueve el foco.
     expect(scrollTo).not.toHaveBeenCalled();
     await user.click(within(mainNav()).getByRole('link', { name: comun.nav.laboratorios }));
-    const heading = screen.getByRole('heading', { level: 1, name: interfaz.laboratorios.titulo });
+    // El catálogo se carga en diferido: el foco llega al h1 cuando aparece.
+    const heading = await screen.findByRole('heading', { level: 1, name: interfaz.laboratorios.titulo });
     await waitFor(() => expect(heading).toHaveFocus());
     expect(scrollTo).toHaveBeenCalledWith(0, 0);
     await waitFor(() => expect(document.title).toBe(comun.tituloPagina.laboratorios));

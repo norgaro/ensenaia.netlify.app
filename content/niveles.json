@@ -1,0 +1,16 @@
+{
+  "niveles": [
+    {
+      "numero": 1,
+      "titulo": "Nivel 1",
+      "descripcion": "Primeros pasos con la IA: editar una foto, animar una imagen y escribir un buen prompt.",
+      "textoBloqueado": "Este nivel está siempre disponible."
+    },
+    {
+      "numero": 2,
+      "titulo": "Nivel 2",
+      "descripcion": "Nuevos laboratorios para seguir practicando con la IA.",
+      "textoBloqueado": "Para abrirlo, primero aprobá los 3 laboratorios del Nivel 1."
+    }
+  ]
+}

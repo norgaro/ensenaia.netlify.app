@@ -1,0 +1,88 @@
+{
+  "id": "lab-01-editar-foto-con-ia",
+  "nivel": 1,
+  "orden": 1,
+  "titulo": "Editar una foto con IA",
+  "descripcion": "Aprendé a usar Nano Banana, la herramienta de imágenes de Gemini, para aparecer en una foto con quien quieras o cambiar la ropa o el fondo.",
+  "objetivo": "Aprender a subir tus fotos a Gemini y a escribir un prompt claro para que la IA cree o edite una imagen como vos querés.",
+  "video": {
+    "proveedor": "youtube",
+    "youtubeId": "HrKwGN-9W20",
+    "duracionSegundos": 65,
+    "tieneSubtitulos": true
+  },
+  "fuente": "content/transcripciones/lab-01-editar-foto-con-ia.md",
+  "examen": {
+    "preguntas": [
+      {
+        "id": "herramienta",
+        "enunciado": "¿Qué herramienta se usa en el video para crear o editar fotos?",
+        "opciones": [
+          { "id": "a", "texto": "ChatGPT" },
+          { "id": "b", "texto": "Nano Banana, la herramienta de imágenes de Gemini" },
+          { "id": "c", "texto": "Meta IA, dentro de WhatsApp" },
+          { "id": "d", "texto": "Un programa de edición que hay que comprar" }
+        ],
+        "correcta": "b",
+        "explicacion": "El video usa Nano Banana, que es la herramienta de imágenes de Gemini, la IA de Google."
+      },
+      {
+        "id": "donde-entrar",
+        "enunciado": "¿Dónde hay que entrar para empezar?",
+        "opciones": [
+          { "id": "a", "texto": "En gemini.google.com o en la app de Gemini, y elegir la opción Imagen" },
+          { "id": "b", "texto": "En Instagram, en la parte de historias" },
+          { "id": "c", "texto": "En una página para descargar e instalar un programa nuevo" }
+        ],
+        "correcta": "a",
+        "explicacion": "El primer paso es entrar a gemini.google.com o a la app de Gemini y elegir la opción Imagen."
+      },
+      {
+        "id": "fotos-a-subir",
+        "enunciado": "Si querés aparecer en una foto junto a otra persona, ¿qué fotos tenés que subir?",
+        "opciones": [
+          { "id": "a", "texto": "Solo una foto de la otra persona" },
+          { "id": "b", "texto": "Ninguna: la IA busca las fotos sola en internet" },
+          { "id": "c", "texto": "Una foto tuya y otra de la otra persona; si querés, también una del lugar" },
+          { "id": "d", "texto": "Solo una foto del lugar" }
+        ],
+        "correcta": "c",
+        "explicacion": "Se sube una foto tuya y otra de la persona con la que querés aparecer. Si querés, también podés subir una foto del lugar."
+      },
+      {
+        "id": "primero-en-el-prompt",
+        "enunciado": "Según el video, ¿qué conviene pedir primero en el prompt?",
+        "opciones": [
+          { "id": "a", "texto": "La iluminación de la foto" },
+          { "id": "b", "texto": "Cómo están las personas en la escena" },
+          { "id": "c", "texto": "El formato y el estilo, por ejemplo, una foto vertical que parezca real" }
+        ],
+        "correcta": "c",
+        "explicacion": "El prompt se arma en orden: primero el formato y el estilo, después la escena y al final la iluminación."
+      },
+      {
+        "id": "iluminacion",
+        "enunciado": "En el ejemplo del video, ¿cómo se pide la iluminación?",
+        "opciones": [
+          { "id": "a", "texto": "Que parezca una foto casera con flash" },
+          { "id": "b", "texto": "Que parezca una foto de estudio profesional" },
+          { "id": "c", "texto": "Que parezca una foto sacada de noche, sin luz" }
+        ],
+        "correcta": "a",
+        "explicacion": "Al final del prompt se pide que la foto parezca casera y sacada con flash, para que se vea más real."
+      },
+      {
+        "id": "idea-principal",
+        "enunciado": "¿Qué es lo más importante para que la IA haga el cambio que querés en una foto?",
+        "opciones": [
+          { "id": "a", "texto": "Escribir el prompt lo más corto posible" },
+          { "id": "b", "texto": "Describir el cambio con claridad en el prompt" },
+          { "id": "c", "texto": "Mandar la misma foto varias veces" },
+          { "id": "d", "texto": "Usar solo fotos de personas famosas" }
+        ],
+        "correcta": "b",
+        "explicacion": "Con este método podés editar cualquier foto tuya, por ejemplo cambiar la ropa o el fondo. La clave es describir el cambio con claridad en el prompt."
+      }
+    ]
+  }
+}

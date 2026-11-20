@@ -25,3 +25,7 @@
 | 2026-11-19 | D-13 | «Reiniciar mi progreso» borra también el certificado guardado (nombre y código); la confirmación lo dice claramente. (Responde P-1 de `arquitectura.md`.) | PO |
 | 2026-11-19 | — | Se aprueba la definición del Sprint 1 (HU-01, HU-02, HU-03). | PO |
 | 2026-11-19 | — | Se aprueba la entrega del Sprint 1 sin observaciones. | PO |
+| 2026-11-20 | — | Se aprueba la definición del Sprint 2 (HU-04, HU-05, HU-06), incluido el borrador de preguntas de examen dentro de los archivos de laboratorio. | PO |
+| 2026-11-20 | D-14 | Los 3 Shorts tienen subtítulos **automáticos** en español (verificado por Dev Web); se consideran subtítulos disponibles (`tieneSubtitulos: true`) y la app muestra la ayuda del botón CC. Los 3 Shorts permiten ser incrustados. | Propuesta del Director — **confirmada por el PO** (2026-11-20) |
+| 2026-11-20 | D-15 | Nivel 2 en el catálogo: mientras el Nivel 1 no esté completo (3 videos vistos y 3 exámenes aprobados) se muestra «Bloqueado» con el texto «Para abrirlo, primero aprobá los 3 laboratorios del Nivel 1.». Con el Nivel 1 completo se quita «Bloqueado» y aparece el botón **«Activar»**, que lleva a una sección de **planes pagos** para continuar la capacitación (`/planes`). Hasta que esa sección se desarrolle, muestra «Próximamente». Afecta a HU-11 (Sprint 4): revisar al planificarlo. | PO (review Sprint 2) |
+| 2026-11-20 | — | Se aprueba la entrega del Sprint 2 (2.ª entrega, con D-15 y BUG-S2-05 corregido). | PO |

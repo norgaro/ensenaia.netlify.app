@@ -13,9 +13,9 @@
 | 1 | HU-01 | Pantalla de bienvenida | E1 Inicio | Must | 1 | Hecho (S1) |
 | 2 | HU-03 | Navegación simple y volver al inicio | E1 Inicio | Must | 1 | Hecho (S1) |
 | 3 | HU-02 | Introducción a la IA | E1 Inicio | Must | 1 | Hecho (S1) |
-| 4 | HU-04 | Catálogo de laboratorios por nivel | E2 Laboratorios | Must | 2 | Pendiente |
-| 5 | HU-05 | Ver el video del laboratorio | E2 Laboratorios | Must | 2 | Pendiente |
-| 6 | HU-06 | Guardar mi progreso | E2 Laboratorios | Must | 2 | Pendiente |
+| 4 | HU-04 | Catálogo de laboratorios por nivel | E2 Laboratorios | Must | 2 | Hecho (S2) |
+| 5 | HU-05 | Ver el video del laboratorio | E2 Laboratorios | Must | 2 | Hecho (S2) |
+| 6 | HU-06 | Guardar mi progreso | E2 Laboratorios | Must | 2 | Hecho (S2) |
 | 7 | HU-07 | Rendir el examen del laboratorio | E3 Exámenes | Must | 3 | Pendiente |
 | 8 | HU-08 | Ver mi resultado y aprender de los errores | E3 Exámenes | Must | 3 | Pendiente |
 | 9 | HU-09 | Completar un nivel | E4 Certificados | Must | 4 | Pendiente |
@@ -71,7 +71,7 @@
 - **HU-03-CA2** El botón "atrás" del navegador funciona como se espera: cada pantalla y cada sección de la introducción es una entrada del historial; `/introduccion` redirige sin dejar entrada extra.
 - **HU-03-CA3** Si ingreso una dirección inexistente (ej. `/hola`), veo la página «No encontramos esta página» con mensaje amable, botón «Ir al inicio» y botón «Ver los laboratorios».
 - **HU-03-CA4** Se puede navegar con teclado (Tab / Enter) en el orden: «Saltar al contenido» → navegación → contenido → pie; el foco se ve siempre.
-- **HU-03-CA5** (refinado S1) «Laboratorios» (`/laboratorios`) muestra el aviso «Próximamente» con botones «Leer la introducción» y «Volver al inicio».
+- **HU-03-CA5** (refinado S1) «Laboratorios» (`/laboratorios`) muestra el aviso «Próximamente» con botones «Leer la introducción» y «Volver al inicio». **Reemplazado en S2 por HU-04** (ahora `/laboratorios` muestra el catálogo; «Próximamente» solo si el contenido no tiene laboratorios).
 - **HU-03-CA6** (refinado S1) Ante un error inesperado de la app se ve la pantalla «Algo no salió bien» con «Volver al inicio» y «Probar de nuevo», sin detalles técnicos.
 - **HU-03-CA7** (refinado S1) Sin conexión, se ve una franja arriba del contenido («Sin conexión a internet…») que desaparece sola al volver la conexión; la app sigue usable.
 - **HU-03-CA8** (refinado S1) Todas las pantallas muestran el pie de página de D-11 y la pestaña de la pantalla actual está marcada (`aria-current="page"`).
@@ -82,27 +82,46 @@
 ### HU-04 · Catálogo de laboratorios por nivel — *Must*
 **Como** usuario, **quiero** ver los laboratorios disponibles organizados por nivel, **para** saber qué puedo hacer y en qué orden.
 
-- **HU-04-CA1** Dado que elijo "Laboratorios de capacitación", veo el **Nivel 1 con 3 laboratorios habilitados**.
-- **HU-04-CA2** Cada laboratorio muestra título, descripción corta, duración aproximada del video y estado: *No iniciado / Video visto / Aprobado*.
-- **HU-04-CA3** Los niveles siguientes se muestran bloqueados con el texto de cómo desbloquearlos.
-- **HU-04-CA4** Agregar un laboratorio al catálogo solo requiere agregar su archivo de contenido (ver HU-12).
+*Pantalla P3, ruta `/laboratorios`. Contenido: `content/niveles.json` y `content/laboratorios/*.json`.*
+
+- **HU-04-CA1** Dado que elijo "Laboratorios de capacitación" (`/laboratorios`), cuando carga, entonces veo el **Nivel 1 con 3 laboratorios habilitados**, ordenados según su campo `orden`: `lab-01-editar-foto-con-ia`, `lab-02-animar-imagen-con-ia`, `lab-03-escribir-un-buen-prompt`. Cada tarjeta es un enlace a `/laboratorios/:labId`.
+- **HU-04-CA2** Cada laboratorio muestra título, descripción corta, duración aproximada del video (a partir de `duracionSegundos`, ej. «Video de 1 min») y estado: *No iniciado / Video visto / Aprobado*. Sin progreso guardado, los 3 figuran «No iniciado».
+- **HU-04-CA3** Los niveles siguientes (Nivel 2) se muestran bloqueados con el texto de cómo desbloquearlos, no son enlaces y no se pueden abrir.
+- **HU-04-CA4** (refinado S2) Agregar un laboratorio al catálogo = agregar su archivo JSON en `content/laboratorios/` (sin tocar código): test que, con un laboratorio de prueba adicional del mismo nivel, lo muestra en la posición de su `orden` (ver HU-12).
+- **HU-04-CA5** (refinado S2) Mientras carga el contenido se ven 3 tarjetas esqueleto con «Cargando…»; si el contenido falla se ve un aviso con «Probar de nuevo» y «Volver al inicio».
+- **HU-04-CA6** (refinado S2) Una dirección `/laboratorios/<id inexistente>` muestra la página no encontrada, variante «laboratorio» (con «Ver los laboratorios» e «Ir al inicio»), no la pantalla de error inesperado.
+- **HU-04-CA7** (refinado S2) La pantalla `/laboratorios` se ve bien sin scroll horizontal a 320, 375, 768 y 1280 px; en ≥ 1024 px las 3 tarjetas van en 3 columnas y en menos de 1024 px en 1 columna. El nivel bloqueado ocupa el ancho completo debajo.
+- **HU-04-CA8** (refinado S2) La pestaña «Laboratorios» queda marcada (`aria-current="page"`), el `h1` recibe el foco al entrar y cambia el título de la pestaña (HU-03-CA8/CA9).
 
 ### HU-05 · Ver el video del laboratorio — *Must*
 **Como** usuario, **quiero** ver el video del laboratorio dentro de la app, **para** aprender el tema antes de rendir el examen.
 
-- **HU-05-CA1** Dado que abro un laboratorio, veo su título, objetivo y el video.
-- **HU-05-CA2** Puedo reproducir, pausar, ajustar volumen y ver en pantalla completa.
-- **HU-05-CA3** Si el video tiene subtítulos, puedo activarlos.
-- **HU-05-CA4** Cuando el video llega al final, se marca como visto y se habilita **"Hacer el examen"** (sujeto a D-06).
-- **HU-05-CA5** Si el video no carga, veo un mensaje claro y no se rompe la app.
+*Pantalla P4, ruta `/laboratorios/:labId`. Video: YouTube Short incrustado (D-03 rev.). Reproductor y detección del final: arquitectura §5, ADR-08.*
+
+- **HU-05-CA1** Dado que abro un laboratorio (ej. `/laboratorios/lab-01-editar-foto-con-ia`), cuando carga, entonces veo su número, título, objetivo y el video incrustado (iframe de `youtube-nocookie.com` con el `youtubeId` del contenido y un `title` accesible «Video del laboratorio: [título]»), sin reproducción automática, y un enlace «Volver a los laboratorios».
+- **HU-05-CA2** (refinado S2) Los controles de reproducir, pausar, volumen y pantalla completa los provee el reproductor de YouTube; la app garantiza que el video esté incrustado **con sus controles visibles** (parámetros del reproductor sin ocultar controles) y que se permita pantalla completa (`allowfullscreen`). La app no reimplementa esos controles.
+- **HU-05-CA3** (refinado S2) Los subtítulos los provee el reproductor (botón CC). Si el contenido indica `tieneSubtitulos: true`, la pantalla muestra la línea de ayuda del botón CC; si es `false`, no la muestra.
+- **HU-05-CA4** (refinado S2) Dado que el video llega al final (YouTube informa «terminado», o la red de seguridad detecta ≤ 1 s restante), entonces el laboratorio se marca como visto (se guarda), aparece el aviso de éxito «Terminaste el video…» (`role="status"`) y se habilita **«Hacer el examen»** (D-06), sin robar el foco. Adelantar el video hasta el final cuenta como visto (ADR-08). En el Sprint 2 «Hacer el examen» lleva a `/laboratorios/:labId/examen`, que muestra el aviso «Próximamente». Mientras el video no terminó, el botón figura no disponible (`aria-disabled`, sigue enfocable) con la ayuda «Se habilita cuando termine el video.».
+- **HU-05-CA5** (refinado S2) Dado que el video no carga (el script de YouTube falla o tarda más de 10 s, el reproductor informa un error, o no hay conexión), entonces dentro del marco del video veo un mensaje claro «No pudimos cargar el video…» y tres botones: **«Probar de nuevo»**, **«Verlo en YouTube»** (enlace a `https://www.youtube.com/shorts/{youtubeId}` en pestaña nueva, avisado) y **«Ya lo vi»** (D-10). El título, el objetivo y la navegación siguen funcionando (la app no se rompe). Al usar «Ya lo vi» el laboratorio queda como visto con origen «manual» y se habilita «Hacer el examen».
+- **HU-05-CA6** (refinado S2) Dado que el video **carga bien**, entonces el botón «Ya lo vi» **no existe** en la pantalla (D-10). Si tras un error «Probar de nuevo» logra cargar el reproductor, «Ya lo vi» desaparece.
+- **HU-05-CA7** (refinado S2) Dado que el laboratorio ya figuraba como visto, entonces «Hacer el examen» está disponible desde el inicio, se ve «Video visto. Podés volver a verlo cuando quieras.» y no se depende de YouTube para habilitarlo. *La parte «si ya está aprobado se ve la mejor nota y «Hacer el examen de nuevo»» se mueve a HU-08 (Sprint 3), porque en el Sprint 2 no se puede aprobar (BUG-S2-02, decisión del Director 2026-11-20).*
+- **HU-05-CA8** (refinado S2) Dado que no hay conexión, se ve el estado de error del video más la franja global «Sin conexión…»; al volver la conexión el video se reintenta solo.
+- **HU-05-CA9** (refinado S2) Disposición: reproductor 9:16 centrado en celular con alto máximo del 75 % de la pantalla; en ≥ 768 px video a la izquierda y texto/acción a la derecha; sin scroll horizontal a 320, 375, 768 y 1280 px.
+- **HU-05-CA10** (refinado S2) La pestaña «Laboratorios» queda marcada, el `h1` recibe el foco al entrar y cambia el título de la pestaña.
 
 ### HU-06 · Guardar mi progreso — *Must*
 **Como** usuario, **quiero** que la app recuerde lo que ya hice, **para** continuar donde lo dejé.
 
-- **HU-06-CA1** Dado que vi un video o aprobé un examen, cuando cierro y vuelvo a abrir la app en el mismo navegador, entonces veo mi progreso.
-- **HU-06-CA2** En la pantalla de laboratorios veo el avance del nivel (ej.: "1 de 3 aprobados").
-- **HU-06-CA3** Hay una opción "Reiniciar mi progreso" que pide confirmación.
-- **HU-06-CA4** Se informa al usuario, en lenguaje simple, que el progreso queda guardado solo en este navegador.
+*Progreso en `localStorage`, clave `ensenaia.progreso` (respaldo `ensenaia.progreso.respaldo`), modelo v1 (arquitectura §6). Diálogo D1.*
+
+- **HU-06-CA1** Dado que vi un video (en Sprint 2; aprobar un examen se verifica desde el Sprint 3), cuando cierro y vuelvo a abrir la app (recargo la página) en el mismo navegador, entonces el laboratorio sigue como «Video visto» en el catálogo y en su pantalla.
+- **HU-06-CA2** (refinado S2) En la pantalla de laboratorios veo el avance del nivel como «N de 3 aprobados» (texto y barra de progreso; con progreso vacío, «0 de 3 aprobados»). Contar «aprobados» (no «vistos») es lo que cambia al aprobar exámenes (Sprint 3). El orden de los laboratorios es **recomendado, no obligatorio**: se sugiere empezar por el 1, pero cualquiera se puede abrir sin haber hecho los anteriores.
+- **HU-06-CA3** (refinado S2) Hay un botón «Reiniciar mi progreso» (al final de P3) que abre el diálogo D1 de confirmación. El diálogo aclara que se borra **todo el avance y también el certificado guardado** (nombre y código) (D-13), con opción segura «Cancelar» enfocada primero y botón destructivo para confirmar. Si confirmo, se borra `ensenaia.progreso` y todos los laboratorios vuelven a «No iniciado» y «0 de 3 aprobados». Si cancelo o presiono `Esc`, no se borra nada y el foco vuelve al botón que abrió el diálogo.
+- **HU-06-CA4** Se informa al usuario, en lenguaje simple, que el progreso queda guardado solo en este navegador (aviso informativo siempre visible en P3).
+- **HU-06-CA5** (refinado S2) Dado que el navegador no permite guardar (`localStorage` no disponible o falla al escribir), entonces la app sigue funcionando con el progreso en memoria y muestra un aviso: «Tu navegador no deja guardar el avance. Podés seguir, pero no se recordará.» (texto final en `interfaz.json`).
+- **HU-06-CA6** (refinado S2) Dado que los datos guardados están dañados (JSON inválido, esquema inválido o versión desconocida mayor), entonces la app copia el texto original a `ensenaia.progreso.respaldo`, empieza de cero y muestra un aviso suave: «No pudimos leer tu avance anterior. Empezás de cero.». La app no se rompe.
+- **HU-06-CA7** (refinado S2) Los laboratorios guardados en el progreso que ya no existen en el contenido se conservan pero no se muestran ni cuentan en el avance.
+- **HU-06-CA8** (refinado S2) Marcar el video como visto es idempotente: ver el final varias veces no duplica ni cambia el estado, y no pisa un estado «Aprobado» existente.
 
 ## E3 — Exámenes
 
