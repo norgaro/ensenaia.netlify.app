@@ -1,4 +1,4 @@
-// Auditoría axe del Sprint 2: P3, P4, D1 (diálogo de reinicio), estado de error del video, P5 provisoria y P8 «laboratorio».
+// Auditoría axe del Sprint 2: P3, P4, D1 (diálogo de reinicio), estado de error del video y P8 «laboratorio».
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { test, expect, interfaz, labs, lab1, h1, seedProgress } from './helpers';
@@ -62,13 +62,6 @@ test('@a11y axe D1 diálogo «Reiniciar mi progreso» abierto', async ({ page })
   await page.goto('/laboratorios');
   await page.getByRole('button', { name: interfaz.laboratorios.reiniciar.boton }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
-  await audit(page);
-});
-
-test('@a11y axe P5 provisoria «Próximamente» del examen', async ({ page }) => {
-  await seedProgress(page, [{ id: lab1.id }]);
-  await page.goto(`/laboratorios/${lab1.id}/examen`);
-  await expect(h1(page)).toHaveText(interfaz.laboratorio.examenProximamente.titulo);
   await audit(page);
 });
 

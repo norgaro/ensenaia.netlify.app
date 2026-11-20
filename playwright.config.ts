@@ -2,7 +2,8 @@ import { defineConfig, devices } from '@playwright/test';
 
 // Pruebas punta a punta (docs/arquitectura.md §9). Se prueba el build real (vite preview).
 // Proyectos: Chrome (Chromium) y Edge, en celular (375 px) y escritorio (1280 px).
-const PORT = 4173;
+// Puerto distinto de 4173: el PO puede tener la app abierta ahí. Se puede cambiar con E2E_PORT.
+const PORT = Number(process.env.E2E_PORT ?? 4174);
 const mobile = { width: 375, height: 667 };
 const desktop = { width: 1280, height: 800 };
 

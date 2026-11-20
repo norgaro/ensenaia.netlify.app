@@ -86,14 +86,6 @@ const scenes: { name: string; run: (page: Page, yt: import('./youtube').FakeYouT
     },
   },
   {
-    name: 'examen-proximamente',
-    run: async (page) => {
-      await seedProgress(page, [{ id: lab1.id }]);
-      await page.goto(`/laboratorios/${lab1.id}/examen`);
-      await h1(page).waitFor();
-    },
-  },
-  {
     name: 'laboratorio-no-encontrado',
     run: async (page) => {
       await page.goto('/laboratorios/no-existe');

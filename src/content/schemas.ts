@@ -376,6 +376,7 @@ export const Interface = z.strictObject({
       laboratorios: ShortText,
       laboratorio: Template(['tituloLaboratorio']),
       examen: Template(['tituloLaboratorio']),
+      resultado: Template(['tituloLaboratorio']),
       planes: ShortText,
       noEncontrada: ShortText,
       error: ShortText,
@@ -440,12 +441,63 @@ export const Interface = z.strictObject({
     botonExamen: ShortText,
     ayudaExamen: ShortText,
     avisoPrimeroVideo: ShortText,
-    examenProximamente: z.strictObject({
+    // Sprint 3: laboratorio aprobado (HU-08-CA10).
+    aprobado: z.strictObject({
+      texto: Template(['nota']),
+      botonRepetir: ShortText,
+    }),
+  }),
+  // P5 — Examen y diálogo D2 (HU-07).
+  examen: z.strictObject({
+    encabezado: Template(['tituloLaboratorio']),
+    botonSalir: ShortText,
+    contador: Template(['actual', 'total']),
+    progresoEtiqueta: ShortText,
+    botonAnterior: ShortText,
+    botonSiguiente: ShortText,
+    botonVerResultado: ShortText,
+    ayudaElegir: ShortText,
+    dialogoSalir: z.strictObject({
       titulo: ShortText,
       texto: ShortText,
-      botonLaboratorio: ShortText,
-      botonCatalogo: ShortText,
+      botonQuedarse: ShortText,
+      botonSalir: ShortText,
     }),
+  }),
+  // P6 — Resultado (HU-08).
+  resultado: z.strictObject({
+    titulo: Template(['tituloLaboratorio']),
+    nota: Template(['nota']),
+    correctas: Template(['correctas', 'total']),
+    aprobaste: z.strictObject({
+      titulo: ShortText,
+      mejorNota: Template(['nota']),
+    }),
+    noAprobaste: z.strictObject({
+      titulo: ShortText,
+      tituloYaAprobado: ShortText, // OBS-S3-01: reintento peor en un lab ya aprobado
+      paraAprobar: Template(['necesarias', 'total']),
+      animo: ShortText,
+    }),
+    mejorNotaSigue: Template(['nota']),
+    todasBien: ShortText,
+    nivelCompleto: Template(['nivel']),
+    repaso: z.strictObject({
+      titulo: Template(['cantidad']),
+      pregunta: Template(['numero']),
+      tuRespuesta: ShortText,
+      respuestaCorrecta: ShortText,
+      porQue: ShortText,
+    }),
+    botonReintentar: ShortText,
+    botonVideo: ShortText,
+    botonLaboratorios: ShortText,
+    anuncio: z.strictObject({
+      aprobaste: Template(['nota', 'correctas', 'total']),
+      noAprobaste: Template(['nota', 'correctas', 'total']),
+    }),
+    noDisponible: ShortText,
+    noSePudoGuardar: ShortText,
   }),
   video: z.strictObject({
     tituloReproductor: Template(['titulo']),

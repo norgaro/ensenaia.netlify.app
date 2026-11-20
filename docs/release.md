@@ -67,3 +67,7 @@ Ninguna en el MVP.
 
 ## Publicación (Netlify) y CI
 Pendiente: no configurado. Requiere aprobación explícita del PO (HU-14). Se necesitará `netlify.toml` con la regla `/* /index.html 200`. No se publicó nada ni se hizo push.
+
+## Sprint 3
+- Playwright corre en el puerto **4174** (configurable con `E2E_PORT`) para no chocar con la app del PO en 4173.
+- `iniciar_app.bat` ejecutado por el Director (2026-11-20): compila y responde 200 en `/laboratorios`, `/laboratorios/:labId/examen` y `/planes`.

@@ -7,10 +7,12 @@ interface ProgressBarProps {
   /** Texto que leen los lectores de pantalla, p. ej. "Sección 2 de 5". */
   valueText: string;
   /** id del texto visible que nombra la barra. */
-  labelledBy: string;
+  labelledBy?: string;
+  /** Nombre accesible de la barra, si no hay un texto visible que la nombre. */
+  label?: string;
 }
 
-export function ProgressBar({ value, max, valueText, labelledBy }: ProgressBarProps) {
+export function ProgressBar({ value, max, valueText, labelledBy, label }: ProgressBarProps) {
   const percent = max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;
   return (
     <div
@@ -21,6 +23,7 @@ export function ProgressBar({ value, max, valueText, labelledBy }: ProgressBarPr
       aria-valuenow={value}
       aria-valuetext={valueText}
       aria-labelledby={labelledBy}
+      aria-label={label}
     >
       <div className={styles.fill} style={{ width: `${percent}%` }} />
     </div>

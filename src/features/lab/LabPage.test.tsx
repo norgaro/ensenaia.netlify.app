@@ -1,4 +1,4 @@
-// P4 — Laboratorio (HU-05) y P5 provisoria «Próximamente», con el reproductor falso.
+// P4 — Laboratorio (HU-05, HU-08-CA10) y accesos a P5, con el reproductor falso.
 import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
@@ -107,7 +107,7 @@ describe('P4 Laboratorio', () => {
     expect(link).toHaveAttribute('href', `${LAB_PATH}/examen`);
     await user.click(link);
     expect(router.state.location.pathname).toBe(`${LAB_PATH}/examen`);
-    expect(await screen.findByText(laboratorio.examenProximamente.texto)).toBeInTheDocument();
+    expect(await screen.findByText(formatTemplate(interfaz.examen.contador, { actual: 1, total: lab.examen.preguntas.length }))).toBeInTheDocument();
   });
 
   it('HU-05-CA5/D-10: si el video no carga, «Ya lo vi» marca visto con origen manual y habilita el examen', async () => {
@@ -132,6 +132,20 @@ describe('P4 Laboratorio', () => {
     await openLab({ progressStore: watchedStore() });
     expect(screen.getByText(laboratorio.estadoVideo.yaVisto)).toBeInTheDocument();
     expect(examButton()).toHaveAttribute('href', `${LAB_PATH}/examen`);
+  });
+
+  it('HU-08-CA10: aprobado → «Aprobado. Tu mejor nota: X %» y «Hacer el examen de nuevo» secundario', async () => {
+    const progress: Progress = {
+      ...emptyProgress(NOW),
+      laboratorios: { [lab.id]: { videoVisto: true, intentos: 2, mejorNota: 86, aprobado: true } },
+    };
+    const store = createProgressStore({ storage: new FakeStorage({ [PROGRESS_KEY]: JSON.stringify(progress) }) });
+    await openLab({ progressStore: store });
+    expect(screen.getByText(formatTemplate(laboratorio.aprobado.texto, { nota: 86 }))).toBeInTheDocument();
+    expect(screen.queryByText(laboratorio.estadoVideo.yaVisto)).toBeNull();
+    const again = screen.getByRole('link', { name: laboratorio.aprobado.botonRepetir });
+    expect(again).toHaveAttribute('href', `${LAB_PATH}/examen`);
+    expect(screen.queryByRole('link', { name: laboratorio.botonExamen })).toBeNull();
   });
 
   it('si falla el guardado lo avisa en la pantalla del laboratorio', async () => {
@@ -162,25 +176,7 @@ describe('P4 Laboratorio', () => {
   });
 });
 
-describe('P5 provisoria — examen «Próximamente»', () => {
-  it('con el video visto muestra «Próximamente» con sus dos botones', async () => {
-    renderApp(`${LAB_PATH}/examen`, { progressStore: watchedStore('manual') });
-    expect(
-      await screen.findByRole('heading', { level: 1, name: laboratorio.examenProximamente.titulo }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: laboratorio.examenProximamente.botonLaboratorio })).toHaveAttribute(
-      'href',
-      LAB_PATH,
-    );
-    expect(screen.getByRole('link', { name: laboratorio.examenProximamente.botonCatalogo })).toHaveAttribute(
-      'href',
-      '/laboratorios',
-    );
-    await waitFor(() =>
-      expect(document.title).toBe(formatTemplate(comun.tituloPagina.examen, { tituloLaboratorio: lab.titulo })),
-    );
-  });
-
+describe('P5 — accesos desde el laboratorio', () => {
   it('sin el video visto vuelve al laboratorio con el aviso «Primero mirá el video»', async () => {
     const { router } = renderApp(`${LAB_PATH}/examen`);
     expect(await screen.findByText(laboratorio.avisoPrimeroVideo)).toBeInTheDocument();

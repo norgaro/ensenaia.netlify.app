@@ -3,10 +3,12 @@
 import { render } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider, type RouteObject } from 'react-router';
 import { routes } from '@/app/router.tsx';
+import { ExamAttemptProvider } from '@/features/exam/ExamAttemptContext.tsx';
 import { ContentProvider, type AppContent } from '@/content/ContentProvider.tsx';
 import { loadContent } from '@/content/loadContent.ts';
 import { VideoAdapterProvider } from '@/features/video/VideoAdapterContext.tsx';
 import type { VideoPlayerAdapter } from '@/features/video/videoAdapter.ts';
+import type { RandomSource } from '@/lib/shuffle.ts';
 import { ProgressProvider } from '@/progress/ProgressProvider.tsx';
 import { createProgressStore, type ProgressStore } from '@/progress/progressStore.ts';
 import { FakeStorage } from './fakeStorage.ts';
@@ -29,6 +31,8 @@ interface RenderAppOptions {
   progressStore?: ProgressStore;
   /** Reproductor de video (por defecto, el doble FakeVideoAdapter). */
   videoAdapter?: VideoPlayerAdapter;
+  /** Generador aleatorio de la mezcla del examen (por defecto, Math.random). */
+  random?: RandomSource;
   /** Estado de navegación de la primera entrada (p. ej. avisos tras una redirección). */
   state?: unknown;
 }
@@ -47,7 +51,9 @@ export function renderApp(path: string | string[], options: RenderAppOptions = {
     <ContentProvider content={content}>
       <ProgressProvider store={progressStore}>
         <VideoAdapterProvider value={videoAdapter}>
-          <RouterProvider router={router} />
+          <ExamAttemptProvider random={options.random}>
+            <RouterProvider router={router} />
+          </ExamAttemptProvider>
         </VideoAdapterProvider>
       </ProgressProvider>
     </ContentProvider>,

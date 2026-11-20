@@ -12,9 +12,9 @@ import { useDocumentTitle } from '@/hooks/useDocumentTitle.ts';
 import { NotFoundPage } from '@/features/not-found/NotFoundPage.tsx';
 import { StorageNotices } from '@/features/catalog/StorageNotices.tsx';
 import { useProgressState, useProgressStore } from '@/progress/ProgressProvider.tsx';
-import { isVideoWatched } from '@/progress/selectors.ts';
+import { isVideoWatched, labStatus } from '@/progress/selectors.ts';
 import { ExamAction } from './ExamAction.tsx';
-import { hasFirstVideoNotice } from './labNotice.ts';
+import { labNoticeFrom, NOTICE_FIRST_VIDEO, NOTICE_RESULT_UNAVAILABLE } from './labNotice.ts';
 import { LabVideo } from './LabVideo.tsx';
 import { VideoStatusMessage } from './VideoStatusMessage.tsx';
 import styles from './LabPage.module.css';
@@ -37,7 +37,7 @@ function scrollIntoViewIfNeeded(element: HTMLElement | null): void {
 }
 
 function LabView({ lab }: { lab: Lab }) {
-  const { comun, laboratorio, video } = useInterface();
+  const { comun, laboratorio, video, resultado } = useInterface();
   const store = useProgressStore();
   const { progress } = useProgressState();
   const location = useLocation();
@@ -46,7 +46,12 @@ function LabView({ lab }: { lab: Lab }) {
   useDocumentTitle(formatTemplate(comun.tituloPagina.laboratorio, { tituloLaboratorio: lab.titulo }));
 
   const watched = isVideoWatched(progress, lab.id);
-  const showFirstVideoNotice = !watched && hasFirstVideoNotice(location.state);
+  const labProgress = progress.laboratorios[lab.id];
+  // Mejor nota si el laboratorio está aprobado (HU-08-CA10); si no, null.
+  const approvedScore = labStatus(progress, lab.id) === 'aprobado' ? (labProgress?.mejorNota ?? null) : null;
+  const notice = labNoticeFrom(location.state);
+  const showFirstVideoNotice = !watched && notice === NOTICE_FIRST_VIDEO;
+  const showResultUnavailable = notice === NOTICE_RESULT_UNAVAILABLE;
 
   const markWatched = useCallback(
     (origin: 'reproductor' | 'manual') => {
@@ -72,6 +77,11 @@ function LabView({ lab }: { lab: Lab }) {
           <p>{laboratorio.avisoPrimeroVideo}</p>
         </Alert>
       )}
+      {showResultUnavailable && (
+        <Alert variant="info" role="status">
+          <p>{resultado.noDisponible}</p>
+        </Alert>
+      )}
       <StorageNotices showAll={false} />
       <div className={styles.layout}>
         <header className={styles.header}>
@@ -85,8 +95,8 @@ function LabView({ lab }: { lab: Lab }) {
           {lab.video.tieneSubtitulos && <p className={styles.help}>{video.ayudaSubtitulos}</p>}
         </div>
         <div className={styles.status} ref={actionRef}>
-          <VideoStatusMessage watched={watched} finishedNow={finishedNow} />
-          <ExamAction labId={lab.id} enabled={watched} />
+          <VideoStatusMessage watched={watched} finishedNow={finishedNow} approvedScore={approvedScore} />
+          <ExamAction labId={lab.id} enabled={watched} approved={approvedScore !== null} />
         </div>
       </div>
     </div>

@@ -79,7 +79,7 @@ test.describe('HU-05 Video del laboratorio (P4)', () => {
     await expect(examLink(page)).toHaveCount(0);
   });
 
-  test('HU-05-CA4 al terminar el video: aviso de éxito, sin robar el foco, y «Hacer el examen» lleva a «Próximamente»', async ({ page, yt }) => {
+  test('HU-05-CA4 al terminar el video: aviso de éxito, sin robar el foco, y «Hacer el examen» abre el examen (P5)', async ({ page, yt }) => {
     await openReady(page);
     const back = page.getByRole('link', { name: LB.volver });
     await back.focus();
@@ -93,15 +93,14 @@ test.describe('HU-05 Video del laboratorio (P4)', () => {
     await expect(exam).toHaveAttribute('href', `${LAB_PATH}/examen`);
     await exam.click();
     await expect(page).toHaveURL(new RegExp(`${LAB_PATH}/examen$`));
-    await expect(h1(page)).toHaveText(LB.examenProximamente.titulo);
-    await expect(page.getByRole('main')).toContainText(LB.examenProximamente.texto);
+    // P5: modo concentración, con el encabezado del examen y la primera pregunta.
+    await expect(page.getByText(fmt(interfaz.examen.encabezado, { tituloLaboratorio: lab1.titulo }))).toBeVisible();
+    await expect(page.getByText(fmt(interfaz.examen.contador, { actual: 1, total: lab1.examen.preguntas.length }), { exact: true }).first()).toBeVisible();
     await expect(page).toHaveTitle(fmt(interfaz.comun.tituloPagina.examen, { tituloLaboratorio: lab1.titulo }));
-    // Botones de «Próximamente»
-    await page.getByRole('link', { name: LB.examenProximamente.botonLaboratorio }).click();
+    // Salir del examen vuelve al laboratorio.
+    await page.getByRole('button', { name: interfaz.examen.botonSalir }).click();
+    await page.getByRole('button', { name: interfaz.examen.dialogoSalir.botonSalir }).click();
     await expect(page).toHaveURL(new RegExp(`${LAB_PATH}$`));
-    await page.goBack();
-    await page.getByRole('link', { name: LB.examenProximamente.botonCatalogo }).click();
-    await expect(page).toHaveURL(/\/laboratorios$/);
   });
 
   test('HU-05-CA4 red de seguridad: con ≤ 1 s de video por delante se marca como visto (adelantar cuenta)', async ({ page, yt }) => {
@@ -176,7 +175,8 @@ test.describe('HU-05 Video del laboratorio (P4)', () => {
     expect(saved.laboratorios[lab1.id].videoVisto).toBe(true);
     expect(saved.laboratorios[lab1.id].videoVistoOrigen).toBe('manual');
     await examLink(page).click();
-    await expect(h1(page)).toHaveText(LB.examenProximamente.titulo);
+    await expect(page).toHaveURL(new RegExp(`${LAB_PATH}/examen$`));
+    await expect(page.getByText(fmt(interfaz.examen.contador, { actual: 1, total: lab1.examen.preguntas.length }), { exact: true }).first()).toBeVisible();
   });
 
   test('HU-05-CA5/CA6 «Probar de nuevo»: si ahora carga, el error y «Ya lo vi» desaparecen; si vuelve a fallar, siguen', async ({ page, yt }) => {
@@ -218,12 +218,14 @@ test.describe('HU-05 Video del laboratorio (P4)', () => {
     await expect(page.getByText(LB.estadoVideo.terminado)).toHaveCount(0);
   });
 
-  // BUG-S2-02 cerrado como «movido a S3»: la parte «aprobado» de HU-05-CA7 pasa a HU-08 (Sprint 3).
-  test.fixme('HU-05-CA7 (parte aprobado, movida a S3/HU-08) se ve la mejor nota y «Hacer el examen de nuevo»', async ({ page }) => {
+  // La parte «aprobado» de HU-05-CA7 pasó a HU-08-CA10 (Sprint 3), verificada en e2e/examen.spec.ts y acá.
+  test('HU-08-CA10 (antes HU-05-CA7, parte aprobado) se ve la mejor nota y «Hacer el examen de nuevo»', async ({ page }) => {
     await seedProgress(page, [{ id: lab1.id, aprobado: true, nota: 83 }]);
     await page.goto(LAB_PATH);
-    await expect(page.getByText(/83/)).toBeVisible({ timeout: 3000 });
-    await expect(page.getByRole('main').getByRole('link', { name: /de nuevo/i })).toBeVisible({ timeout: 3000 });
+    await expect(page.getByText(fmt(LB.aprobado.texto, { nota: 83 }))).toBeVisible();
+    const again = page.getByRole('main').getByRole('link', { name: LB.aprobado.botonRepetir });
+    await expect(again).toHaveAttribute('href', `${LAB_PATH}/examen`);
+    await expect(page.getByRole('main').getByRole('link', { name: LB.botonExamen, exact: true })).toHaveCount(0);
   });
 
   test('HU-05-CA8 sin conexión: estado de error + franja global; al volver la conexión reintenta solo', async ({ page, context, yt }) => {

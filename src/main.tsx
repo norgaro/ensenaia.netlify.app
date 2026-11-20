@@ -3,6 +3,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router/dom';
 import { createAppRouter } from '@/app/router.tsx';
+import { ExamAttemptProvider } from '@/features/exam/ExamAttemptContext.tsx';
 import { ContentProvider } from '@/content/ContentProvider.tsx';
 import { loadContent } from '@/content/loadContent.ts';
 import { formatIssue } from '@/content/validate.ts';
@@ -36,7 +37,9 @@ if (rootElement !== null && content.interfaz !== null) {
         }}
       >
         <ProgressProvider store={progressStore}>
-          <RouterProvider router={router} />
+          <ExamAttemptProvider>
+            <RouterProvider router={router} />
+          </ExamAttemptProvider>
         </ProgressProvider>
       </ContentProvider>
     </StrictMode>,

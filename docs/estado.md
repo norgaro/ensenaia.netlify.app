@@ -4,7 +4,7 @@
 > Última actualización: 2026-11-20
 
 ## Fase actual
-**Sprint 0 cerrado** (diseño y arquitectura aprobados). **Sprint 1 APROBADO y cerrado** (2026-11-19, tag `sprint-01`). **Sprint 2 APROBADO y cerrado** (2026-11-20, tag `sprint-02`). Próximo: proponer **Sprint 3** (HU-07, HU-08: exámenes y resultado).
+**Sprint 0 cerrado** (diseño y arquitectura aprobados). **Sprint 1 APROBADO y cerrado** (2026-11-19, tag `sprint-01`). **Sprint 2 APROBADO y cerrado** (2026-11-20, tag `sprint-02`). **Sprint 3 APROBADO y cerrado** (2026-11-20, tag `sprint-03`). Próximo: proponer **Sprint 4** (HU-09, HU-10, HU-11: nivel completado, certificado PDF, «más laboratorios» vs D-15). **Sprint 3** (HU-07, HU-08) propuesto en `docs/sprints/sprint-03/01-definicion-sprint.md` → **aprobado** (2026-11-20). Sprint 3: preguntas aprobadas por el PO; Dev Web, Tester (vuelta 1: 0 bugs) y manual listos → entrega **aprobada por el PO** → commit + tag `sprint-03`; retrospectiva en `docs/sprints/sprint-03/07-retrospectiva.md`.
 
 ## Hecho
 - 2026-11-18 · Visión, MVP, tecnología, plan de sprints, roles y DoD → `docs/proyecto.md`.

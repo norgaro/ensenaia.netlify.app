@@ -5,14 +5,17 @@ import { useEffect, useRef, type RefObject } from 'react';
 import { useLocation } from 'react-router';
 
 export function useFocusOnRouteChange(containerRef: RefObject<HTMLElement | null>): void {
-  const { pathname } = useLocation();
+  const { pathname, key } = useLocation();
   const isFirstRender = useRef(true);
+  const startedOnInitialEntry = useRef(key === 'default');
 
   useEffect(() => {
-    // En la primera carga no se mueve el foco: el primer Tab debe llegar a «Saltar al contenido».
+    // En la primera carga de la app (entrada inicial del historial, clave "default") no se mueve
+    // el foco: el primer Tab debe llegar a «Saltar al contenido». Si el marco se vuelve a montar al
+    // navegar (p. ej. del examen al resultado), sí se lleva el foco al <h1>.
     if (isFirstRender.current) {
       isFirstRender.current = false;
-      return undefined;
+      if (startedOnInitialEntry.current) return undefined;
     }
     window.scrollTo(0, 0);
     const container = containerRef.current;

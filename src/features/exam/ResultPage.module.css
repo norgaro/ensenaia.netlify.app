@@ -1,0 +1,95 @@
+/* P6 — Resultado (ux.md §7.2): columna de 40 rem; en escritorio, nota y botones lado a lado. */
+.page {
+  display: grid;
+  gap: var(--esp-5);
+  max-width: var(--ancho-lectura);
+  min-width: 0;
+}
+
+.summary {
+  display: grid;
+  gap: var(--esp-4);
+}
+
+.scoreCard {
+  min-width: 0;
+}
+
+.score {
+  font-size: var(--texto-nota);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.actions {
+  display: grid;
+  gap: var(--esp-3);
+  align-content: start;
+}
+
+.review {
+  display: grid;
+  gap: var(--esp-4);
+}
+
+.mistakes {
+  display: grid;
+  gap: var(--esp-4);
+  padding: 0;
+  list-style: none;
+}
+
+.mistake {
+  display: grid;
+  gap: var(--esp-3);
+  padding: var(--esp-4);
+  border: 1px solid var(--color-borde-suave);
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+}
+
+.mistakeLabel {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-chico);
+}
+
+.statement {
+  font-weight: 600;
+}
+
+.answer {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--esp-2);
+}
+
+.answerIcon {
+  flex: none;
+}
+
+.wrong .answerIcon {
+  color: var(--color-error);
+}
+
+.right .answerIcon {
+  color: var(--color-exito);
+}
+
+.answerLabel {
+  font-weight: 700;
+}
+
+@media (min-width: 768px) {
+  .summary {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+
+  .actions > a {
+    width: 100%;
+  }
+
+  .mistake {
+    padding: var(--esp-5);
+  }
+}

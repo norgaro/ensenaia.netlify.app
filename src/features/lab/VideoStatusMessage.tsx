@@ -3,22 +3,26 @@
 import { Alert } from '@/components/Alert.tsx';
 import { Icon } from '@/components/Icon.tsx';
 import { useInterface } from '@/content/ContentProvider.tsx';
+import { formatTemplate } from '@/content/format.ts';
 import styles from './LabPage.module.css';
 
 interface VideoStatusMessageProps {
   watched: boolean;
   /** El video terminó en esta visita (primera vez). */
   finishedNow: boolean;
+  /** Mejor nota si el laboratorio está aprobado (HU-08-CA10); null si no. */
+  approvedScore?: number | null;
 }
 
-export function VideoStatusMessage({ watched, finishedNow }: VideoStatusMessageProps) {
-  const { estadoVideo } = useInterface().laboratorio;
+export function VideoStatusMessage({ watched, finishedNow, approvedScore = null }: VideoStatusMessageProps) {
+  const { estadoVideo, aprobado } = useInterface().laboratorio;
+  const watchedText = finishedNow ? estadoVideo.terminado : estadoVideo.yaVisto;
 
   return (
     <div role="status" className={styles.statusMessage}>
       {watched ? (
         <Alert variant="success">
-          <p>{finishedNow ? estadoVideo.terminado : estadoVideo.yaVisto}</p>
+          <p>{approvedScore === null ? watchedText : formatTemplate(aprobado.texto, { nota: approvedScore })}</p>
         </Alert>
       ) : (
         <div className={styles.pending}>

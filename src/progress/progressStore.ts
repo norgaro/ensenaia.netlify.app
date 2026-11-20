@@ -4,6 +4,7 @@ import { migrateProgress } from './migrations.ts';
 import {
   emptyLabProgress,
   emptyProgress,
+  type LabProgress,
   PROGRESS_BACKUP_KEY,
   PROGRESS_KEY,
   type Progress,
@@ -32,10 +33,22 @@ export interface ProgressStore {
   subscribe(listener: () => void): () => void;
   /** Marca el video como visto. Idempotente: no cambia nada si ya estaba visto (HU-06-CA8). */
   markVideoWatched(labId: string, origin: WatchOrigin): void;
+  /**
+   * Registra un intento de examen terminado (HU-08-CA4, CA6, CA7): suma 1 a `intentos`,
+   * la mejor nota solo sube y «Aprobado» (con su fecha) no vuelve atrás.
+   */
+  recordExamResult(labId: string, result: ExamOutcome): void;
   /** Borra todo el avance, incluidos los datos del certificado (HU-06-CA3, D-13). */
   reset(): void;
   /** Otra pestaña cambió el almacenamiento (evento `storage`): se vuelve a leer. */
   handleStorageChange(key: string | null): void;
+}
+
+/** Lo que se guarda de un intento terminado (el detalle de las respuestas no se guarda). */
+export interface ExamOutcome {
+  /** Nota en porcentaje redondeado (0 a 100). */
+  percent: number;
+  passed: boolean;
 }
 
 interface CreateProgressStoreOptions {
@@ -141,6 +154,26 @@ export function createProgressStore({ storage, now = () => new Date() }: CreateP
           ...state.progress.laboratorios,
           [labId]: { ...current, videoVisto: true, videoVistoOrigen: origin, videoVistoEn: date },
         },
+        actualizadoEn: date,
+      };
+      setState({ ...state, progress, saveFailed: !persist(progress) });
+    },
+
+    recordExamResult(labId, { percent, passed }) {
+      const current = state.progress.laboratorios[labId] ?? emptyLabProgress();
+      const date = now().toISOString();
+      const best = current.mejorNota === undefined ? percent : Math.max(current.mejorNota, percent);
+      const approvedNow = passed && !current.aprobado;
+      const updated: LabProgress = {
+        ...current,
+        intentos: current.intentos + 1,
+        mejorNota: best,
+        aprobado: current.aprobado || passed,
+        ...(approvedNow ? { aprobadoEn: date } : {}),
+      };
+      const progress: Progress = {
+        ...state.progress,
+        laboratorios: { ...state.progress.laboratorios, [labId]: updated },
         actualizadoEn: date,
       };
       setState({ ...state, progress, saveFailed: !persist(progress) });

@@ -195,3 +195,79 @@ describe('migrateProgress', () => {
     expect(migrateProgress(null).ok).toBe(false);
   });
 });
+
+describe('recordExamResult (HU-08-CA4, CA6, CA7)', () => {
+  const LAB = 'lab-01-x';
+  const LATER = new Date('2026-11-21T09:00:00.000Z');
+
+  function storeWith(lab?: Progress['laboratorios'][string]) {
+    const progress: Progress = { ...emptyProgress(NOW), laboratorios: lab === undefined ? {} : { [LAB]: lab } };
+    const storage = new FakeStorage({ [PROGRESS_KEY]: JSON.stringify(progress) });
+    let current = NOW;
+    const store = createProgressStore({ storage, now: () => current });
+    return { storage, store, advance: () => (current = LATER) };
+  }
+
+  it('al aprobar guarda Aprobado, mejor nota, 1 intento y fecha; sobrevive a reabrir', () => {
+    const { storage, store } = storeWith({ videoVisto: true, intentos: 0, aprobado: false });
+    store.recordExamResult(LAB, { percent: 83, passed: true });
+    expect(saved(storage).laboratorios[LAB]).toEqual({
+      videoVisto: true,
+      intentos: 1,
+      mejorNota: 83,
+      aprobado: true,
+      aprobadoEn: NOW.toISOString(),
+    });
+    const reopened = createProgressStore({ storage, now });
+    expect(reopened.getState().progress.laboratorios[LAB]?.aprobado).toBe(true);
+  });
+
+  it('sin aprobar suma el intento y guarda la nota, sin aprobado ni fecha', () => {
+    const { storage, store } = storeWith({ videoVisto: true, intentos: 0, aprobado: false });
+    store.recordExamResult(LAB, { percent: 50, passed: false });
+    expect(saved(storage).laboratorios[LAB]).toEqual({ videoVisto: true, intentos: 1, mejorNota: 50, aprobado: false });
+  });
+
+  it('la mejor nota solo sube; cada intento suma 1', () => {
+    const { storage, store } = storeWith({ videoVisto: true, intentos: 2, mejorNota: 71, aprobado: true, aprobadoEn: NOW.toISOString() });
+    store.recordExamResult(LAB, { percent: 57, passed: false });
+    expect(saved(storage).laboratorios[LAB]).toMatchObject({ intentos: 3, mejorNota: 71 });
+    store.recordExamResult(LAB, { percent: 71, passed: true });
+    expect(saved(storage).laboratorios[LAB]).toMatchObject({ intentos: 4, mejorNota: 71 });
+    store.recordExamResult(LAB, { percent: 100, passed: true });
+    expect(saved(storage).laboratorios[LAB]).toMatchObject({ intentos: 5, mejorNota: 100 });
+  });
+
+  it('un intento peor no quita Aprobado ni cambia la fecha de aprobación', () => {
+    const { storage, store, advance } = storeWith({ videoVisto: true, intentos: 0, aprobado: false });
+    store.recordExamResult(LAB, { percent: 80, passed: true });
+    advance();
+    store.recordExamResult(LAB, { percent: 20, passed: false });
+    store.recordExamResult(LAB, { percent: 100, passed: true });
+    expect(saved(storage).laboratorios[LAB]).toMatchObject({
+      aprobado: true,
+      aprobadoEn: NOW.toISOString(),
+      mejorNota: 100,
+      intentos: 3,
+    });
+  });
+
+  it('crea el registro si el laboratorio no tenía progreso', () => {
+    const { store } = storeWith();
+    store.recordExamResult(LAB, { percent: 60, passed: false });
+    expect(store.getState().progress.laboratorios[LAB]).toEqual({
+      videoVisto: false,
+      intentos: 1,
+      mejorNota: 60,
+      aprobado: false,
+    });
+  });
+
+  it('HU-08-CA13: si falla el guardado sigue en memoria y lo avisa', () => {
+    const { storage, store } = storeWith({ videoVisto: true, intentos: 0, aprobado: false });
+    storage.failOnWrite = true;
+    store.recordExamResult(LAB, { percent: 90, passed: true });
+    expect(store.getState().saveFailed).toBe(true);
+    expect(store.getState().progress.laboratorios[LAB]?.aprobado).toBe(true);
+  });
+});

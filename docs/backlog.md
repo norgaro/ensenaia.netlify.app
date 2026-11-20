@@ -16,8 +16,8 @@
 | 4 | HU-04 | Catálogo de laboratorios por nivel | E2 Laboratorios | Must | 2 | Hecho (S2) |
 | 5 | HU-05 | Ver el video del laboratorio | E2 Laboratorios | Must | 2 | Hecho (S2) |
 | 6 | HU-06 | Guardar mi progreso | E2 Laboratorios | Must | 2 | Hecho (S2) |
-| 7 | HU-07 | Rendir el examen del laboratorio | E3 Exámenes | Must | 3 | Pendiente |
-| 8 | HU-08 | Ver mi resultado y aprender de los errores | E3 Exámenes | Must | 3 | Pendiente |
+| 7 | HU-07 | Rendir el examen del laboratorio | E3 Exámenes | Must | 3 | Hecho (S3) |
+| 8 | HU-08 | Ver mi resultado y aprender de los errores | E3 Exámenes | Must | 3 | Hecho (S3) |
 | 9 | HU-09 | Completar un nivel | E4 Certificados | Must | 4 | Pendiente |
 | 10 | HU-10 | Descargar mi certificado | E4 Certificados | Must | 4 | Pendiente |
 | 11 | HU-11 | Pedir más laboratorios / desbloquear nivel siguiente | E4 Certificados | Should | 4 | Pendiente |
@@ -128,19 +128,41 @@
 ### HU-07 · Rendir el examen del laboratorio — *Must*
 **Como** usuario, **quiero** responder un examen corto sobre el video, **para** comprobar lo que aprendí.
 
-- **HU-07-CA1** El examen tiene entre 5 y 8 preguntas de opción múltiple (3 o 4 opciones, una correcta), todas basadas en el contenido del video (sujeto a D-05).
-- **HU-07-CA2** Veo una pregunta por pantalla y una barra de progreso ("Pregunta 3 de 6").
-- **HU-07-CA3** No puedo avanzar sin elegir una respuesta.
-- **HU-07-CA4** El orden de preguntas y opciones cambia en cada intento.
-- **HU-07-CA5** Si salgo a mitad del examen, la app me avisa que perderé las respuestas.
+*Pantalla P5, ruta `/laboratorios/:labId/examen` (layout de examen, sin navegación principal). Diálogo D2. Reglas: D-04, D-05, D-06, D-09. Diseño: ux.md §7.1 y §8. Arquitectura: §3, §6.2, ADR-11. Las respuestas de un intento viven solo en memoria (`ExamAttemptContext`).*
+
+- **HU-07-CA1** (refinado S3) Dado que el contenido de cada laboratorio es válido, entonces su examen tiene entre 5 y 8 preguntas de opción múltiple, cada una con 3 o 4 opciones y exactamente una correcta, basadas solo en los resúmenes del PO (D-04, D-05); el Lab 02 tiene 5 (D-09). Lo verifica el test de contenido (`validate:content`).
+- **HU-07-CA2** (refinado S3) Dado que empiezo el examen desde «Hacer el examen», entonces veo **una pregunta por pantalla**, el texto «Pregunta N de M» y una barra de progreso (`role="progressbar"`, con `aria-valuenow/max`); cada pregunta es un grupo de botones de radio con el enunciado como leyenda.
+- **HU-07-CA3** (refinado S3) Dado que no elegí ninguna opción, cuando intento avanzar, entonces no avanzo: el botón «Siguiente» figura no disponible (`aria-disabled`, sigue enfocable) con la ayuda visible «Elegí una respuesta para poder seguir.» y al activarlo no pasa nada. Al elegir una opción se habilita. Al elegir **no** se avanza solo. En la última pregunta el botón dice «Ver mi resultado».
+- **HU-07-CA4** (refinado S3) Dado que inicio un intento, entonces el orden de las preguntas y de las opciones se mezcla (con generador aleatorio inyectable: test determinista con dos intentos que dan órdenes distintos). **Dentro de un intento el orden no cambia** al ir y volver.
+- **HU-07-CA5** (refinado S3) Si salgo a mitad del examen, la app me avisa que perderé las respuestas (ver HU-07-CA7 y CA8).
+- **HU-07-CA6** (refinado S3) **«Anterior» conserva respuestas.** Dado que estoy en la pregunta 2 o posterior, cuando toco «Anterior», entonces vuelvo a la pregunta anterior con mi respuesta marcada, puedo cambiarla, y al volver a avanzar las respuestas de las demás preguntas siguen como las dejé. En la pregunta 1 «Anterior» no se muestra.
+- **HU-07-CA7** (refinado S3) **Diálogo D2 al salir.** Dado que estoy en el examen, cuando toco «Salir del examen» o uso «atrás» del navegador, entonces se abre el diálogo «¿Querés salir del examen?» que aclara que se pierden las respuestas, con el foco inicial en «Seguir con el examen» (cierra el diálogo y conserva todo; `Esc` hace lo mismo y el foco vuelve al botón que lo abrió) y un botón destructivo «Salir y perder respuestas» que me lleva al laboratorio (P4) sin guardar ninguna respuesta. Salir o abandonar el examen **no** modifica el progreso guardado.
+- **HU-07-CA8** (refinado S3) **Aviso nativo.** Dado que hay un intento en curso, cuando cierro o recargo la pestaña, entonces el navegador muestra su aviso estándar de «¿Salir del sitio?» (`beforeunload`). Sin intento en curso (por ejemplo, ya en el resultado) no se muestra.
+- **HU-07-CA9** (refinado S3) **Modo concentración.** En P5 no está la navegación principal (pestañas) y sí «Salir del examen»; el examen no corrige durante el intento (no dice si acerté hasta el final) y no tiene límite de tiempo.
+- **HU-07-CA10** (refinado S3) **Acceso sin haber visto el video.** Dado que el laboratorio no figura como visto, cuando abro directamente `/laboratorios/:labId/examen`, entonces se me redirige a `/laboratorios/:labId` (P4) con el aviso «Primero mirá el video» (por clave, texto de `interfaz.json`) y no se inicia ningún intento.
+- **HU-07-CA11** (refinado S3) **Laboratorio inexistente.** `/laboratorios/<id inexistente>/examen` muestra P8 variante «laboratorio», no la pantalla de error inesperado.
+- **HU-07-CA12** (refinado S3) Mientras carga la pantalla se ve el esqueleto con «Cargando…». Todos los textos (preguntas, botones, diálogo, avisos) salen de `content/`; ningún texto visible escrito en componentes.
+- **HU-07-CA13** (refinado S3) **Accesibilidad y disposición.** Al pasar a otra pregunta el foco va al enunciado y se anuncia «Pregunta N de M»; las opciones se manejan con teclado (flechas, `Espacio`, `Tab` hasta «Siguiente»); las opciones miden al menos 56 px de alto y toda la tarjeta es clicable; la opción elegida se distingue por borde, fondo e icono (no solo color); no hay scroll horizontal a 320, 375, 768 y 1280 px; cambia el título de la pestaña. Auditoría axe sin violaciones críticas ni serias.
 
 ### HU-08 · Ver mi resultado y aprender de los errores — *Must*
 **Como** usuario, **quiero** ver mi nota y qué respondí mal, **para** reforzar lo que no entendí.
 
-- **HU-08-CA1** Al terminar veo el porcentaje de respuestas correctas y si **aprobé (≥ 70 %)** o no.
-- **HU-08-CA2** Para cada respuesta incorrecta veo la correcta y una explicación breve (y, si está disponible, el minuto del video donde se explica).
-- **HU-08-CA3** Si no aprobé, puedo **reintentar** sin límite o volver a ver el video.
-- **HU-08-CA4** Si aprobé, el laboratorio queda marcado como *Aprobado* y se guarda la mejor nota.
+*Pantalla P6, ruta `/laboratorios/:labId/resultado`. Diseño: ux.md §7.2. Reglas de negocio: arquitectura §6.2 y ADR-11. Cierre del nivel, certificado y «Siguiente laboratorio» quedan para el Sprint 4 (HU-09, HU-10).*
+
+- **HU-08-CA1** (refinado S3) Dado que respondí la última pregunta y toqué «Ver mi resultado», entonces veo la nota como porcentaje **y** como cantidad («5 de 6 correctas») y un aviso con icono y texto: «Aprobaste» (≥ 70 %) o «Todavía no aprobaste». Al llegar el foco va al título del resultado y se anuncia el resultado completo.
+- **HU-08-CA2** (refinado S3) Para cada respuesta incorrecta, en una lista «Para repasar (N)», veo el enunciado, **mi respuesta** y **la respuesta correcta** (con icono y rótulo, no solo color) y una explicación breve. **No** se muestra «minuto del video» (D-04). Las respuestas correctas no aparecen en la lista. Con 100 % no hay lista y se ve un mensaje de «Todas bien».
+- **HU-08-CA3** (refinado S3) Dado que no aprobé, entonces veo cuántas respuestas correctas necesitaba (ej. «Para aprobar necesitás 5 de 6») y dos acciones: **«Intentar de nuevo»** (empieza un intento nuevo, sin límite, con orden mezclado) y **«Volver a ver el video»** (lleva a P4).
+- **HU-08-CA4** (refinado S3) Dado que aprobé, entonces el laboratorio queda *Aprobado*, se guarda la mejor nota, se suma un intento y se guarda la fecha de aprobación (`intentos`, `mejorNota`, `aprobado`, `aprobadoEn`, modelo v1 sin cambio de versión). Los datos sobreviven a recargar la página.
+- **HU-08-CA5** (refinado S3) **Aprobación con aritmética entera** (D-05, ADR-11): se aprueba si `correctas × 10 ≥ total × 7`. Con 5 preguntas hacen falta 4 correctas, con 6 → 5, con 7 → 5, con 8 → 6. Caso límite: 4 de 6 se muestra como 67 % y **no** aprueba. La nota visible es `Math.round(correctas / total × 100)`. Test unitario de la función pura para todos los totales de 5 a 8 y todos los valores de correctas.
+- **HU-08-CA6** (refinado S3) **La mejor nota solo sube.** Dado que ya tengo una mejor nota guardada, cuando termino otro intento con una nota mayor, entonces se reemplaza; con una nota igual o menor, se conserva. Cada intento terminado suma 1 a `intentos`; un intento abandonado (D2 o cierre de pestaña) no suma.
+- **HU-08-CA7** (refinado S3) **Un intento peor no quita «Aprobado».** Dado que el laboratorio ya estaba aprobado, cuando saco menos de 70 % en un intento nuevo, entonces sigue *Aprobado* con la mejor nota anterior (en P6, P4 y P3), y P6 lo aclara («Tu mejor nota sigue siendo X %») junto al resultado de este intento.
+- **HU-08-CA8** (refinado S3) **Resultado sin intento en memoria.** Dado que abro `/laboratorios/:labId/resultado` sin haber terminado un examen en esta sesión de la pestaña (recarga, enlace guardado, pestaña nueva), entonces se me redirige a `/laboratorios/:labId` (P4) con el aviso «Tu resultado no se guarda si recargás…» (por clave, texto de `interfaz.json`). La nota aprobada guardada se sigue viendo en P4.
+- **HU-08-CA9** (refinado S3) **«Atrás» desde el resultado.** Dado que terminé el examen y estoy en P6, cuando uso «atrás» del navegador, entonces vuelvo a `/laboratorios/:labId` (P4), no al examen (se llega a P6 reemplazando la entrada del historial). «Intentar de nuevo» y «Hacer el examen de nuevo» empiezan un intento nuevo en P5.
+- **HU-08-CA10** (refinado S3) **Laboratorio aprobado en P4** (parte movida de HU-05-CA7). Dado que el laboratorio está aprobado, cuando abro `/laboratorios/:labId`, entonces veo «Aprobado. Tu mejor nota: X %» y el botón secundario **«Hacer el examen de nuevo»** (disponible desde el inicio, sin depender de YouTube). En el catálogo (P3) su insignia es *Aprobado*.
+- **HU-08-CA11** (refinado S3) **Avance y Nivel 2.** Dado que apruebo un laboratorio, entonces P3 muestra «N de 3 aprobados» (barra y texto) con N subiendo en 1 (si ya estaba aprobado, no cambia). Dado que los 3 laboratorios del Nivel 1 están aprobados, entonces el Nivel 2 deja de decir «Bloqueado» y muestra su texto de disponible y el botón **«Activar»** que lleva a `/planes` (D-15); con 2 aprobados sigue «Bloqueado». «Reiniciar mi progreso» devuelve todo a «0 de 3» y «Bloqueado».
+- **HU-08-CA12** (refinado S3) **Acciones tras aprobar.** El botón primario es «Volver a los laboratorios» (`/laboratorios`) y hay un secundario «Hacer el examen de nuevo». *«Siguiente laboratorio», felicitación de nivel y «Obtener mi certificado» se definen en HU-09 (Sprint 4).*
+- **HU-08-CA13** (refinado S3) **Error al guardar.** Dado que el navegador no deja guardar (HU-06-CA5), cuando termino un examen, entonces igual veo el resultado completo y un aviso «No pudimos guardar tu resultado en este navegador…» (texto de `interfaz.json`); la app sigue funcionando en memoria.
+- **HU-08-CA14** (refinado S3) **Disposición y accesibilidad.** Sin scroll horizontal a 320, 375, 768 y 1280 px; foco al título al entrar; título de pestaña propio; textos desde `content/`; axe sin violaciones críticas ni serias. P6 usa la navegación principal (no el modo concentración).
 
 ## E4 — Niveles y certificados
 

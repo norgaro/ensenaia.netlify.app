@@ -18,56 +18,101 @@
         "id": "que-se-aprende",
         "enunciado": "¿Qué enseña a hacer este video?",
         "opciones": [
-          { "id": "a", "texto": "Cambiar el fondo de una foto" },
-          { "id": "b", "texto": "Darle movimiento a una foto o imagen fija" },
-          { "id": "c", "texto": "Escribir el texto de un meme" }
+          {
+            "id": "a",
+            "texto": "Cambiar el fondo de una foto"
+          },
+          {
+            "id": "b",
+            "texto": "Darle movimiento a una foto o imagen fija"
+          },
+          {
+            "id": "c",
+            "texto": "Agregarle texto a un meme"
+          }
         ],
         "correcta": "b",
-        "explicacion": "El video enseña a animar una imagen fija, como una foto o un meme: la IA la convierte en un video corto donde la imagen cobra vida."
+        "explicacion": "El video enseña a animar una imagen fija, como una foto o un meme. La IA la convierte en un video corto donde la imagen cobra vida."
       },
       {
         "id": "que-ia",
         "enunciado": "¿Qué inteligencia artificial se usa en el video?",
         "opciones": [
-          { "id": "a", "texto": "Gemini, de Google" },
-          { "id": "b", "texto": "ChatGPT" },
-          { "id": "c", "texto": "Meta IA, la inteligencia artificial de Meta" }
+          {
+            "id": "a",
+            "texto": "Gemini"
+          },
+          {
+            "id": "b",
+            "texto": "ChatGPT"
+          },
+          {
+            "id": "c",
+            "texto": "Meta IA"
+          }
         ],
         "correcta": "c",
-        "explicacion": "Se usa Meta IA, la inteligencia artificial de Meta."
+        "explicacion": "En el video se usa Meta IA, la inteligencia artificial de Meta. Pero no es la única: podés hacer lo mismo con cualquier otra inteligencia artificial que sepa animar imágenes."
       },
       {
         "id": "costo",
-        "enunciado": "Según el autor del video, ¿cuánto cuesta usarla?",
+        "enunciado": "Según el autor del video, ¿cuánto cuesta animar una imagen con Meta IA?",
         "opciones": [
-          { "id": "a", "texto": "Es totalmente gratis" },
-          { "id": "b", "texto": "Hay que pagar todos los meses" },
-          { "id": "c", "texto": "Es gratis solo la primera vez" }
+          {
+            "id": "a",
+            "texto": "Nada: es totalmente gratis"
+          },
+          {
+            "id": "b",
+            "texto": "Hay que pagar todos los meses"
+          },
+          {
+            "id": "c",
+            "texto": "Es gratis solo la primera vez"
+          }
         ],
         "correcta": "a",
         "explicacion": "El autor dice que es fácil y totalmente gratis."
       },
       {
         "id": "como-se-hace",
-        "enunciado": "¿Qué hay que hacer para animar una imagen?",
+        "enunciado": "¿Cómo se anima una imagen con Meta IA?",
         "opciones": [
-          { "id": "a", "texto": "Grabar un video con el celular y subirlo" },
-          { "id": "b", "texto": "Dibujar la imagen de nuevo dentro de la app" },
-          { "id": "c", "texto": "Subir la imagen a Meta IA y pedirle que la convierta en video" }
+          {
+            "id": "a",
+            "texto": "Grabás un video con el celular y lo subís"
+          },
+          {
+            "id": "b",
+            "texto": "Dibujás la imagen de nuevo dentro de la app"
+          },
+          {
+            "id": "c",
+            "texto": "Subís la imagen y le pedís que la convierta en video"
+          }
         ],
         "correcta": "c",
-        "explicacion": "Subís la imagen a Meta IA y le pedís que la convierta en video. La IA genera un clip corto."
+        "explicacion": "Subís la imagen a Meta IA y le pedís que la convierta en video. La IA genera sola un clip corto: no tenés que grabar ni dibujar nada."
       },
       {
         "id": "donde-esta",
-        "enunciado": "¿Dónde podés encontrar Meta IA?",
+        "enunciado": "¿Dónde encontrás Meta IA?",
         "opciones": [
-          { "id": "a", "texto": "Dentro de WhatsApp, Instagram y en meta.ai" },
-          { "id": "b", "texto": "Solo en una app que hay que instalar aparte" },
-          { "id": "c", "texto": "Solo en computadoras, no en el celular" }
+          {
+            "id": "a",
+            "texto": "En WhatsApp, en Instagram y en meta.ai"
+          },
+          {
+            "id": "b",
+            "texto": "Solo en una app aparte, que hay que instalar"
+          },
+          {
+            "id": "c",
+            "texto": "Solo en Instagram"
+          }
         ],
         "correcta": "a",
-        "explicacion": "Meta IA está dentro de WhatsApp, Instagram y meta.ai, así que no hace falta instalar otra app."
+        "explicacion": "Meta IA ya está dentro de WhatsApp, de Instagram y de la página meta.ai. Por eso no hace falta instalar otra app."
       }
     ]
   }

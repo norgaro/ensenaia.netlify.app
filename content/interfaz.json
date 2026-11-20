@@ -18,6 +18,7 @@
       "laboratorios": "Laboratorios de capacitación — EnseñaIA",
       "laboratorio": "{tituloLaboratorio} — Laboratorios — EnseñaIA",
       "examen": "Examen: {tituloLaboratorio} — EnseñaIA",
+      "resultado": "Resultado: {tituloLaboratorio} — EnseñaIA",
       "planes": "Planes para seguir aprendiendo — EnseñaIA",
       "noEncontrada": "Página no encontrada — EnseñaIA",
       "error": "Algo no salió bien — EnseñaIA"
@@ -89,12 +90,60 @@
     "botonExamen": "Hacer el examen",
     "ayudaExamen": "Se habilita cuando termine el video.",
     "avisoPrimeroVideo": "Primero mirá el video completo. Después vas a poder hacer el examen.",
-    "examenProximamente": {
-      "titulo": "Próximamente",
-      "texto": "El examen de este laboratorio todavía no está listo. Lo estamos preparando. Mientras tanto, podés volver a ver el video o mirar los otros laboratorios.",
-      "botonLaboratorio": "Volver al laboratorio",
-      "botonCatalogo": "Ver los laboratorios"
+    "aprobado": {
+      "texto": "Aprobado. Tu mejor nota: {nota} %",
+      "botonRepetir": "Hacer el examen de nuevo"
     }
+  },
+  "examen": {
+    "encabezado": "Examen: {tituloLaboratorio}",
+    "botonSalir": "Salir del examen",
+    "contador": "Pregunta {actual} de {total}",
+    "progresoEtiqueta": "Avance del examen",
+    "botonAnterior": "Anterior",
+    "botonSiguiente": "Siguiente",
+    "botonVerResultado": "Ver mi resultado",
+    "ayudaElegir": "Elegí una respuesta para poder seguir.",
+    "dialogoSalir": {
+      "titulo": "¿Querés salir del examen?",
+      "texto": "Si salís ahora, vas a perder las respuestas que diste. Después podés empezar el examen de nuevo cuando quieras.",
+      "botonQuedarse": "Seguir con el examen",
+      "botonSalir": "Salir y perder las respuestas"
+    }
+  },
+  "resultado": {
+    "titulo": "Resultado: {tituloLaboratorio}",
+    "nota": "{nota} %",
+    "correctas": "{correctas} de {total} respuestas correctas",
+    "aprobaste": {
+      "titulo": "¡Aprobaste!",
+      "mejorNota": "Tu mejor nota: {nota} %"
+    },
+    "noAprobaste": {
+      "titulo": "Todavía no aprobaste",
+      "tituloYaAprobado": "Esta vez no llegaste al 70 %",
+      "paraAprobar": "Para aprobar necesitás el 70 %: {necesarias} de {total} respuestas correctas.",
+      "animo": "No te preocupes: es normal que no salga a la primera. Repasá las respuestas de abajo y probá otra vez. Podés intentarlo todas las veces que quieras."
+    },
+    "mejorNotaSigue": "Este laboratorio sigue aprobado. Tu mejor nota sigue siendo {nota} %.",
+    "todasBien": "¡Todas bien! Respondiste correctamente todas las preguntas.",
+    "nivelCompleto": "¡Felicitaciones! Aprobaste todos los laboratorios del Nivel {nivel}. En la lista de laboratorios ya podés activar el siguiente nivel.",
+    "repaso": {
+      "titulo": "Para repasar ({cantidad})",
+      "pregunta": "Pregunta {numero}",
+      "tuRespuesta": "Tu respuesta:",
+      "respuestaCorrecta": "Respuesta correcta:",
+      "porQue": "Por qué:"
+    },
+    "botonReintentar": "Intentar de nuevo",
+    "botonVideo": "Volver a ver el video",
+    "botonLaboratorios": "Volver a los laboratorios",
+    "anuncio": {
+      "aprobaste": "Aprobaste. Tu nota es {nota} por ciento: {correctas} de {total} respuestas correctas.",
+      "noAprobaste": "Todavía no aprobaste. Tu nota es {nota} por ciento: {correctas} de {total} respuestas correctas."
+    },
+    "noDisponible": "No encontramos el resultado de tu último examen. Puede pasar si recargaste la página. Podés hacer el examen de nuevo cuando quieras.",
+    "noSePudoGuardar": "No pudimos guardar tu resultado en este navegador. Si querés, anotá tu nota."
   },
   "planes": {
     "titulo": "Planes para seguir aprendiendo",

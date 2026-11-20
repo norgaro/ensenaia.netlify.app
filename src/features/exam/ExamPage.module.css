@@ -1,0 +1,119 @@
+/* P5 — Examen (ux.md §7.1 y §3.5 «Opción de respuesta»). */
+.page {
+  display: grid;
+  gap: var(--esp-5);
+  min-width: 0;
+}
+
+.progress {
+  display: grid;
+  gap: var(--esp-2);
+}
+
+.counter {
+  font-size: var(--texto-chico);
+  font-weight: 700;
+}
+
+.fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: var(--esp-4);
+}
+
+.question {
+  font-size: var(--texto-h2);
+}
+
+.options {
+  display: grid;
+  gap: var(--esp-3);
+}
+
+/* Toda la tarjeta es clicable; alto mínimo 56 px. */
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  min-height: 56px;
+  padding: var(--esp-3) var(--esp-4);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  cursor: pointer;
+}
+
+.option:hover {
+  border-color: var(--color-primario);
+}
+
+/* Elegida: borde de 3 px + fondo suave + icono (no solo color). Se compensa el borde para no saltar. */
+.selected {
+  border: 3px solid var(--color-primario);
+  padding: calc(var(--esp-3) - 2px) calc(var(--esp-4) - 2px);
+  background: var(--color-primario-suave);
+}
+
+.option:has(.radio:focus-visible) {
+  outline: var(--foco-ancho) solid var(--color-primario);
+  outline-offset: var(--foco-separacion);
+}
+
+.radio {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--color-primario);
+}
+
+.optionText {
+  flex: 1;
+  min-width: 0;
+}
+
+.check {
+  flex: none;
+  color: var(--color-primario);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+}
+
+.nextAction {
+  display: grid;
+  gap: var(--esp-2);
+}
+
+.help {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-chico);
+  line-height: var(--interlineado-chico);
+}
+
+/* Escritorio: «Anterior» a la izquierda y «Siguiente» a la derecha, en la misma fila. */
+@media (min-width: 768px) {
+  .actions {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .previous {
+    order: -1;
+  }
+
+  .nextAction {
+    margin-left: auto;
+    justify-items: end;
+    text-align: right;
+  }
+}

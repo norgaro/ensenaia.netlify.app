@@ -16,7 +16,7 @@
     "preguntas": [
       {
         "id": "regla-rol",
-        "enunciado": "Empezar el prompt con «Sos un experto en jardinería», ¿a qué regla corresponde?",
+        "enunciado": "Si empezás el prompt con «Sos un experto en jardinería», ¿qué regla estás usando?",
         "opciones": [
           { "id": "a", "texto": "Rol" },
           { "id": "b", "texto": "Tarea" },
@@ -24,18 +24,19 @@
           { "id": "d", "texto": "Condiciones" }
         ],
         "correcta": "a",
-        "explicacion": "El rol le dice a la IA en qué es experta o de qué tema van a hablar."
+        "explicacion": "Es el rol: le decís a la IA en qué es experta o de qué tema van a hablar."
       },
       {
         "id": "regla-tarea",
-        "enunciado": "En el prompt, «Explicame los cuidados de una suculenta» es…",
+        "enunciado": "«Explicame los cuidados de una suculenta». ¿Qué regla es?",
         "opciones": [
-          { "id": "a", "texto": "El contexto" },
-          { "id": "b", "texto": "El rol" },
-          { "id": "c", "texto": "La tarea" }
+          { "id": "a", "texto": "Contexto" },
+          { "id": "b", "texto": "Rol" },
+          { "id": "c", "texto": "Tarea" },
+          { "id": "d", "texto": "Formato" }
         ],
         "correcta": "c",
-        "explicacion": "La tarea es lo que querés que la IA haga. En este caso, que te explique cómo cuidar una suculenta."
+        "explicacion": "Es la tarea: lo que querés que la IA haga. En este caso, que te explique cómo cuidar una suculenta."
       },
       {
         "id": "regla-contexto",
@@ -47,15 +48,16 @@
           { "id": "d", "texto": "Tarea" }
         ],
         "correcta": "b",
-        "explicacion": "El contexto es contar en qué situación estás y qué sabés del tema."
+        "explicacion": "Es el contexto: le contás a la IA en qué situación estás y qué sabés del tema. Acá, dónde está la planta y que es tu primera."
       },
       {
         "id": "mas-importante",
-        "enunciado": "Para el autor del video, ¿cuál es la regla más importante?",
+        "enunciado": "Para el autor del video, ¿cuál de las reglas es la más importante?",
         "opciones": [
           { "id": "a", "texto": "El formato" },
           { "id": "b", "texto": "El rol" },
-          { "id": "c", "texto": "El contexto" }
+          { "id": "c", "texto": "El contexto" },
+          { "id": "d", "texto": "La tarea" }
         ],
         "correcta": "c",
         "explicacion": "El autor dice que el contexto es lo más importante: contarle a la IA en qué situación estás y qué sabés del tema."
@@ -64,34 +66,34 @@
         "id": "regla-razonamiento",
         "enunciado": "¿Para qué sirve pedirle a la IA que piense antes de responder?",
         "opciones": [
-          { "id": "a", "texto": "Para que la respuesta salga más rápido" },
-          { "id": "b", "texto": "Para que no te dé una respuesta genérica" },
+          { "id": "a", "texto": "Para que responda más rápido" },
+          { "id": "b", "texto": "Para que no te dé una respuesta genérica, igual para cualquiera" },
           { "id": "c", "texto": "Para que la respuesta sea lo más corta posible" }
         ],
         "correcta": "b",
-        "explicacion": "Pedirle que razone antes de responder ayuda a que la respuesta no sea genérica, es decir, que no sea la misma que le daría a cualquiera."
+        "explicacion": "Es la regla del razonamiento. Pedirle que piense antes de responder ayuda a que no te dé una respuesta genérica, es decir, la misma que le daría a cualquiera."
       },
       {
         "id": "regla-condiciones",
-        "enunciado": "Agregar «Usá palabras simples» al prompt, ¿a qué regla corresponde?",
+        "enunciado": "Si agregás «Usá palabras simples» al prompt, ¿qué regla estás usando?",
         "opciones": [
           { "id": "a", "texto": "Condiciones" },
           { "id": "b", "texto": "Rol" },
           { "id": "c", "texto": "Contexto" }
         ],
         "correcta": "a",
-        "explicacion": "Las condiciones son los límites o requisitos que tiene que cumplir la respuesta, como usar palabras simples."
+        "explicacion": "Son las condiciones: los límites o requisitos que tiene que cumplir la respuesta, como usar palabras simples."
       },
       {
         "id": "regla-formato",
-        "enunciado": "Pedir la respuesta en una tabla comparativa o en texto plano para copiar, ¿a qué regla corresponde?",
+        "enunciado": "Pedir la respuesta en una tabla comparativa o en texto plano para copiar, ¿qué regla es?",
         "opciones": [
           { "id": "a", "texto": "Tarea" },
           { "id": "b", "texto": "Formato" },
           { "id": "c", "texto": "Razonamiento" }
         ],
         "correcta": "b",
-        "explicacion": "El formato es cómo querés recibir la respuesta: por ejemplo, una tabla comparativa o texto plano para copiar."
+        "explicacion": "Es el formato: cómo querés recibir la respuesta. Por ejemplo, una tabla comparativa o texto plano (texto simple, sin tablas) para copiar."
       },
       {
         "id": "idea-principal",
@@ -99,10 +101,11 @@
         "opciones": [
           { "id": "a", "texto": "Cuanto más corta es la pregunta, mejor responde la IA" },
           { "id": "b", "texto": "La IA responde igual, no importa cómo le preguntes" },
-          { "id": "c", "texto": "Cuanto más clara y completa es tu pregunta, mejor es la respuesta" }
+          { "id": "c", "texto": "Cuanto más clara y completa es tu pregunta, mejor es la respuesta" },
+          { "id": "d", "texto": "Las reglas sirven para ChatGPT, pero no para Gemini" }
         ],
         "correcta": "c",
-        "explicacion": "Cuanto más clara y completa es tu pregunta, mejor es la respuesta. El contexto y el pedido de razonar son los que más cambian el resultado."
+        "explicacion": "Cuanto más clara y completa es tu pregunta, mejor es la respuesta de la IA, tanto en ChatGPT como en Gemini. El contexto y el pedido de razonar son los que más cambian el resultado."
       }
     ]
   }

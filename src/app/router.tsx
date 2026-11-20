@@ -2,22 +2,28 @@
 import { lazy, Suspense } from 'react';
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
 import { CatalogSkeleton } from '@/features/catalog/CatalogSkeleton.tsx';
+import { ExamRoute } from '@/features/exam/ExamRoute.tsx';
 import { IntroSectionPage } from '@/features/intro/IntroSectionPage.tsx';
 import { NotFoundPage } from '@/features/not-found/NotFoundPage.tsx';
 import { WelcomePage } from '@/features/welcome/WelcomePage.tsx';
 import { AppLayout } from './AppLayout.tsx';
 import { RouteErrorScreen } from './RouteErrorScreen.tsx';
 
-// Laboratorios, laboratorio, examen y planes se cargan en diferido: la primera pantalla queda más liviana.
+// Laboratorios, laboratorio, examen, resultado y planes se cargan en diferido: la primera pantalla queda más liviana.
 // Mientras cargan: 3 tarjetas esqueleto (catálogo, HU-04-CA5) o «Cargando…» (marco común).
 const CatalogPage = lazy(() => import('@/features/catalog/CatalogPage.tsx').then((m) => ({ default: m.CatalogPage })));
 const LabPage = lazy(() => import('@/features/lab/LabPage.tsx').then((m) => ({ default: m.LabPage })));
 const PlansPage = lazy(() => import('@/features/plans/PlansPage.tsx').then((m) => ({ default: m.PlansPage })));
-const ExamComingSoonPage = lazy(() =>
-  import('@/features/lab/ExamComingSoonPage.tsx').then((m) => ({ default: m.ExamComingSoonPage })),
-);
+const ResultPage = lazy(() => import('@/features/exam/ResultPage.tsx').then((m) => ({ default: m.ResultPage })));
 
 export const routes: RouteObject[] = [
+  {
+    // P5 Examen: fuera del marco común, en «modo concentración» (sin navegación principal).
+    // ExamRoute usa el marco común para P8 y errores de contenido.
+    path: '/laboratorios/:labId/examen',
+    element: <ExamRoute />,
+    errorElement: <RouteErrorScreen standalone />,
+  },
   {
     path: '/',
     element: <AppLayout />,
@@ -41,7 +47,7 @@ export const routes: RouteObject[] = [
             ),
           },
           { path: 'laboratorios/:labId', element: <LabPage /> },
-          { path: 'laboratorios/:labId/examen', element: <ExamComingSoonPage /> },
+          { path: 'laboratorios/:labId/resultado', element: <ResultPage /> },
           { path: 'planes', element: <PlansPage /> },
           { path: '*', element: <NotFoundPage variant="general" /> },
         ],
