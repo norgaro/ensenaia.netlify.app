@@ -1,0 +1,285 @@
+/* P7 — Nivel completado y certificado (docs/ux.md §9.1): una columna en celular;
+   desde 1024 px, formulario a la izquierda y vista previa a la derecha. */
+
+/* Misma fuente que el PDF (Noto Sans, OFL), solo para la hoja de la vista previa.
+   Viene con la app: funciona sin internet (HU-10-CA13). */
+@font-face {
+  font-family: 'Noto Sans Certificado';
+  src: url('./fonts/NotoSans-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Sans Certificado';
+  src: url('./fonts/NotoSans-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+.page {
+  display: grid;
+  gap: var(--esp-5);
+  min-width: 0;
+}
+
+.congrats {
+  display: grid;
+  gap: var(--esp-4);
+  max-width: var(--ancho-lectura);
+}
+
+.labList {
+  display: grid;
+  gap: var(--esp-2);
+  padding: 0;
+  list-style: none;
+}
+
+.labItem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--esp-1) var(--esp-2);
+}
+
+.labIcon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--color-exito);
+}
+
+.labTitle {
+  font-weight: 600;
+}
+
+.labScore {
+  color: var(--color-texto-suave);
+}
+
+.certificate {
+  display: grid;
+  gap: var(--esp-4);
+  min-width: 0;
+}
+
+.intro {
+  max-width: var(--ancho-lectura);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-6);
+  align-items: start;
+}
+
+.formColumn {
+  display: grid;
+  gap: var(--esp-4);
+  max-width: var(--ancho-lectura);
+  min-width: 0;
+}
+
+.previewColumn {
+  display: grid;
+  gap: var(--esp-3);
+  width: 100%;
+  max-width: var(--ancho-lectura);
+  min-width: 0;
+}
+
+.previewTitle {
+  font-weight: 600;
+}
+
+.form {
+  display: grid;
+  gap: var(--esp-4);
+}
+
+.field {
+  display: grid;
+  gap: var(--esp-2);
+}
+
+.label {
+  font-weight: 600;
+}
+
+.input {
+  width: 100%;
+  min-height: var(--tactil-min);
+  padding: var(--esp-2) var(--esp-3);
+  border: 2px solid var(--color-borde);
+  border-radius: var(--radio-chico);
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  font-family: inherit;
+  font-size: var(--texto-base);
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.input:read-only {
+  background: var(--color-bloqueado-fondo);
+}
+
+.fieldError {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--esp-2);
+  color: var(--color-error);
+  font-size: var(--texto-chico);
+  line-height: var(--interlineado-chico);
+}
+
+.fieldError svg {
+  flex: none;
+}
+
+.fieldHint,
+.help {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-chico);
+  line-height: var(--interlineado-chico);
+}
+
+.actions {
+  display: grid;
+  gap: var(--esp-3);
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.code {
+  font-weight: 700;
+}
+
+/* Hoja A4 apaisada (297:210), blanca, con borde y sombra de tarjeta (ux.md §9.1.2). */
+.sheet {
+  width: 100%;
+  aspect-ratio: 297 / 210;
+  border: 1px solid var(--color-borde-suave);
+  background: var(--color-blanco);
+  box-shadow: var(--sombra-tarjeta);
+  /* Doble clic abre la vista ampliada (D-22): sin seleccionar texto al hacerlo. */
+  cursor: zoom-in;
+  user-select: none;
+}
+
+.sheetSvg {
+  width: 100%;
+  height: 100%;
+}
+
+.sheetText {
+  font-family: 'Noto Sans Certificado', 'Noto Sans', var(--fuente);
+  white-space: pre;
+}
+
+/* Diálogo de vista ampliada (ux.md §9.1.2, D-22): casi a pantalla completa; la hoja se ve completa
+   al mayor tamaño que entra en el área (ancho y alto, proporción A4 apaisada), sin desplazamiento.
+   En celular eso la dejaría chica: se mantiene el mínimo de 640 px con desplazamiento propio
+   (D-21 b); la página no se desplaza de costado. */
+.zoomBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: var(--esp-4);
+  background: rgba(31, 41, 55, 0.6);
+}
+
+.zoomDialog {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: var(--esp-3);
+  width: 100%;
+  /* Alto fijo: el área de la hoja ocupa todo lo que queda debajo del encabezado. */
+  height: calc(100vh - 2 * var(--esp-4));
+  height: calc(100dvh - 2 * var(--esp-4));
+  min-width: 0;
+  padding: var(--esp-4);
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra-tarjeta-hover);
+}
+
+.zoomHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+}
+
+.zoomHeader .zoomClose {
+  width: auto;
+}
+
+.zoomTitle {
+  font-size: var(--texto-h3);
+}
+
+.zoomScroll {
+  /* Contenedor de tamaño: la hoja se calcula con su ancho (cqw) y su alto (cqh). */
+  container-type: size;
+  display: flex;
+  min-height: 0;
+  overflow: auto;
+  border: 1px solid var(--color-borde-suave);
+  border-radius: var(--radio-chico);
+}
+
+.sheetZoomed {
+  flex: none;
+  /* El mayor ancho que entra a lo ancho y a lo alto (alto × 297/210), nunca menos de 640 px. */
+  width: max(640px, min(100cqw, 100cqh * 297 / 210));
+  max-width: none;
+  /* margin: auto centra sin dejar parte de la hoja fuera del alcance del desplazamiento. */
+  margin: auto;
+  border: 0;
+  box-shadow: none;
+  cursor: zoom-out;
+}
+
+@media (min-width: 768px) {
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .previewColumn {
+    justify-self: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    /* Con el contenedor de 1120 px, la hoja queda de ≈ 560 a 620 px: se lee sin ampliar. */
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--esp-7);
+  }
+
+  .previewColumn {
+    max-width: none;
+    justify-self: stretch;
+  }
+}

@@ -1,6 +1,6 @@
 # Release y ejecución — EnseñaIA
 
-Última actualización: Sprint 2. Responsable: DevOps/Release.
+Última actualización: Sprint 4. Responsable: DevOps/Release.
 
 ## Cómo ejecutar la app (persona no técnica)
 1. Abrir la carpeta del proyecto.
@@ -71,3 +71,11 @@ Pendiente: no configurado. Requiere aprobación explícita del PO (HU-14). Se ne
 ## Sprint 3
 - Playwright corre en el puerto **4174** (configurable con `E2E_PORT`) para no chocar con la app del PO en 4173.
 - `iniciar_app.bat` ejecutado por el Director (2026-11-20): compila y responde 200 en `/laboratorios`, `/laboratorios/:labId/examen` y `/planes`.
+
+## Sprint 4 (certificado PDF)
+- **Dependencia nueva:** `jspdf` ^4.2.1 (el certificado se genera en el navegador). Comprobado con `npm ci` en una copia limpia: instala jspdf 4.2.1, 0 vulnerabilidades. jsPDF trae `html2canvas` y `dompurify` como carga diferida; no afectan la carga inicial.
+- **Fuentes:** Noto Sans Regular y Bold en `src/features/certificate/fonts/`, importadas con `?url`. El build las copia a `dist/assets/` (~620 kB cada una, solo se descargan al generar el PDF). El paquete de jsPDF sale en un archivo aparte (~400 kB).
+- **Licencia:** `src/features/certificate/fonts/OFL.txt` (SIL Open Font License) está en el repositorio, pero **no se copia a `dist/`**. Pendiente de decisión del Director: si se publica en Netlify, conviene servirla (p. ej. copia en `public/`), porque la OFL pide acompañar la licencia al redistribuir las fuentes.
+- **Ruta nueva:** `/niveles/:nivel/certificado` (reescritura SPA; en Netlify ya cubierta por `/* /index.html 200`).
+- **Prueba real del `.bat` (2026-11-23):** ejecutado de verdad (con `ENSENAIA_SIN_NAVEGADOR=1`): Node OK, contenido válido (8 archivos), tipos OK, build OK, servidor en 4173 respondió HTTP 200 en `/`, `/niveles/1/certificado` (devuelve el index con `#root`) y `/laboratorios`. Luego se cerró el proceso y el puerto quedó libre. Fin de línea CRLF confirmado (`.gitattributes` fuerza CRLF). `.bat` sin cambios.
+- Nota: el `.bat` instala con `npm install` solo si falta `node_modules\vite`; si un PO ya tiene `node_modules` de un sprint anterior, jspdf podría faltar. Con la carpeta actual está instalado. Si falla el build con «Cannot find module jspdf», borrar `node_modules` y reabrir el `.bat`.

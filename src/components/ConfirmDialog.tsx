@@ -1,7 +1,8 @@
 // Diálogo modal de confirmación (docs/ux.md §3.5): título enlazado, foco inicial en la opción
 // segura, foco atrapado, Esc cierra y, al cerrar, el foco vuelve al botón que lo abrió.
-import { useEffect, useId, useRef } from 'react';
+import { useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
+import { useModalFocus } from '@/hooks/useModalFocus.ts';
 import { Button } from './Button.tsx';
 import styles from './ConfirmDialog.module.css';
 
@@ -19,44 +20,7 @@ export function ConfirmDialog({ title, text, confirmLabel, cancelLabel, onConfir
   const textId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
-  const onCancelRef = useRef(onCancel);
-
-  useEffect(() => {
-    onCancelRef.current = onCancel;
-  }, [onCancel]);
-
-  useEffect(() => {
-    // Se recuerda quién abrió el diálogo para devolverle el foco al cerrar.
-    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    cancelRef.current?.focus();
-    return () => opener?.focus();
-  }, []);
-
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        onCancelRef.current();
-        return;
-      }
-      if (event.key !== 'Tab') return;
-      const focusable = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>('button') ?? []);
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (first === undefined || last === undefined) return;
-      const active = document.activeElement;
-      const inside = active instanceof Node && dialogRef.current?.contains(active) === true;
-      if (event.shiftKey && (active === first || !inside)) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && (active === last || !inside)) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  useModalFocus(dialogRef, cancelRef, onCancel);
 
   return createPortal(
     <div className={styles.backdrop}>

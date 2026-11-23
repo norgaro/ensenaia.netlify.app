@@ -1,0 +1,61 @@
+{
+  "pdf": {
+    "titulo": "Certificado de aprobación",
+    "otorgadoA": "Se otorga a",
+    "motivo": "por haber completado el Nivel {nivel} de la capacitación en inteligencia artificial de EnseñaIA.",
+    "laboratoriosTitulo": "Laboratorios aprobados",
+    "fecha": "Fecha de emisión: {fecha}",
+    "codigo": "Código del certificado: {codigo}",
+    "pie": "Este certificado lo emite EnseñaIA, la app para aprender inteligencia artificial paso a paso. No tiene validez oficial."
+  },
+  "formulario": {
+    "titulo": "Tu certificado",
+    "intro": "Escribí tu nombre y tu apellido tal como querés que aparezcan en el certificado.",
+    "nombre": {
+      "etiqueta": "Nombre"
+    },
+    "apellido": {
+      "etiqueta": "Apellido"
+    },
+    "ayudaCampos": "Podés usar acentos, la ñ, espacios, guiones (-) y apóstrofo ('). Hasta 40 letras en cada uno.",
+    "limiteAlcanzado": "Llegaste al máximo de 40 letras.",
+    "privacidad": "Tu nombre se guarda solo en este navegador, para que puedas volver a descargar el certificado.",
+    "ayudaDescargar": "Escribí tu nombre y apellido para seguir.",
+    "errores": {
+      "resumen": "Revisá los datos marcados para poder descargar el certificado.",
+      "nombreVacio": "Falta tu nombre.",
+      "apellidoVacio": "Falta tu apellido.",
+      "nombreLargo": "El nombre puede tener hasta 40 letras. Acortalo un poco.",
+      "apellidoLargo": "El apellido puede tener hasta 40 letras. Acortalo un poco.",
+      "nombreCaracteres": "El nombre solo puede tener letras, espacios, guiones (-) y apóstrofo ('). Sacá los números u otros signos.",
+      "apellidoCaracteres": "El apellido solo puede tener letras, espacios, guiones (-) y apóstrofo ('). Sacá los números u otros signos."
+    },
+    "vistaPrevia": {
+      "titulo": "Así va a quedar:",
+      "nombreDeEjemplo": "Tu nombre y apellido",
+      "seIncluye": "Se va a incluir: tu nombre, el nivel, los {total} laboratorios aprobados, la fecha y un código único.",
+      "codigoPendiente": "Se asigna al descargar",
+      "verMasGrande": "Ver más grande",
+      "cerrar": "Cerrar",
+      "ampliadaEtiqueta": "Vista ampliada del certificado",
+      "notaReducida": "Es una vista achicada. El certificado que descargues se ve completo y más grande."
+    },
+    "botones": {
+      "descargar": "Descargar mi certificado",
+      "descargarDeNuevo": "Descargar de nuevo",
+      "cambiarNombre": "Cambiar mi nombre",
+      "cancelarCambio": "Dejar el nombre como estaba",
+      "reintentar": "Probar de nuevo"
+    },
+    "cambiarNombreAyuda": "Si cambiás el nombre, el código y la fecha del certificado siguen siendo los mismos.",
+    "estados": {
+      "preparando": "Preparando tu certificado…",
+      "exito": "Listo. Tu certificado se descargó. Si no lo ves, buscalo en la carpeta Descargas.",
+      "codigo": "Código de tu certificado: {codigo}",
+      "yaEmitido": "Ya tenés tu certificado del Nivel {nivel}, emitido el {fecha}. Lo podés descargar de nuevo cuando quieras.",
+      "error": "No pudimos crear el certificado. Probá de nuevo.",
+      "noSeGuardo": "Tu certificado se descargó, pero este navegador no pudo recordarlo. Guardá bien el archivo: si cerrás la página y lo volvés a pedir, va a tener otro código."
+    }
+  },
+  "nombreArchivo": "Certificado-EnsenaIA-Nivel{nivel}-{nombre}-{apellido}"
+}

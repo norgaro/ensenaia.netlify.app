@@ -362,6 +362,7 @@ test.describe('HU-08 Resultado (P6)', () => {
   });
 
   test('HU-08-CA5 el umbral es el correcto en los otros laboratorios (correctas × 10 ≥ total × 7)', async ({ page }) => {
+    test.setTimeout(90_000); // test largo: varios exámenes seguidos
     for (const lab of labs.slice(1)) {
       const total = questionsOf(lab).length;
       const req = requiredFor(total);
@@ -407,6 +408,7 @@ test.describe('HU-08 Resultado (P6)', () => {
   });
 
   test('HU-08-CA3 no aprobó: «Intentar de nuevo» (sin límite, intento limpio) y «Volver a ver el video»', async ({ page }) => {
+    test.setTimeout(90_000); // test largo: varios exámenes seguidos
     await openExamFromLab(page, lab1);
     await takeExam(page, lab1, 0);
     const retry = page.getByRole('link', { name: R.botonReintentar });
@@ -563,6 +565,7 @@ test.describe('HU-08 Resultado (P6)', () => {
 
   for (const width of [320, 375, 768, 1280]) {
     test(`HU-08-CA14 a ${width} px sin scroll horizontal (no aprobado con lista y aprobado)`, async ({ page }) => {
+      test.setTimeout(90_000); // test largo: dos exámenes completos
       await page.setViewportSize({ width, height: 800 });
       await openExamFromLab(page, lab1);
       await takeExam(page, lab1, 0);

@@ -21,6 +21,28 @@
   max-width: var(--ancho-lectura);
 }
 
+.levelTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-2) var(--esp-3);
+}
+
+.completed {
+  margin-top: var(--esp-2);
+}
+
+.completed > div {
+  display: grid;
+  gap: var(--esp-3);
+  justify-items: start;
+}
+
+/* Ancho completo en celular; ancho automático en pantallas grandes (ux.md §9.1.4). */
+.completedAction {
+  margin-top: var(--esp-1);
+}
+
 .levelDescription,
 .recommendation {
   color: var(--color-texto-suave);
@@ -171,6 +193,10 @@
 }
 
 @media (min-width: 768px) {
+  .completedAction {
+    width: auto;
+  }
+
   .card,
   .locked,
   .available {

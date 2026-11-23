@@ -1,6 +1,6 @@
 # UX/UI — EnseñaIA (MVP, HU-01 a HU-13)
 
-> **Versión 1** · 2026-11-19 · Autora: UX/UI · Estado: **APROBADO por el PO el 2026-11-19** (decisión 4 → D-10)
+> **Versión 1.2** · 2026-11-23 · Autora: UX/UI · Estado: v1 **APROBADA por el PO el 2026-11-19** (decisión 4 → D-10); cambios de v1.1 y v1.2 en §14, pendientes de aprobación del PO
 > Producto: web responsive, **celular primero (375 px)** y escritorio. Público: adultos, incluidas personas mayores, sin conocimientos técnicos.
 > Detalle completo: **Sprint 1** (HU-01, HU-02, HU-03, §5). Sprints 2 a 5: diseño de referencia, se afina en cada sprint (§6 a §10).
 > **Todos los textos entre «comillas» son EJEMPLOS** para ilustrar el diseño. Los textos finales los redacta el Contenidista y salen de `content/`.
@@ -55,7 +55,7 @@ Notas de ruta:
                         └──────────► │              ▼                      │
                                 ┌────▼──────────┐  ┌──────────────────┐   │
                                 │ P4 Video      │  │ P7 Certificado   │   │
-                                └────┬──────────┘  │ + «Quiero más»   │   │
+                                └────┬──────────┘  │ (sin «Quiero más»)│   │
                        termina video │ (D-06)      └──────────────────┘   │
                                 ┌────▼──────────┐                         │
                                 │ P5 Examen     │──salir (D2)────────────►│
@@ -512,7 +512,7 @@ Misma plantilla que P8 con título «Algo no salió bien» (ejemplo) y botones �
 
 **Botón de cada laboratorio según estado** (textos de ejemplo): No iniciado → «Empezar»; Video visto → «Hacer el examen»; Aprobado → «Repasar». La tarjeta completa es un solo enlace; su nombre accesible sale del texto visible (título, descripción, duración, estado y botón), sin `aria-label`, para cumplir WCAG 2.5.3 (ajuste S2, BUG-S2-01).
 
-**Nivel completado (HU-09-CA3):** el encabezado del nivel muestra la insignia **«Completado»** y, debajo, aviso de éxito con el botón primario **«Obtener mi certificado»** y el secundario **«Quiero más laboratorios»** (§9.2).
+**Nivel completado (HU-09-CA3):** el encabezado del nivel muestra la insignia **«Completado»** y, debajo, aviso de éxito con el botón primario **«Obtener mi certificado»** (D-16: sin «Quiero más laboratorios»; para seguir, «Activar» en el Nivel 2, D-15).
 
 **Escritorio:** las 3 tarjetas del nivel en **3 columnas** (≥ 1024 px; 1 columna en < 1024 px). El nivel bloqueado ocupa el ancho completo debajo. El aviso de «se guarda en este navegador» va a la derecha del título del nivel.
 
@@ -747,7 +747,7 @@ Tres momentos en una sola pantalla, en orden vertical:
 
 1. **Felicitación** (HU-09-CA1): aviso de éxito grande con icono de medalla: «¡Completaste el Nivel 1!» (ejemplo) y lista de los 3 laboratorios aprobados con su mejor nota.
 2. **Datos para el certificado** (HU-10-CA1): formulario simple.
-3. **Quiero más laboratorios** (HU-11, §9.2).
+3. ~~Quiero más laboratorios~~ — descartado (D-16); para seguir, «Activar» del Nivel 2 (D-15).
 
 **Celular (375 px)**
 
@@ -775,21 +775,19 @@ Tres momentos en una sola pantalla, en orden vertical:
 │ ┌─────────────────────────┐ │
 │ │ CERTIFICADO             │ │  ← vista previa (horizontal, reducida),
 │ │ a nombre de Ana Pérez   │ │    se actualiza al escribir; para lectores
-│ │ Nivel 1 · 19/11/2026    │ │    de pantalla se oculta (aria-hidden) y se
-│ └─────────────────────────┘ │    lee la lista «Se va a incluir»
-│ Se va a incluir: tu nombre, │
-│ el nivel, los 3 labs, la    │
-│ fecha y un código único.    │
+│ │ Nivel 1 · 19 nov. 2026  │ │    de pantalla es texto real (§9.1.3)
+│ └─────────────────────────┘ │
+│ [ Ver más grande ]          │  ← en todos los anchos (§9.1.2, D-22)
 │                             │
 │ [ Descargar mi certificado ]│  ← primario (PDF)
 │                             │
 │ ──────────────────────────  │
 │ ¿Querés seguir aprendiendo? │
-│ [ Quiero más laboratorios ] │  ← secundario
+│ [ Volver a los laboratorios ]│  ← secundario (D-16)
 └─────────────────────────────┘
 ```
 
-**Escritorio (≥ 1024 px):** dos columnas bajo la felicitación: formulario a la izquierda (40 rem máx.) y vista previa del certificado a la derecha (tamaño real proporcional, apaisada, con texto legible). «Quiero más laboratorios» debajo a todo el ancho.
+**Escritorio (≥ 1024 px):** dos columnas bajo la felicitación: formulario a la izquierda (1/3 del ancho) y vista previa del certificado a la derecha (2/3, ≈ 560–620 px, apaisada, con texto legible). «Volver a los laboratorios» debajo (D-16).
 
 **Estados**
 | Estado | Diseño |
@@ -799,12 +797,102 @@ Tres momentos en una sola pantalla, en orden vertical:
 | Generando el PDF | Botón con «Preparando tu certificado…» y rueda de carga; `aria-busy`; el resto bloqueado. |
 | Éxito | Aviso de éxito: «Listo. Tu certificado se descargó. Si no lo ves, buscalo en la carpeta Descargas.» + código del certificado visible + botón «Descargar de nuevo». |
 | Error al crear el PDF | Aviso de error: «No pudimos crear el certificado. Probá de nuevo.» + «Probar de nuevo». |
-| Volver más tarde (HU-10-CA4) | El nombre y el código se recuerdan (guardados en este navegador): el formulario aparece completo, con «Descargar de nuevo». Hay enlace «Cambiar mi nombre» (**PROPUESTA**; el código no cambia). |
+| Volver más tarde (HU-10-CA4) | El nombre y el código se recuerdan (guardados en este navegador): el formulario aparece completo, con «Descargar de nuevo». Hay enlace «Cambiar mi nombre» (aprobado con ux v1; el código y la fecha no cambian). |
 | Nivel no completado (HU-10-CA5) | Redirección a P3 con aviso. Ningún botón de descarga se muestra. |
+| Certificado ya emitido, nivel ya no completado (D-20) | P7 **se abre** para volver a descargar, con los laboratorios aprobados (los que sigan aprobados). El catálogo (P3) **no muestra** el botón «Obtener/Ver mi certificado» porque el nivel no está completo. |
 
-Datos del certificado (diseño del PDF lo define el Contenidista/PO en Sprint 4): apaisado A4, nombre grande, nivel, laboratorios aprobados, fecha en palabras («19 de noviembre de 2026»), código único, nombre de la app; logo opcional (D-07). Nombre de archivo según HU-10-CA3.
+Nombre de archivo según HU-10-CA3. El diseño del certificado y de la vista previa está en §9.1.1 a §9.1.4.
 
-### 9.2 «Quiero más laboratorios» (HU-11)
+#### 9.1.1 Composición del PDF (A4 apaisado, 297 × 210 mm) — D-17, D-18
+
+Medidas en mm desde el borde superior izquierdo; tamaños de letra en pt. Fuente **Noto Sans** incrustada (Regular y Bold). Todo el texto va **centrado** salvo fecha y código. Fondo blanco (sin relleno de color: ahorra tinta y se imprime igual en blanco y negro).
+
+| Elemento | Ubicación | Tamaño y estilo | Color |
+|---|---|---|---|
+| Marco exterior | rectángulo de 10 a 287 (x) y de 10 a 200 (y); línea de 1,2 mm | línea continua | `--color-primario` |
+| Marco interior | de 14 a 283 y de 14 a 196; línea de 0,3 mm | línea continua fina | `--color-primario` |
+| Logo + nombre | grupo centrado, base en y = 32 | símbolo ✦ (`sparkle`, vectorial, alto 10 mm) + «EnseñaIA» 22 pt Bold, 3 mm de separación | `--color-primario` |
+| Título «Certificado de aprobación» | y = 56 | 34 pt Bold | `--color-texto` |
+| «Se otorga a» | y = 72 | 14 pt Regular | `--color-texto-suave` |
+| Nombre y apellido | y = 92 | **40 pt Bold**, ancho máx. 240 mm | `--color-texto` |
+| Línea bajo el nombre | y = 97, 160 mm de largo, 0,5 mm | línea | `--color-primario` |
+| Motivo con nivel | y = 110 (puede ocupar 2 líneas, interlineado 7 mm) | 16 pt Regular, ancho máx. 220 mm: `pdf.motivo`: «por haber completado el Nivel 1 de la capacitación en inteligencia artificial de EnseñaIA.» (seguido del subtítulo `pdf.laboratoriosTitulo`: «Laboratorios aprobados») | `--color-texto` |
+| Lista de laboratorios | desde y = 125, un renglón cada 7 mm, centrada | 14 pt Regular, con «1.», «2.», «3.» (sin símbolos que Noto Sans pueda no tener) | `--color-texto` |
+| Fecha | x = 30 (izquierda), base en y = 172 | **un solo renglón**, 12 pt, con el texto de `content/certificado.json` (`pdf.fecha`: «Fecha de emisión: 19 de noviembre de 2026»; la fecha en palabras) | `--color-texto` |
+| Código | alineado a la derecha en x = 267, base en y = 172 | **un solo renglón**, 12 pt, con el texto de `pdf.codigo` («Código del certificado: EIA-N1-7K3M-Q9XD») | `--color-texto` |
+| Pie | centrado, y = 190 | `pdf.pie`: «Este certificado lo emite EnseñaIA, la app para aprender inteligencia artificial paso a paso. No tiene validez oficial.» 11 pt Regular, hasta 2 renglones, ancho máx. 240 mm | `--color-texto-suave` |
+
+Sin firma ni sello (D-18). Mínimo 10 pt en todo el documento.
+
+**Textos del PDF:** salen de `content/certificado.json` (`pdf.*`), que es la fuente de verdad (D-19). Si algún texto de esta sección difiere, rige el JSON.
+
+**Reglas para textos largos** (las aplica `buildCertificateLayout`, así vista previa y PDF coinciden):
+- **Nombre:** si no entra en 240 mm a 40 pt, baja de a 2 pt hasta 28 pt; si todavía no entra, parte en dos renglones (nombre / apellido) a 32 pt y desplaza 12 mm hacia abajo el motivo y la lista.
+- **Laboratorios:** hasta 5 renglones a 14 pt (hoy son 3); si un título es más largo que 220 mm, se parte en 2 renglones. Con más de 5 laboratorios (niveles futuros) la lista pasa a 12 pt en dos columnas.
+- La fecha y el código nunca se cortan: la zona inferior (y ≥ 160) está reservada.
+
+**Boceto (sin escala exacta)**
+
+```
+╔══════════════════════════════════════════════════════════╗  ← marco grueso (10 mm del borde)
+║ ┌──────────────────────────────────────────────────────┐ ║  ← marco fino (14 mm)
+║ │                                                      │ ║
+║ │                    ✦ EnseñaIA                        │ ║  logo + nombre, azul
+║ │                                                      │ ║
+║ │             Certificado de aprobación                │ ║  34 pt
+║ │                                                      │ ║
+║ │                    Se otorga a                       │ ║  14 pt gris
+║ │                                                      │ ║
+║ │                  Ana Pérez Güemes                    │ ║  40 pt negrita
+║ │              ──────────────────────                  │ ║
+║ │  por haber completado el Nivel 1 de la capacitación  │ ║  16 pt
+║ │    en inteligencia artificial de EnseñaIA.           │ ║
+║ │              Laboratorios aprobados                  │ ║
+║ │                                                      │ ║
+║ │            1. Editar una foto con IA                 │ ║  14 pt
+║ │            2. Animar una imagen                      │ ║
+║ │            3. Escribir un buen prompt                │ ║
+║ │                                                      │ ║
+║ │  Fecha de emisión: 19 de nov. …   Código del cert.…  │ ║  12 pt, un renglón
+║ │  (cada dato en su renglón, sin etiqueta aparte)      │ ║
+║ │                                                      │ ║
+║ │  Este certificado lo emite EnseñaIA, la app para …   │ ║  11 pt gris, 2 renglones
+║ └──────────────────────────────────────────────────────┘ ║
+╚══════════════════════════════════════════════════════════╝
+```
+
+**Colores e impresión:** solo `--color-texto` (#1F2937), `--color-texto-suave` (#4B5563) y `--color-primario` (#1D4ED8) sobre blanco, con los ratios de §3.1 (14,7:1, 7,6:1 y 6,7:1). El azul solo decora (marcos, línea, logo): en blanco y negro se ve gris oscuro y nada depende del color. El texto siempre es oscuro sobre blanco.
+
+#### 9.1.2 Vista previa en pantalla
+
+- Es la misma descripción que el PDF (`buildCertificateLayout`), dibujada en **SVG** (`src/features/certificate/CertificatePreview.tsx`) sobre una «hoja» blanca con proporción 297:210, borde `--color-borde-suave` y sombra de tarjeta. El SVG usa un sistema de coordenadas en mm (`viewBox` 297 × 210), de modo que escala con el ancho disponible y se ve igual que el PDF, solo reducida.
+- Se actualiza al escribir. Mientras el nombre está vacío muestra «Tu nombre y apellido» en `--color-texto-suave` con línea punteada; el código se muestra como «Se asigna al descargar».
+- Título encima: «Así va a quedar tu certificado» (h2/ayuda). Debajo, la nota: «Es una vista reducida. En el PDF se ve completo.»
+- **Celular (375 px):** la hoja ocupa todo el ancho útil (343 px); el texto interno queda muy chico (≈ 6 a 16 px), por eso es una **ilustración de la composición**, no para leer. Debajo, el botón secundario **«Ver más grande»** abre la vista ampliada (diálogo con foco atrapado, «Cerrar» ≥ 44 px) con la hoja a **640 px de ancho como mínimo** dentro de un área con desplazamiento horizontal y vertical (`tabindex="0"`, etiqueta «Vista ampliada del certificado», D-21 b), donde el texto interno ya se lee (≥ 10 px reales; con zoom del navegador, más). La vista previa del formulario no tiene tamaño mínimo de texto: la información importante (nombre, nivel, laboratorios, fecha) está además en el formulario y en la felicitación en tipografía de 18 px.
+- **Escritorio (≥ 1024 px):** dos columnas con formulario a 1/3 y hoja a 2/3 del ancho útil (la hoja ≈ 560–620 px; reemplaza los 40–44 rem de v1.1): se lee sin ampliar, pero el botón «Ver más grande» **también se muestra** (D-22 d), para que la función no dependa del mouse. Entre 768 y 1023 px: una columna, vista previa a ancho completo hasta 40 rem, centrada, con «Ver más grande».
+- **Vista ampliada (D-22):** se abre con «Ver más grande» o con **doble clic sobre la vista previa** (cursor `zoom-in`), en cualquier ancho. En escritorio y tablet la hoja se ve **completa, al mayor tamaño que entra en la ventana** (ancho y alto), sin desplazamiento. En celular, donde eso la dejaría chica, rige el mínimo de 640 px con desplazamiento. Se cierra con **doble clic sobre la hoja ampliada** (cursor `zoom-out`), con «Cerrar» o con Esc; al cerrar, el foco vuelve a «Ver más grande». El doble clic es un atajo para mouse: toda la función está disponible con el botón y el teclado.
+- Con zoom al 200 % (≈ 640 px CSS) rige el comportamiento de celular/tablet: sin desplazamiento horizontal de la página (el diálogo sí tiene su propio desplazamiento).
+
+#### 9.1.3 Accesibilidad de la vista previa
+
+- **D-20 (v1.2):** la hoja de la vista previa lleva **`aria-hidden="true"`** completa (es una ilustración visual del PDF). Los lectores de pantalla leen en su lugar la lista **«Se va a incluir»** (HU-10-CA7): tu nombre, el nivel, los laboratorios aprobados, la fecha y un código único (texto de `formulario.vistaPrevia.seIncluye`), visible bajo la vista previa. Esto reemplaza lo de v1.1 (texto real leído por el lector).
+- La hoja no se enfoca, no tiene encabezados (`h1`–`h6`) ni lista accesible; se dibuja en SVG con texto, pero oculta a la tecnología asistiva. «Ver más grande» y su diálogo sí son accesibles; el doble clic sobre la hoja es solo un atajo de mouse y no reemplaza al botón ni a Esc.
+- No usa `aria-live`: leer cada letra mientras se escribe sería molesto. Al enviar con error o al terminar la descarga rigen los avisos del §9.1.
+- No se puede enfocar ni tiene acciones (el foco solo pasa por «Ver más grande» y el diálogo). El texto no se corta ni se achica por debajo del PDF; si el contenido no entra, la hoja crece hacia abajo antes que cortar (la vista previa respeta las reglas de textos largos de §9.1.1).
+- Contraste: los de §9.1.1; los tamaños mínimos de 16 px de la app no aplican al interior de la hoja porque representa un documento impreso (se compensa con «Ver más grande» y con los datos en el formulario).
+- Se **mantiene** la lista «Se va a incluir» de v1 (D-20): es lo que leen los lectores de pantalla y evita leer el certificado dos veces.
+
+#### 9.1.4 Marcado de «completado» en el catálogo (P3)
+
+Cuando el nivel tiene sus 3 laboratorios aprobados:
+- El título del nivel (`h2`) lleva la insignia **«Completado»** con icono de verificación (`--color-exito` sobre `--color-exito-fondo`; texto + icono, nunca solo color), a la derecha en escritorio y debajo del título en celular.
+- La barra muestra «3 de 3 aprobados», llena, con el mismo texto (HU-06-CA2).
+- Debajo, un aviso de éxito con el texto «¡Completaste el Nivel 1!» y el botón **primario «Obtener mi certificado»** (ancho completo en celular, ancho automático ≥ 44 px de alto en escritorio) que va a `/niveles/1/certificado`. Sin botón secundario (D-16).
+- Si el certificado ya se descargó, el botón primario pasa a **«Ver mi certificado»** y el aviso agrega «Certificado descargado» con el código en texto (el código sigue siendo el mismo, HU-10-CA4).
+- Si el nivel no está completo, el botón no existe (no hay botón deshabilitado ni se insinúa), coherente con HU-10-CA5.
+- Los textos finales los define el Contenidista; el nombre accesible del botón es su texto visible.
+
+### 9.2 «Quiero más laboratorios» (HU-11) — DESCARTADO (D-16, 2026-11-20): se reemplaza por «Activar» (D-15). Se conserva como referencia.
 
 | Situación | Qué ve |
 |---|---|
@@ -863,7 +951,7 @@ Aparece en dos lugares: P7 (al completar) y en el encabezado del Nivel 1 complet
 6. **Laboratorios en orden recomendado pero no obligatorio** (cualquiera se abre en cualquier momento).
 7. **Resultado:** solo se listan las respuestas incorrectas (con tu respuesta, la correcta y la explicación); no se guarda el detalle al recargar (solo la mejor nota y «Aprobado»).
 8. **Certificado:** pedir **nombre y apellido en dos campos**; guardar nombre y código en el navegador para re-descargar con los mismos datos.
-9. **«Quiero más laboratorios»:** en el MVP muestra «Estamos preparando nuevos laboratorios» y marca el pedido como anotado (solo local).
+9. ~~**«Quiero más laboratorios»:**~~ (descartado, D-16) en el MVP muestra «Estamos preparando nuevos laboratorios» y marca el pedido como anotado (solo local).
 10. **Rutas adicionales propuestas** (a confirmar con la Arquitecta): `/introduccion/:seccion`, `/laboratorios/:labId/examen`, `/laboratorios/:labId/resultado`, `/niveles/:n/certificado`, y pantalla de error inesperado.
 11. **Tamaño de texto base 18 px** (por encima del mínimo de 16 px pedido) por el público mayor.
 
@@ -875,3 +963,24 @@ Aparece en dos lugares: P7 (al completar) y en el encabezado del Nivel 1 complet
 - **HU-06-CA2 / HU-09:** el criterio no define si el orden de laboratorios es obligatorio (se asumió que no; decisión 6).
 - **Privacidad:** el reproductor incrustado de YouTube puede cargar contenido de terceros; la Arquitecta evalúa el modo de privacidad ampliada de YouTube.
 - **Contenido:** los títulos de laboratorio de los ejemplos son ilustrativos; los nombres de herramientas de terceros (Gemini, Meta IA, ChatGPT) vienen de los resúmenes del PO.
+
+## 14. Cambios de la versión 1.1 (2026-11-20, Sprint 4)
+
+- **§9.1.1:** diseño del certificado PDF (A4 apaisado, medidas en mm, marco, logo ✦ + «EnseñaIA» según D-17, sin firma según D-18, boceto, colores aptos para blanco y negro, reglas de textos largos).
+- **§9.1.2 y §9.1.3:** vista previa con texto real, adaptación a celular (con «Ver más grande») y escritorio. La vista previa **ya no es `aria-hidden`** y se quita la lista «Se va a incluir» (cambia el boceto de celular de §9.1).
+- **§9.1.4:** marcado de nivel completado y botón «Obtener mi certificado» en P3; nuevo texto «Ver mi certificado» si ya se descargó.
+- **§9.1:** se quita la marca (PROPUESTA) de «Cambiar mi nombre».
+- **Para aprobar con el PO:** botón «Ver más grande» en celular; botón «Ver mi certificado» tras la primera descarga; título del certificado (texto final: Contenidista).
+
+## 15. Cambios de la versión 1.2 (2026-11-23, Sprint 4, D-20)
+
+- **§9.1.3:** la vista previa vuelve a ser `aria-hidden`; los lectores de pantalla leen la lista «Se va a incluir» (HU-10-CA7). Se quita la indicación contraria de v1.1 (y la de §14 sobre este punto queda reemplazada).
+- **§9.1 y §9.1.2:** en ≥ 1024 px, formulario 1/3 y hoja 2/3 (≈ 560–620 px), en lugar de 40–44 rem.
+- **§9.1 (estados):** certificado ya emitido con el nivel no completado: P7 se abre para volver a descargar; el catálogo no muestra el botón.
+- **§9.1.1:** título «Certificado de aprobación»; fecha y código en un renglón cada uno, con el texto de `content/certificado.json`.
+
+## 16. Cambios de la versión 1.3 (2026-11-23, Sprint 4, D-22)
+
+- **§9.1.2:** doble clic sobre la vista previa abre la vista ampliada en cualquier ancho (cursor `zoom-in`); en la ampliada la hoja se ve completa al mayor tamaño que entra en la ventana, sin desplazamiento (en celular, mínimo 640 px con desplazamiento, D-21 b; cursor `zoom-out`); doble clic sobre la hoja, «Cerrar» o Esc la cierran y el foco vuelve a «Ver más grande». El botón «Ver más grande» se muestra también en escritorio (≥ 1024 px).
+- **§9.1 (boceto) y §9.1.3:** se ajustan la nota del botón y la mención al doble clic como atajo de mouse.
+- **§9.1.2 y §9.1.3:** corrección: la hoja se dibuja en **SVG** (coordenadas en mm), no con HTML ni medidas `cqw`.

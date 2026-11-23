@@ -93,3 +93,16 @@
     padding: var(--esp-5);
   }
 }
+
+/* Felicitación de nivel con el botón «Obtener mi certificado» (HU-09-CA1). */
+.levelComplete > div {
+  display: grid;
+  gap: var(--esp-3);
+  justify-items: start;
+}
+
+@media (min-width: 768px) {
+  .certificateAction {
+    width: auto;
+  }
+}

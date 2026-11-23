@@ -384,14 +384,14 @@ Estado en React: `progressStore` es TS puro (sin React); `ProgressProvider` lo e
 - `CertificatePage.tsx` + formulario + vista previa (la vista previa usa el mismo `buildCertificateLayout`, así coincide con el PDF).
 - jsPDF y la fuente se cargan con **importación diferida** al tocar "Descargar": no pesan en el resto de la app.
 
-Formato: A4 apaisado; nombre grande; nivel; lista de laboratorios aprobados; fecha en palabras con `Intl.DateTimeFormat('es-AR', { dateStyle: 'long' })` ("19 de noviembre de 2026"); código; nombre de la app; logo opcional (D-07).
+Formato: A4 apaisado; nombre grande; nivel; lista de laboratorios aprobados; fecha en palabras con `Intl.DateTimeFormat('es-AR', { dateStyle: 'long' })` ("19 de noviembre de 2026"); código; nombre de la app con el logo de la página ✦ (D-17); «Emitido por EnseñaIA», sin firma (D-18).
 
 Nombre del archivo (HU-10-CA3): plantilla de `certificado.json` → `Certificado-EnsenaIA-Nivel1-Ana-Perez.pdf`. Se quitan tildes (normalización NFD), espacios → guion, y todo lo que no sea letra, número o guion.
 
 ### 7.2 Código único
 
 - Formato: `EIA-N{nivel}-XXXX-XXXX` (p. ej. `EIA-N1-7K3M-Q9XD`), 8 caracteres del alfabeto Crockford Base32 (sin 0/O ni 1/I/L que se confunden), generados con `crypto.getRandomValues` (~1 billón de combinaciones).
-- Se genera **una vez** por nivel, en la primera descarga, y se guarda en el progreso con nombre, apellido y fecha: re-descargar da el mismo PDF (HU-10-CA4). "Cambiar mi nombre" (si se aprueba en ux.md) cambia el nombre pero no el código ni la fecha.
+- Se genera **una vez** por nivel, en la primera descarga, y se guarda en el progreso con nombre, apellido y fecha: re-descargar da el mismo PDF (HU-10-CA4). "Cambiar mi nombre" (aprobado) cambia el nombre pero no el código ni la fecha.
 - Limitación del MVP: el código es único en la práctica pero **no se puede verificar** desde afuera (no hay servidor). La verificación es HU-17, post-MVP (§10).
 
 ### 7.3 Acentos y ñ

@@ -271,3 +271,47 @@ describe('recordExamResult (HU-08-CA4, CA6, CA7)', () => {
     expect(store.getState().progress.laboratorios[LAB]?.aprobado).toBe(true);
   });
 });
+
+describe('saveCertificate (HU-10-CA4, CA10, CA12)', () => {
+  const record = { nombre: 'María', apellido: 'Pérez', codigo: 'EIA-N1-7K3M-Q9XD', emitidoEn: NOW.toISOString() };
+
+  it('guarda el certificado del nivel y sobrevive a reabrir', () => {
+    const storage = new FakeStorage();
+    const store = createProgressStore({ storage, now });
+    expect(store.saveCertificate(1, record)).toBe(true);
+    expect(saved(storage).certificados['1']).toEqual(record);
+    expect(createProgressStore({ storage, now }).getState().progress.certificados['1']).toEqual(record);
+  });
+
+  it('reemplaza el nombre sin tocar lo demás de quien lo guarda', () => {
+    const storage = new FakeStorage();
+    const store = createProgressStore({ storage, now });
+    store.saveCertificate(1, record);
+    store.saveCertificate(1, { ...record, nombre: 'Ana' });
+    expect(saved(storage).certificados['1']).toEqual({ ...record, nombre: 'Ana' });
+  });
+
+  it('si falla el guardado queda en memoria, avisa y devuelve false', () => {
+    const storage = new FakeStorage();
+    const store = createProgressStore({ storage, now });
+    storage.failOnWrite = true;
+    expect(store.saveCertificate(1, record)).toBe(false);
+    expect(store.getState().saveFailed).toBe(true);
+    expect(store.getState().progress.certificados['1']).toEqual(record);
+  });
+
+  it('sin almacenamiento del navegador devuelve false (no quedará guardado)', () => {
+    const store = createProgressStore({ storage: null, now });
+    expect(store.saveCertificate(1, record)).toBe(false);
+    expect(store.getState().progress.certificados['1']).toEqual(record);
+  });
+
+  it('D-13: «Reiniciar mi progreso» borra el certificado', () => {
+    const storage = new FakeStorage();
+    const store = createProgressStore({ storage, now });
+    store.saveCertificate(1, record);
+    store.reset();
+    expect(store.getState().progress.certificados).toEqual({});
+    expect(storage.items.has(PROGRESS_KEY)).toBe(false);
+  });
+});

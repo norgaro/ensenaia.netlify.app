@@ -27,18 +27,20 @@ export type LabProgress = z.infer<typeof LabProgress>;
 /** Cómo se marcó el video como visto: al terminar en el reproductor o con «Ya lo vi» (D-10). */
 export type WatchOrigin = NonNullable<LabProgress['videoVistoOrigen']>;
 
+/** Certificado emitido de un nivel (arquitectura §6.1): el código y la fecha no cambian. */
+export const CertificateRecord = z.object({
+  nombre: z.string().max(40),
+  apellido: z.string().max(40),
+  codigo: z.string(),
+  emitidoEn: IsoDate,
+});
+
+export type CertificateRecord = z.infer<typeof CertificateRecord>;
+
 export const ProgressV1 = z.object({
   version: z.literal(CURRENT_VERSION),
   laboratorios: z.record(Slug, LabProgress),
-  certificados: z.record(
-    LevelNumber,
-    z.object({
-      nombre: z.string().max(40),
-      apellido: z.string().max(40),
-      codigo: z.string(),
-      emitidoEn: IsoDate,
-    }),
-  ),
+  certificados: z.record(LevelNumber, CertificateRecord),
   pedidosMasLaboratorios: z.record(LevelNumber, IsoDate),
   actualizadoEn: IsoDate,
 });

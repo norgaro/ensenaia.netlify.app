@@ -7,6 +7,7 @@ import {
   type LabProgress,
   PROGRESS_BACKUP_KEY,
   PROGRESS_KEY,
+  type CertificateRecord,
   type Progress,
   type WatchOrigin,
 } from './progressSchema.ts';
@@ -38,6 +39,11 @@ export interface ProgressStore {
    * la mejor nota solo sube y «Aprobado» (con su fecha) no vuelve atrás.
    */
   recordExamResult(labId: string, result: ExamOutcome): void;
+  /**
+   * Guarda los datos del certificado del nivel (HU-10-CA4, CA10). Quien llama decide código y fecha:
+   * se generan una sola vez y se conservan al cambiar el nombre. Devuelve false si no se pudo guardar.
+   */
+  saveCertificate(level: number, certificate: CertificateRecord): boolean;
   /** Borra todo el avance, incluidos los datos del certificado (HU-06-CA3, D-13). */
   reset(): void;
   /** Otra pestaña cambió el almacenamiento (evento `storage`): se vuelve a leer. */
@@ -177,6 +183,17 @@ export function createProgressStore({ storage, now = () => new Date() }: CreateP
         actualizadoEn: date,
       };
       setState({ ...state, progress, saveFailed: !persist(progress) });
+    },
+
+    saveCertificate(level, certificate) {
+      const progress: Progress = {
+        ...state.progress,
+        certificados: { ...state.progress.certificados, [String(level)]: { ...certificate } },
+        actualizadoEn: now().toISOString(),
+      };
+      const saved = persist(progress);
+      setState({ ...state, progress, saveFailed: !saved });
+      return saved && activeStorage !== null;
     },
 
     reset() {

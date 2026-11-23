@@ -20,6 +20,7 @@
       "examen": "Examen: {tituloLaboratorio} — EnseñaIA",
       "resultado": "Resultado: {tituloLaboratorio} — EnseñaIA",
       "planes": "Planes para seguir aprendiendo — EnseñaIA",
+      "certificado": "Certificado del Nivel {nivel} — EnseñaIA",
       "noEncontrada": "Página no encontrada — EnseñaIA",
       "error": "Algo no salió bien — EnseñaIA"
     }
@@ -48,6 +49,9 @@
     "avance": "{aprobados} de {total} aprobados",
     "avanceEtiqueta": "Avance del nivel",
     "nivelBloqueado": "Bloqueado",
+    "nivelCompletado": "Completado",
+    "botonCertificado": "Obtener mi certificado",
+    "botonVerCertificado": "Ver mi certificado",
     "nivelDisponible": {
       "texto": "¡Completaste el Nivel 1! Ya podés activar el siguiente nivel.",
       "botonActivar": "Activar"
@@ -127,7 +131,8 @@
     },
     "mejorNotaSigue": "Este laboratorio sigue aprobado. Tu mejor nota sigue siendo {nota} %.",
     "todasBien": "¡Todas bien! Respondiste correctamente todas las preguntas.",
-    "nivelCompleto": "¡Felicitaciones! Aprobaste todos los laboratorios del Nivel {nivel}. En la lista de laboratorios ya podés activar el siguiente nivel.",
+    "nivelCompleto": "¡Felicitaciones! Aprobaste todos los laboratorios del Nivel {nivel}. Ya podés descargar tu certificado y activar el siguiente nivel.",
+    "botonCertificado": "Obtener mi certificado",
     "repaso": {
       "titulo": "Para repasar ({cantidad})",
       "pregunta": "Pregunta {numero}",
@@ -144,6 +149,15 @@
     },
     "noDisponible": "No encontramos el resultado de tu último examen. Puede pasar si recargaste la página. Podés hacer el examen de nuevo cuando quieras.",
     "noSePudoGuardar": "No pudimos guardar tu resultado en este navegador. Si querés, anotá tu nota."
+  },
+  "nivel": {
+    "volver": "Volver a los laboratorios",
+    "felicitacion": {
+      "titulo": "¡Completaste el Nivel {nivel}!",
+      "texto": "Aprobaste todos los laboratorios de este nivel:",
+      "notaLaboratorio": "Mejor nota: {nota} %"
+    },
+    "avisoNoCompletado": "Todavía no completaste el Nivel {nivel}. El certificado se obtiene cuando aprobás todos sus laboratorios."
   },
   "planes": {
     "titulo": "Planes para seguir aprendiendo",

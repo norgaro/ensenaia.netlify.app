@@ -33,6 +33,7 @@ if (rootElement !== null && content.interfaz !== null) {
           bienvenida: content.bienvenida,
           introduccion: content.introduccion,
           niveles: content.niveles,
+          certificado: content.certificado,
           laboratorios: content.laboratorios,
         }}
       >

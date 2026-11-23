@@ -56,12 +56,19 @@ export function ResultView({ lab, result }: ResultViewProps) {
         </Alert>
       )}
       {result.completedLevel !== null && (
-        <Alert variant="success">
+        <Alert variant="success" className={styles.levelComplete}>
           <p>
             {formatTemplate(resultado.nivelCompleto, {
               nivel: result.completedLevel,
             })}
           </p>
+          {/* HU-09-CA1: junto a la felicitación, el acceso al certificado del nivel. */}
+          <ButtonLink
+            to={`/niveles/${result.completedLevel}/certificado`}
+            className={styles.certificateAction}
+          >
+            {resultado.botonCertificado}
+          </ButtonLink>
         </Alert>
       )}
 

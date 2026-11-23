@@ -181,6 +181,11 @@ describe('P6 Resultado', () => {
     );
     const { user } = await finishExam(TOTAL, { others });
     expect(screen.getByText(formatTemplate(resultado.nivelCompleto, { nivel: lab.nivel }))).toBeInTheDocument();
+    // HU-09-CA1: junto a la felicitación, el acceso al certificado del nivel.
+    expect(screen.getByRole('link', { name: resultado.botonCertificado })).toHaveAttribute(
+      'href',
+      `/niveles/${lab.nivel}/certificado`,
+    );
     await user.click(screen.getByRole('link', { name: resultado.botonLaboratorios }));
     const levelLabs = labs.filter((item) => item.nivel === lab.nivel).length;
     expect(
@@ -193,6 +198,7 @@ describe('P6 Resultado', () => {
     const third = labs.find((item) => item.id !== lab.id && item.nivel === lab.nivel) as Lab;
     const { user } = await finishExam(TOTAL, { others: { [third.id]: { intentos: 1, mejorNota: 80, aprobado: true } } });
     expect(screen.queryByText(formatTemplate(resultado.nivelCompleto, { nivel: lab.nivel }))).toBeNull();
+    expect(screen.queryByRole('link', { name: resultado.botonCertificado })).toBeNull();
     await user.click(screen.getByRole('link', { name: resultado.botonLaboratorios }));
     expect(await screen.findByText(formatTemplate(catalogo.avance, { aprobados: 2, total: 3 }))).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: catalogo.nivelDisponible.botonActivar })).toBeNull();

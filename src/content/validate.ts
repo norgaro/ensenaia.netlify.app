@@ -1,7 +1,7 @@
 // Validación del contenido, común a la app (loadContent) y al validador por consola.
 // No depende de Vite ni del navegador: recibe los datos ya leídos.
 import type { z } from 'zod';
-import { Interface, Intro, Lab, Levels, Welcome } from './schemas.ts';
+import { Certificate, Interface, Intro, Lab, Levels, Welcome } from './schemas.ts';
 
 /** Archivos fijos de content/ que carga la app. */
 export const CONTENT_FILES = {
@@ -9,6 +9,7 @@ export const CONTENT_FILES = {
   bienvenida: 'bienvenida.json',
   introduccion: 'introduccion.json',
   niveles: 'niveles.json',
+  certificado: 'certificado.json',
 } as const;
 
 /** Carpeta de content/ con un archivo por laboratorio (HU-04-CA4). */
@@ -25,6 +26,7 @@ export interface ContentTypes {
   bienvenida: Welcome;
   introduccion: Intro;
   niveles: Levels;
+  certificado: Certificate;
 }
 
 const SCHEMAS: { [K in ContentKey]: z.ZodType<ContentTypes[K]> } = {
@@ -32,6 +34,7 @@ const SCHEMAS: { [K in ContentKey]: z.ZodType<ContentTypes[K]> } = {
   bienvenida: Welcome,
   introduccion: Intro,
   niveles: Levels,
+  certificado: Certificate,
 };
 
 /** Contenido tal como viene en los archivos, todavía sin validar. */
@@ -54,6 +57,7 @@ export interface ValidatedContent {
   bienvenida: Welcome | null;
   introduccion: Intro | null;
   niveles: Levels | null;
+  certificado: Certificate | null;
   /** Laboratorios ordenados por nivel y orden; null si alguno tiene errores. */
   laboratorios: Lab[] | null;
   issues: ContentIssue[];
@@ -194,18 +198,21 @@ export function validateContent(raw: RawContent): ValidatedContent {
   const bienvenida = validateFile('bienvenida', raw.bienvenida);
   const introduccion = validateFile('introduccion', raw.introduccion);
   const niveles = validateFile('niveles', raw.niveles);
+  const certificado = validateFile('certificado', raw.certificado);
   const laboratorios = validateLabs(raw.laboratorios, niveles.data);
   return {
     interfaz: interfaz.data,
     bienvenida: bienvenida.data,
     introduccion: introduccion.data,
     niveles: niveles.data,
+    certificado: certificado.data,
     laboratorios: laboratorios.data,
     issues: [
       ...interfaz.issues,
       ...bienvenida.issues,
       ...introduccion.issues,
       ...niveles.issues,
+      ...certificado.issues,
       ...laboratorios.issues,
     ],
     warnings: laboratorios.warnings,

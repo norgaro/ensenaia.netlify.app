@@ -18,9 +18,9 @@
 | 6 | HU-06 | Guardar mi progreso | E2 Laboratorios | Must | 2 | Hecho (S2) |
 | 7 | HU-07 | Rendir el examen del laboratorio | E3 Exámenes | Must | 3 | Hecho (S3) |
 | 8 | HU-08 | Ver mi resultado y aprender de los errores | E3 Exámenes | Must | 3 | Hecho (S3) |
-| 9 | HU-09 | Completar un nivel | E4 Certificados | Must | 4 | Pendiente |
-| 10 | HU-10 | Descargar mi certificado | E4 Certificados | Must | 4 | Pendiente |
-| 11 | HU-11 | Pedir más laboratorios / desbloquear nivel siguiente | E4 Certificados | Should | 4 | Pendiente |
+| 9 | HU-09 | Completar un nivel | E4 Certificados | Must | 4 | Hecho (S4) |
+| 10 | HU-10 | Descargar mi certificado | E4 Certificados | Must | 4 | Hecho (S4) |
+| 11 | HU-11 | Pedir más laboratorios / desbloquear nivel siguiente | E4 Certificados | Won't (D-16) | — | Descartada (reemplazada por «Activar», D-15) |
 | 12 | HU-12 | Crear un laboratorio nuevo a partir de un video (equipo) | E5 Contenido | Should | 5 | Pendiente |
 | 13 | HU-13 | Accesibilidad y uso en celular | E6 Calidad | Must | 5 (y transversal) | Pendiente |
 | 14 | HU-14 | Publicar la app en internet | E6 Calidad | Could | 5 (opcional) | Pendiente |
@@ -169,20 +169,40 @@
 ### HU-09 · Completar un nivel — *Must*
 **Como** usuario, **quiero** saber cuándo completé un nivel, **para** sentir que avancé y obtener mi certificado.
 
-- **HU-09-CA1** Dado que aprobé todos los laboratorios de un nivel, veo un mensaje de felicitación.
-- **HU-09-CA2** Se habilita el botón **"Obtener mi certificado"** de ese nivel.
-- **HU-09-CA3** El nivel aparece como *Completado* en el catálogo.
+*Estado: Planificada (Sprint 4). Sin pantalla propia: la felicitación vive en P6 (existe desde S3) y el cierre del nivel en P3. Diseño: ux.md §9.1. Regla de «nivel completado»: arquitectura §6.2 (todos los laboratorios del nivel aprobados y al menos uno). HU-11 está descartada (D-16): no hay «Quiero más laboratorios»; para seguir solo «Activar» (D-15).*
+
+- **HU-09-CA1** (refinado S4) Dado que apruebo el último laboratorio que faltaba del nivel, cuando veo el resultado (P6), entonces aparece el aviso de felicitación de nivel (ya existe desde S3) y junto a él el botón **«Obtener mi certificado»**, que lleva a `/niveles/1/certificado`. Si el nivel ya estaba completado antes de este intento (por ejemplo, repito un examen), no se muestra la felicitación pero sí puedo llegar al certificado desde el catálogo (CA3).
+- **HU-09-CA2** (refinado S4) Dado que el nivel está completado, entonces el botón **«Obtener mi certificado»** está disponible en el catálogo (P3), en la sección de ese nivel, y lleva a `/niveles/:nivel/certificado`. Dado que el nivel no está completado (0, 1 o 2 de 3 aprobados), entonces el botón **no se muestra** en ningún lugar.
+- **HU-09-CA3** (refinado S4) Dado que el nivel está completado, entonces en el catálogo su encabezado muestra la insignia **«Completado»** (con icono y texto, no solo color) además de «3 de 3 aprobados». Con menos de 3 aprobados no figura «Completado». «Reiniciar mi progreso» la quita (vuelve a «0 de 3 aprobados» sin insignia ni botón).
+- **HU-09-CA4** (refinado S4) El botón y la insignia salen del contenido, no se guardan: se derivan del progreso (un nivel completado se calcula, arquitectura §6.2). Si más adelante se agrega un 4.º laboratorio al nivel (HU-12), el nivel deja de figurar «Completado» hasta aprobarlo, pero el certificado ya emitido se conserva (ver HU-10-CA10).
+- **HU-09-CA5** (refinado S4) Dado que el nivel está completado y el siguiente no tiene laboratorios, entonces se sigue viendo el botón **«Activar»** del Nivel 2 (D-15, sin cambios). No hay opción «Quiero más laboratorios» (D-16).
+- **HU-09-CA6** (refinado S4) Disposición y accesibilidad: sin scroll horizontal a 320, 375, 768 y 1280 px; textos desde `content/`; axe sin violaciones críticas ni serias.
 
 ### HU-10 · Descargar mi certificado — *Must*
 **Como** usuario que completó un nivel, **quiero** descargar un certificado en PDF, **para** guardarlo, imprimirlo o compartirlo.
 
-- **HU-10-CA1** Antes de generarlo, la app me pide **nombre y apellido** y me muestra cómo va a quedar.
-- **HU-10-CA2** El PDF incluye: nombre, nivel, laboratorios aprobados, fecha y un **código único** de certificado.
-- **HU-10-CA3** El PDF se descarga con un nombre claro (ej.: `Certificado-EnsenaIA-Nivel1-Nombre-Apellido.pdf`) y se abre correctamente en lectores comunes.
-- **HU-10-CA4** Puedo volver a descargar el certificado más tarde con los mismos datos.
-- **HU-10-CA5** No se puede generar el certificado de un nivel no completado.
+*Estado: Planificada (Sprint 4). Pantalla P7, ruta `/niveles/:nivel/certificado` (ux.md §9.1; arquitectura §3, §6.1, §7, ADR-09). Contenido: `content/certificado.json` y `interfaz.json`. Reglas: D-13, D-17, D-18. Sin servidor ni internet.*
 
-### HU-11 · Pedir más laboratorios / desbloquear nivel siguiente — *Should*
+- **HU-10-CA1** (refinado S4) **Formulario y vista previa.** Dado que el nivel está completado y no hay certificado emitido, cuando abro P7, entonces veo los campos «Nombre» y «Apellido» (etiqueta visible, ambos obligatorios), cómo va a quedar el certificado (vista previa, ver CA7) y el botón de descarga. Con algún campo vacío el botón figura no disponible (`aria-disabled`, sigue enfocable) con la ayuda «Escribí tu nombre y apellido para seguir.»; al activarlo se muestran los errores («Falta tu nombre.» / «Falta tu apellido.»), el foco va al primer campo con error y hay un resumen `role="alert"`. No se genera nada.
+- **HU-10-CA6** (refinado S4) **Validaciones.** Cada campo acepta solo letras (incluidas tildes, ü y ñ), espacios, apóstrofo (') y guion (-); máximo 40 caracteres. Se recortan los espacios de los extremos; un campo solo de espacios cuenta como vacío. Con un carácter no permitido (números, símbolos) o más de 40, se muestra un mensaje con icono bajo el campo y no se genera el PDF. Ejemplos válidos: «María José», «Ñandú», «O'Connor», «Pérez-Gómez», «Güemes». El contador de caracteres solo aparece al llegar al límite.
+- **HU-10-CA7** (refinado S4) **Vista previa igual al PDF.** Mientras escribo, la vista previa se actualiza y muestra lo mismo que tendrá el PDF (mismo nombre, nivel, laboratorios, fecha y estructura), porque se arma con la misma función (`buildCertificateLayout`; test unitario que compara los textos de la vista previa con los del PDF). Para lectores de pantalla la vista previa se oculta (`aria-hidden`) y se lee la lista «Se va a incluir». Antes de la primera descarga la fecha mostrada es la de hoy y el código aún no existe (ver dudas).
+- **HU-10-CA2** (refinado S4) **Contenido del PDF.** El PDF es A4 horizontal y contiene, como texto seleccionable: el logo (símbolo ✦ + nombre «EnseñaIA», D-17) y la leyenda «emitido por EnseñaIA» (D-18); el título del certificado; el nombre y apellido tal como los escribí, con tildes y ñ bien formadas; «Nivel N»; los **3 laboratorios aprobados** con su título (orden del catálogo); la **fecha de emisión en palabras en español de Argentina** (ej. «20 de noviembre de 2026»); y el **código** `EIA-N{nivel}-XXXX-XXXX`. **No** lleva firma ni nombre de responsable (D-18) ni notas obtenidas (supuesto, ver dudas). Todos los textos salen de `content/certificado.json`.
+- **HU-10-CA8** (refinado S4) **Código único.** El código tiene el formato `EIA-N{nivel}-XXXX-XXXX` con 8 caracteres del alfabeto Crockford Base32 (sin 0, O, 1, I ni L), generados con `crypto.getRandomValues` (test unitario con generador inyectable: formato, alfabeto y que dos códigos difieren). Se genera una sola vez por nivel en la primera descarga.
+- **HU-10-CA3** (refinado S4) **Descarga y nombre de archivo.** Dado que los datos son válidos, cuando toco el botón de descarga, entonces el navegador descarga el PDF con el nombre `Certificado-EnsenaIA-Nivel{nivel}-{nombre}-{apellido}.pdf`: sin tildes (ej. «María Pérez» → `Certificado-EnsenaIA-Nivel1-Maria-Perez.pdf`), espacios convertidos en guion y sin caracteres que no sean letras, números o guion. El PDF se abre sin errores en Edge y Chrome (verificación manual del Director y del PO; el test automático descarga el archivo y lee su texto).
+- **HU-10-CA9** (refinado S4) **Estados (generando, éxito, error).** Mientras se arma el PDF el botón dice «Preparando tu certificado…» con indicador de carga, `aria-busy`, y el resto del formulario queda bloqueado. Si termina bien: aviso de éxito «Listo. Tu certificado se descargó…» con el código visible y botón «Descargar de nuevo». Si falla: aviso de error «No pudimos crear el certificado. Probá de nuevo.» con «Probar de nuevo»; en ese caso **no** se guardan código ni fecha (reintentar no deja datos a medias). Si falla el guardado en el navegador (HU-06-CA5), igual se descarga el PDF y se avisa que el certificado no quedará guardado.
+- **HU-10-CA4** (refinado S4) **Volver más tarde.** Dado que ya descargué el certificado, cuando cierro y vuelvo a abrir la app y entro a `/niveles/:nivel/certificado`, entonces veo mis datos guardados (nombre, apellido, código, fecha de emisión), la vista previa y el botón «Descargar de nuevo», y el PDF que se descarga tiene **el mismo código y la misma fecha de la primera emisión** (no la de hoy).
+- **HU-10-CA10** (refinado S4) **«Cambiar mi nombre».** Dado que ya hay certificado emitido, cuando toco «Cambiar mi nombre», entonces el formulario se habilita con mis datos actuales, aplica las mismas validaciones (CA6) y, al confirmar y descargar, el PDF lleva el nombre nuevo pero **el mismo código y la misma fecha**; se guarda el nombre nuevo. Hay una opción para cancelar sin cambios. Un certificado ya emitido se conserva aunque el nivel deje de figurar completado por contenido nuevo (HU-09-CA4).
+- **HU-10-CA5** (refinado S4) **Nivel no completado.** Dado que el nivel no está completado, cuando abro `/niveles/:nivel/certificado` (ej. `/niveles/2/certificado` con el Nivel 2 sin laboratorios, o el Nivel 1 con menos de 3 aprobados), entonces se me redirige a `/laboratorios` con un aviso (por clave, texto de `interfaz.json`) y no se muestra ningún botón de descarga ni formulario.
+- **HU-10-CA11** (refinado S4) **Nivel inexistente.** `/niveles/99/certificado`, `/niveles/abc/certificado` o `/niveles/0/certificado` muestran la página no encontrada (P8), no la pantalla de error inesperado.
+- **HU-10-CA12** (refinado S4) **Reiniciar borra el certificado (D-13).** Dado que hay un certificado emitido, cuando confirmo «Reiniciar mi progreso», entonces se borran nombre, apellido, código y fecha: al volver a completar el nivel el formulario aparece vacío y se genera un **código nuevo**. El diálogo D1 ya lo avisa (HU-06-CA3).
+- **HU-10-CA13** (refinado S4) **Sin internet.** Con la conexión cortada (franja «Sin conexión…» visible), el formulario, la vista previa y la descarga funcionan igual: jsPDF y la fuente (OFL, con acentos) están incluidas en la app y se cargan al tocar el botón, sin pedir nada a internet (test e2e con la red cortada después de cargar la app).
+- **HU-10-CA14** (refinado S4) **Carga y errores de contenido.** Mientras carga P7 se ve el esqueleto con «Cargando…»; si el contenido falla, aviso con «Probar de nuevo» y «Volver al inicio». Un enlace «Volver a los laboratorios» está siempre visible.
+- **HU-10-CA15** (refinado S4) **Disposición y accesibilidad.** Una columna en celular y dos (formulario a la izquierda, vista previa a la derecha) en ≥ 1024 px; sin scroll horizontal a 320, 375, 768 y 1280 px; campos con `autocomplete="given-name"` y `"family-name"`; foco al `h1` al entrar y título de pestaña propio; botones ≥ 44 px; textos desde `content/`; axe sin violaciones críticas ni serias.
+*Los ids CA1 a CA5 conservan su sentido original; CA6 a CA15 son nuevos (refinado S4). Dudas para el PO: ver `docs/sprints/sprint-04/02-historias-desarrolladas.md`.*
+
+### HU-11 · Pedir más laboratorios / desbloquear nivel siguiente — *Descartada (D-16)*
+> **Descartada por el PO el 2026-11-20 (D-16):** para seguir después de un nivel queda solo el botón «Activar» que lleva a los planes (D-15). Se conserva el texto original como referencia.
+
 **Como** usuario que terminó un nivel, **quiero** pedir más laboratorios, **para** seguir aprendiendo.
 
 - **HU-11-CA1** Al completar un nivel veo la opción **"Quiero más laboratorios"**.

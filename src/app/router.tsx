@@ -9,12 +9,16 @@ import { WelcomePage } from '@/features/welcome/WelcomePage.tsx';
 import { AppLayout } from './AppLayout.tsx';
 import { RouteErrorScreen } from './RouteErrorScreen.tsx';
 
-// Laboratorios, laboratorio, examen, resultado y planes se cargan en diferido: la primera pantalla queda más liviana.
+// Laboratorios, laboratorio, examen, resultado, certificado y planes se cargan en diferido: la primera pantalla queda más liviana.
 // Mientras cargan: 3 tarjetas esqueleto (catálogo, HU-04-CA5) o «Cargando…» (marco común).
 const CatalogPage = lazy(() => import('@/features/catalog/CatalogPage.tsx').then((m) => ({ default: m.CatalogPage })));
 const LabPage = lazy(() => import('@/features/lab/LabPage.tsx').then((m) => ({ default: m.LabPage })));
 const PlansPage = lazy(() => import('@/features/plans/PlansPage.tsx').then((m) => ({ default: m.PlansPage })));
 const ResultPage = lazy(() => import('@/features/exam/ResultPage.tsx').then((m) => ({ default: m.ResultPage })));
+// P7 Certificado: jsPDF y la fuente se cargan aparte, recién al abrir esta pantalla (arquitectura §7.1).
+const CertificatePage = lazy(() =>
+  import('@/features/certificate/CertificatePage.tsx').then((m) => ({ default: m.CertificatePage })),
+);
 
 export const routes: RouteObject[] = [
   {
@@ -48,6 +52,7 @@ export const routes: RouteObject[] = [
           },
           { path: 'laboratorios/:labId', element: <LabPage /> },
           { path: 'laboratorios/:labId/resultado', element: <ResultPage /> },
+          { path: 'niveles/:nivel/certificado', element: <CertificatePage /> },
           { path: 'planes', element: <PlansPage /> },
           { path: '*', element: <NotFoundPage variant="general" /> },
         ],

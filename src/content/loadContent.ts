@@ -3,6 +3,7 @@ import interfaz from '@content/interfaz.json';
 import bienvenida from '@content/bienvenida.json';
 import introduccion from '@content/introduccion.json';
 import niveles from '@content/niveles.json';
+import certificado from '@content/certificado.json';
 import { validateContent, type RawContent, type ValidatedContent } from './validate.ts';
 
 // Un archivo por laboratorio: agregar un laboratorio = agregar un archivo (HU-04-CA4).
@@ -18,7 +19,7 @@ const laboratorios: Record<string, unknown> = Object.fromEntries(
 );
 
 /** Contenido tal como viene en los archivos, todavía sin validar. */
-export const bundledContent: RawContent = { interfaz, bienvenida, introduccion, niveles, laboratorios };
+export const bundledContent: RawContent = { interfaz, bienvenida, introduccion, niveles, certificado, laboratorios };
 
 /** Valida el contenido empaquetado (o el que se pase, en tests). */
 export function loadContent(raw: RawContent = bundledContent): ValidatedContent {

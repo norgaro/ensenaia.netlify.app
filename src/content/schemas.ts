@@ -378,6 +378,7 @@ export const Interface = z.strictObject({
       examen: Template(['tituloLaboratorio']),
       resultado: Template(['tituloLaboratorio']),
       planes: ShortText,
+      certificado: Template(['nivel']),
       noEncontrada: ShortText,
       error: ShortText,
     }),
@@ -406,6 +407,11 @@ export const Interface = z.strictObject({
     avance: Template(['aprobados', 'total']),
     avanceEtiqueta: ShortText,
     nivelBloqueado: ShortText,
+    // Sprint 4: nivel completado (HU-09-CA2, CA3).
+    nivelCompletado: ShortText,
+    botonCertificado: ShortText,
+    /** «Ver mi certificado» si ya se emitió (ux.md §9.1.4). */
+    botonVerCertificado: ShortText,
     // D-15: nivel anterior completado y este sin laboratorios → «Activar» (lleva a /planes).
     nivelDisponible: z.strictObject({
       texto: ShortText,
@@ -482,6 +488,7 @@ export const Interface = z.strictObject({
     mejorNotaSigue: Template(['nota']),
     todasBien: ShortText,
     nivelCompleto: Template(['nivel']),
+    botonCertificado: ShortText, // HU-09-CA1
     repaso: z.strictObject({
       titulo: Template(['cantidad']),
       pregunta: Template(['numero']),
@@ -514,6 +521,16 @@ export const Interface = z.strictObject({
       ayudaYaLoVi: ShortText,
     }),
   }),
+  // P7 — Nivel completado y certificado, textos fuera del PDF (HU-09, HU-10).
+  nivel: z.strictObject({
+    volver: ShortText,
+    felicitacion: z.strictObject({
+      titulo: Template(['nivel']),
+      texto: ShortText,
+      notaLaboratorio: Template(['nota']),
+    }),
+    avisoNoCompletado: Template(['nivel']),
+  }),
   // P10 provisoria — planes pagos (D-15).
   planes: z.strictObject({
     titulo: ShortText,
@@ -535,3 +552,71 @@ export const Interface = z.strictObject({
 });
 
 export type Interface = z.infer<typeof Interface>;
+
+// ---------------------------------------------------------------------------
+// certificado.json (HU-10): textos del PDF y del formulario de P7 (arquitectura §4.2, §7).
+// Sin campo `logo`: el logo es el ícono ✦ de la app + comun.nombreApp (D-17).
+
+export const Certificate = z.strictObject({
+  pdf: z.strictObject({
+    titulo: ShortText,
+    otorgadoA: ShortText,
+    motivo: Template(['nivel']),
+    laboratoriosTitulo: ShortText,
+    fecha: Template(['fecha']),
+    codigo: Template(['codigo']),
+    pie: ShortText,
+  }),
+  formulario: z.strictObject({
+    titulo: ShortText,
+    intro: ShortText,
+    nombre: z.strictObject({ etiqueta: ShortText }),
+    apellido: z.strictObject({ etiqueta: ShortText }),
+    ayudaCampos: ShortText,
+    limiteAlcanzado: ShortText,
+    privacidad: ShortText,
+    ayudaDescargar: ShortText,
+    errores: z.strictObject({
+      resumen: ShortText,
+      nombreVacio: ShortText,
+      apellidoVacio: ShortText,
+      nombreLargo: ShortText,
+      apellidoLargo: ShortText,
+      nombreCaracteres: ShortText,
+      apellidoCaracteres: ShortText,
+    }),
+    vistaPrevia: z.strictObject({
+      titulo: ShortText,
+      nombreDeEjemplo: ShortText,
+      seIncluye: Template(['total']),
+      // ux.md §9.1.2: lugar del código antes de la primera descarga, nota y diálogo «Ver más grande».
+      codigoPendiente: ShortText,
+      notaReducida: ShortText,
+      verMasGrande: ShortText,
+      ampliadaEtiqueta: ShortText,
+      cerrar: ShortText,
+    }),
+    botones: z.strictObject({
+      descargar: ShortText,
+      descargarDeNuevo: ShortText,
+      cambiarNombre: ShortText,
+      cancelarCambio: ShortText,
+      reintentar: ShortText,
+    }),
+    cambiarNombreAyuda: ShortText,
+    estados: z.strictObject({
+      preparando: ShortText,
+      exito: ShortText,
+      codigo: Template(['codigo']),
+      yaEmitido: Template(['nivel', 'fecha']),
+      error: ShortText,
+      /** HU-10-CA9: el PDF se descargó pero no se pudo guardar en el navegador. */
+      noSeGuardo: ShortText,
+    }),
+  }),
+  nombreArchivo: Template(['nivel', 'nombre', 'apellido']).refine((text) => /^[A-Za-z0-9{}-]+$/.test(text), {
+    error: 'el nombre de archivo solo puede tener letras sin tilde, números y guiones (sin espacios ni «.pdf»)',
+  }),
+});
+
+export type Certificate = z.infer<typeof Certificate>;

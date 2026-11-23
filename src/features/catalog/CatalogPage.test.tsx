@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import interfaz from '@content/interfaz.json';
 import niveles from '@content/niveles.json';
+import certificado from '@content/certificado.json';
 import { ContentProvider } from '@/content/ContentProvider.tsx';
 import type { Lab } from '@/content/schemas.ts';
 import { formatTemplate } from '@/content/format.ts';
@@ -13,6 +14,7 @@ import { LOADING_DELAY_MS } from '@/components/LoadingState.tsx';
 import { FakeStorage } from '@/test/fakeStorage.ts';
 import { realContent, renderApp } from '@/test/renderApp.tsx';
 import { CatalogSkeleton } from './CatalogSkeleton.tsx';
+import { levelNotCompletedFrom, NOTICE_LEVEL_NOT_COMPLETED } from './catalogNotice.ts';
 
 const { laboratorios: texts, comun } = interfaz;
 const labs = realContent().laboratorios ?? [];
@@ -183,6 +185,93 @@ describe('P3 Catálogo', () => {
     await openCatalog({ progressStore: createProgressStore({ storage }) });
     expect(screen.getByText(texts.avisos.datosDanados)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: cardName(labs[0]!, 'noIniciado') })).toBeInTheDocument();
+  });
+});
+
+const ALL_APPROVED = () =>
+  Object.fromEntries(labs.map((lab) => [lab.id, { videoVisto: true, intentos: 1, aprobado: true }]));
+const ISSUED = { nombre: 'María', apellido: 'Pérez', codigo: 'EIA-N1-7K3M-Q9XD', emitidoEn: NOW.toISOString() };
+
+describe('HU-09 — Nivel completado en el catálogo', () => {
+  it('HU-09-CA2/CA3: nivel completo → insignia «Completado» y «Obtener mi certificado» al certificado', async () => {
+    const { store } = storeWith(ALL_APPROVED());
+    await openCatalog({ progressStore: store });
+    const level1 = screen.getByRole('region', { name: niveles.niveles[0]!.titulo });
+    expect(within(level1).getByText(texts.nivelCompletado)).toBeInTheDocument();
+    expect(within(level1).getByText(formatTemplate(interfaz.nivel.felicitacion.titulo, { nivel: 1 }))).toBeInTheDocument();
+    expect(within(level1).getByRole('link', { name: texts.botonCertificado })).toHaveAttribute(
+      'href',
+      '/niveles/1/certificado',
+    );
+    // La recomendación de orden ya no hace falta con el nivel terminado.
+    expect(within(level1).queryByText(texts.recomendacionOrden)).toBeNull();
+  });
+
+  it('HU-09-CA2/CA3: con 2 de 3 no hay «Completado» ni botón de certificado', async () => {
+    const { store } = storeWith(
+      Object.fromEntries(labs.slice(0, 2).map((lab) => [lab.id, { videoVisto: true, intentos: 1, aprobado: true }])),
+    );
+    await openCatalog({ progressStore: store });
+    expect(screen.queryByText(texts.nivelCompletado)).toBeNull();
+    expect(screen.queryByRole('link', { name: texts.botonCertificado })).toBeNull();
+  });
+
+  it('HU-09-CA2: con el certificado ya emitido muestra su código y «Ver mi certificado» lleva al certificado', async () => {
+    const storage = new FakeStorage({
+      [PROGRESS_KEY]: JSON.stringify({ ...emptyProgress(NOW), laboratorios: ALL_APPROVED(), certificados: { '1': ISSUED } }),
+    });
+    await openCatalog({ progressStore: createProgressStore({ storage }) });
+    const level1 = screen.getByRole('region', { name: niveles.niveles[0]!.titulo });
+    expect(
+      within(level1).getByText(formatTemplate(certificado.formulario.estados.codigo, { codigo: ISSUED.codigo })),
+    ).toBeInTheDocument();
+    expect(within(level1).getByRole('link', { name: texts.botonVerCertificado })).toHaveAttribute(
+      'href',
+      '/niveles/1/certificado',
+    );
+    expect(within(level1).queryByRole('link', { name: texts.botonCertificado })).toBeNull();
+  });
+
+  it('HU-09-CA4: un 4.º laboratorio sin aprobar quita «Completado» y el botón', async () => {
+    const extra: Lab = { ...labs[0]!, id: 'lab-04-prueba', orden: 4, titulo: 'Laboratorio de prueba' };
+    const { store } = storeWith(ALL_APPROVED());
+    await openCatalog({ progressStore: store, content: { laboratorios: [...labs, extra] } });
+    expect(screen.queryByText(texts.nivelCompletado)).toBeNull();
+    expect(screen.queryByRole('link', { name: texts.botonCertificado })).toBeNull();
+  });
+
+  it('HU-09-CA3 / HU-10-CA12: «Reiniciar mi progreso» quita la insignia, el botón y el certificado', async () => {
+    const user = userEvent.setup();
+    const storage = new FakeStorage({
+      [PROGRESS_KEY]: JSON.stringify({ ...emptyProgress(NOW), laboratorios: ALL_APPROVED(), certificados: { '1': ISSUED } }),
+    });
+    const store = createProgressStore({ storage });
+    await openCatalog({ progressStore: store });
+    await user.click(screen.getByRole('button', { name: texts.reiniciar.boton }));
+    await user.click(screen.getByRole('button', { name: texts.reiniciar.dialogo.botonConfirmar }));
+    expect(screen.queryByText(texts.nivelCompletado)).toBeNull();
+    expect(screen.queryByRole('link', { name: texts.botonCertificado })).toBeNull();
+    expect(store.getState().progress.certificados).toEqual({});
+  });
+
+  it('HU-10-CA5: llegando desde un certificado no disponible, avisa que el nivel no está completo', async () => {
+    await openCatalog({ state: { aviso: NOTICE_LEVEL_NOT_COMPLETED, nivel: 2 } });
+    expect(screen.getByText(formatTemplate(interfaz.nivel.avisoNoCompletado, { nivel: 2 }))).toBeInTheDocument();
+  });
+
+  it('sin aviso en la navegación no se muestra el aviso de nivel no completado', async () => {
+    await openCatalog();
+    expect(screen.queryByText(formatTemplate(interfaz.nivel.avisoNoCompletado, { nivel: 1 }))).toBeNull();
+  });
+});
+
+describe('levelNotCompletedFrom', () => {
+  it('lee el nivel solo con la clave correcta', () => {
+    expect(levelNotCompletedFrom({ aviso: NOTICE_LEVEL_NOT_COMPLETED, nivel: 1 })).toBe(1);
+    expect(levelNotCompletedFrom({ aviso: 'otro', nivel: 1 })).toBeNull();
+    expect(levelNotCompletedFrom({ aviso: NOTICE_LEVEL_NOT_COMPLETED, nivel: '1' })).toBeNull();
+    expect(levelNotCompletedFrom(null)).toBeNull();
+    expect(levelNotCompletedFrom('texto')).toBeNull();
   });
 });
 

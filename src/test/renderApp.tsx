@@ -17,11 +17,18 @@ import { FakeVideoAdapter } from './fakeVideoAdapter.ts';
 /** Contenido real de content/, validado. Falla si el contenido no es válido. */
 export function realContent(): AppContent {
   const loaded = loadContent();
-  const { interfaz, bienvenida, introduccion, niveles, laboratorios } = loaded;
-  if (interfaz === null || bienvenida === null || introduccion === null || niveles === null || laboratorios === null) {
+  const { interfaz, bienvenida, introduccion, niveles, certificado, laboratorios } = loaded;
+  if (
+    interfaz === null ||
+    bienvenida === null ||
+    introduccion === null ||
+    niveles === null ||
+    certificado === null ||
+    laboratorios === null
+  ) {
     throw new Error('El contenido de content/ no es válido; corré npm run validate:content.');
   }
-  return { interfaz, bienvenida, introduccion, niveles, laboratorios };
+  return { interfaz, bienvenida, introduccion, niveles, certificado, laboratorios };
 }
 
 interface RenderAppOptions {

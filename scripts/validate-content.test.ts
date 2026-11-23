@@ -1,7 +1,7 @@
 // El validador por consola acepta el contenido real y rechaza uno roto con mensajes en español.
 // @vitest-environment node
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -20,7 +20,8 @@ function run(folder?: string): { code: number; output: string } {
 function brokenCopy(): string {
   const dir = mkdtempSync(join(tmpdir(), 'ensenaia-contenido-'));
   tempDirs.push(dir);
-  for (const file of ['interfaz.json', 'bienvenida.json', 'introduccion.json', 'niveles.json']) {
+  // Todos los JSON fijos de content/ (así no queda afuera ninguno que se agregue, como certificado.json).
+  for (const file of readdirSync(contentDir).filter((name) => name.endsWith('.json'))) {
     cpSync(join(contentDir, file), join(dir, file));
   }
   cpSync(join(contentDir, 'laboratorios'), join(dir, 'laboratorios'), { recursive: true });
@@ -35,7 +36,7 @@ describe('npm run validate:content', () => {
   it('acepta el contenido real', () => {
     const result = run();
     expect(result.code).toBe(0);
-    expect(result.output).toMatch(/Contenido válido: 7 archivos revisados \(3 laboratorios\)/);
+    expect(result.output).toMatch(/Contenido válido: 8 archivos revisados \(3 laboratorios\)/);
   });
 
   it('rechaza un JSON mal escrito y explica qué corregir', () => {
