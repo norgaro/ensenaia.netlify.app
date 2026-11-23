@@ -3,9 +3,10 @@ import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import interfaz from '@content/interfaz.json';
-import { renderApp } from '@/test/renderApp.tsx';
+import { realContent, renderApp } from '@/test/renderApp.tsx';
 
 const { comun } = interfaz;
+const firstLabId = realContent().laboratorios?.[0]?.id ?? '';
 
 function mainNav() {
   return screen.getByRole('navigation', { name: comun.nav.etiqueta });
@@ -46,7 +47,10 @@ describe('Marco de página', () => {
   it('HU-03-CA4: el orden con Tab es saltar → navegación → contenido → pie', async () => {
     const user = userEvent.setup();
     renderApp('/laboratorios');
-    await screen.findByRole('heading', { level: 1, name: interfaz.laboratorios.titulo });
+    const heading = await screen.findByRole('heading', { level: 1, name: interfaz.laboratorios.titulo });
+    await waitFor(() => expect(heading).toHaveFocus());
+    // Se recorre desde el principio de la página (sin nada enfocado).
+    heading.blur();
     await user.tab();
     expect(screen.getByRole('link', { name: comun.saltarAlContenido })).toHaveFocus();
     await user.tab();
@@ -64,9 +68,53 @@ describe('Marco de página', () => {
   it('«Saltar al contenido» lleva el foco a <main>', async () => {
     const user = userEvent.setup();
     renderApp('/');
+    const heading = screen.getByRole('heading', { level: 1 });
+    await waitFor(() => expect(heading).toHaveFocus());
+    heading.blur();
     await user.tab();
+    expect(screen.getByRole('link', { name: comun.saltarAlContenido })).toHaveFocus();
     await user.keyboard('{Enter}');
     expect(screen.getByRole('main')).toHaveFocus();
+  });
+
+  it.each([
+    ['/', 'P1'],
+    ['/introduccion/1', 'P2'],
+    ['/introduccion/4', 'P2'],
+    ['/laboratorios', 'P3'],
+    [`/laboratorios/${firstLabId}`, 'P4'],
+    ['/planes', 'P8 planes'],
+    ['/no-existe', 'P8'],
+    ['/laboratorios/no-existe', 'P8 laboratorio'],
+  ])('HU-13-CA8: al entrar por dirección a %s (%s) el foco va al h1, sin mover la vista', async (path) => {
+    const scrollTo = vi.mocked(window.scrollTo);
+    scrollTo.mockClear();
+    renderApp(path);
+    const heading = await screen.findByRole('heading', { level: 1 });
+    await waitFor(() => expect(heading).toHaveFocus());
+    // En la primera carga se respeta la posición que restaura el navegador.
+    expect(scrollTo).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    // Sin un intento en memoria, el resultado vuelve a P4 con aviso.
+    [`/laboratorios/${firstLabId}/resultado`, 'P6 → P4'],
+    // Sin el nivel completado, el certificado vuelve a P3 con aviso.
+    ['/niveles/1/certificado', 'P7 → P3'],
+  ])('HU-13-CA8: entrando por dirección a %s (redirige, %s) el foco va al h1 de destino', async (path) => {
+    renderApp(path);
+    const heading = await screen.findByRole('heading', { level: 1 });
+    await waitFor(() => expect(heading).toHaveFocus());
+  });
+
+  it('HU-13-CA8: con el foco en el título, Mayús+Tab llega a la navegación y a «Saltar al contenido»', async () => {
+    const user = userEvent.setup();
+    renderApp('/');
+    const heading = screen.getByRole('heading', { level: 1 });
+    await waitFor(() => expect(heading).toHaveFocus());
+    await user.tab({ shift: true });
+    expect(screen.getByRole('contentinfo').contains(document.activeElement)).toBe(false);
+    expect(mainNav().contains(document.activeElement)).toBe(true);
   });
 
   it('HU-03-CA9: al cambiar de pantalla la vista sube, el h1 recibe el foco y cambia el título', async () => {
@@ -74,7 +122,7 @@ describe('Marco de página', () => {
     const scrollTo = vi.mocked(window.scrollTo);
     scrollTo.mockClear();
     renderApp('/');
-    // En la primera carga no se mueve el foco.
+    // En la primera carga no se sube la vista (el foco sí va al h1: HU-13-CA8).
     expect(scrollTo).not.toHaveBeenCalled();
     await user.click(within(mainNav()).getByRole('link', { name: comun.nav.laboratorios }));
     // El catálogo se carga en diferido: el foco llega al h1 cuando aparece.

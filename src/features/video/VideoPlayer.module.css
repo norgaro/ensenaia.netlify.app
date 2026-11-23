@@ -1,9 +1,11 @@
-/* Reproductor vertical 9:16, alto máximo 75 % de la pantalla, centrado (docs/ux.md §6.2). */
+/* Reproductor vertical 9:16, alto máximo 75 % de la pantalla, centrado (docs/ux.md §6.2).
+   Nunca menos de 240 px de ancho (ux.md §18, A-3): con poca altura o zoom la página se desplaza
+   en vertical, pero los controles del video siguen siendo usables. */
 .frame {
   position: relative;
   aspect-ratio: 9 / 16;
   height: auto;
-  width: min(100%, calc(75svh * 9 / 16));
+  width: min(100%, max(240px, calc(75svh * 9 / 16)));
   margin: 0 auto;
   border-radius: var(--radio);
   overflow: hidden;
@@ -87,6 +89,6 @@
 @media (min-width: 768px) {
   /* Ocupa su columna; si el monitor es bajo se achica manteniendo 9:16. */
   .frame {
-    width: min(100%, calc((100svh - 180px) * 9 / 16));
+    width: min(100%, max(240px, calc((100svh - 180px) * 9 / 16)));
   }
 }

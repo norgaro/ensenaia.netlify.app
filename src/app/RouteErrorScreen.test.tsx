@@ -77,4 +77,14 @@ describe('P9 Error inesperado', () => {
     expect(within(main).getByRole('heading', { level: 1, name: interfaz.errorInesperado.titulo })).toBeInTheDocument();
     expect(screen.queryByText(new RegExp(TECHNICAL_DETAIL))).toBeNull();
   });
+
+  it('HU-13-CA8: al entrar por dirección el foco va al título, dentro o fuera del marco', async () => {
+    const first = renderApp('/roto', { routes: routesWithBrokenPage });
+    const heading = await screen.findByRole('heading', { level: 1, name: interfaz.errorInesperado.titulo });
+    await waitFor(() => expect(heading).toHaveFocus());
+    first.unmount();
+    renderApp('/', { routes: routesWithBrokenLayout });
+    const standaloneHeading = screen.getByRole('heading', { level: 1, name: interfaz.errorInesperado.titulo });
+    await waitFor(() => expect(standaloneHeading).toHaveFocus());
+  });
 });

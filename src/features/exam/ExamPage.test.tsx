@@ -16,6 +16,9 @@ const lab = labs[0] as Lab;
 const LAB_PATH = `/laboratorios/${lab.id}`;
 const EXAM_PATH = `${LAB_PATH}/examen`;
 const TOTAL = lab.examen.preguntas.length;
+// HU-07-CA4 recorre tres exámenes completos: con la PC cargada supera los 5 s por defecto
+// (OBS-S4-04, HU-13-CA11).
+const HU07_CA4_TIMEOUT_MS = 15_000;
 
 const counter = (actual: number) => formatTemplate(examen.contador, { actual, total: TOTAL });
 
@@ -131,7 +134,7 @@ describe('P5 Examen', () => {
     second.unmount();
     const repeated = await openExam({ seed: 1 });
     expect(await visibleOrder(repeated.user)).toEqual(orderA);
-  });
+  }, HU07_CA4_TIMEOUT_MS);
 
   it('HU-07-CA7: «Salir del examen» abre D2 con foco en «Seguir»; Esc sigue y devuelve el foco', async () => {
     const { user, router } = await openExam();

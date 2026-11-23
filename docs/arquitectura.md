@@ -23,7 +23,7 @@ content/*.json ──(Vite los empaqueta)──► src/content (Zod valida) ─�
 ## 2. Estructura de carpetas
 
 ```
-Proyecto_AppWeb_enseñaIA/
+Proyecto_AppWeb_ensenaIA/
 ├─ content/                         ← TODO texto visible y todo el contenido (lo edita el Contenidista)
 │  ├─ interfaz.json                 ← textos comunes y de pantallas sin contenido propio (comun.*, estado.*,
 │  │                                   laboratorios.*, noEncontrada.*, errorInesperado.*, examen.*, resultado.*…)

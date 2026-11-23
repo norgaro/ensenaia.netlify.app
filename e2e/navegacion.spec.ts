@@ -1,4 +1,4 @@
-import { test, expect, interfaz, introduccion, bienvenida, mainNav, h1, isMobile, SCREENS } from './helpers';
+import { test, expect, interfaz, introduccion, bienvenida, mainNav, h1, isMobile, reachBackwards, SCREENS } from './helpers';
 
 test.describe('HU-03 Navegación y estados', () => {
   for (const s of SCREENS) {
@@ -107,9 +107,10 @@ test.describe('HU-03 Navegación y estados', () => {
 
   test('HU-03-CA4 teclado: «Saltar al contenido» primero, luego menú, contenido y foco visible', async ({ page }) => {
     await page.goto('/introduccion/2');
-    await page.keyboard.press('Tab');
+    // HU-13-CA8: al entrar por dirección el foco está en el h1; con Mayús+Tab se vuelve al principio.
+    await expect(h1(page)).toBeFocused();
     const skip = page.getByRole('link', { name: interfaz.comun.saltarAlContenido });
-    await expect(skip).toBeFocused();
+    await reachBackwards(page, skip);
     await expect(skip).toBeVisible();
 
     const order: string[] = [];
@@ -137,7 +138,7 @@ test.describe('HU-03 Navegación y estados', () => {
 
   test('HU-03-CA4 «Saltar al contenido» mueve el foco al contenido', async ({ page }) => {
     await page.goto('/introduccion/2');
-    await page.keyboard.press('Tab');
+    await reachBackwards(page, page.getByRole('link', { name: interfaz.comun.saltarAlContenido }));
     await page.keyboard.press('Enter');
     await expect(page.locator('#contenido')).toBeFocused();
   });

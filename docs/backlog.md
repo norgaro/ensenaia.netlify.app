@@ -1,7 +1,7 @@
 # Product Backlog — EnseñaIA
 
 > Documento vivo. Lo mantiene el Director; el PO decide prioridades.
-> Última actualización: 2026-11-19 · Estado: **APROBADO por el PO**
+> Última actualización: 2026-11-23 (Sprint 5, D-23) · Estado: **APROBADO por el PO**
 
 **Prioridad (MoSCoW):** Must = imprescindible para el MVP · Should = importante para el MVP · Could = post-MVP · Won't = fuera de alcance por ahora.
 **Estado:** Pendiente · Planificada · En curso · En revisión · Terminada.
@@ -21,9 +21,10 @@
 | 9 | HU-09 | Completar un nivel | E4 Certificados | Must | 4 | Hecho (S4) |
 | 10 | HU-10 | Descargar mi certificado | E4 Certificados | Must | 4 | Hecho (S4) |
 | 11 | HU-11 | Pedir más laboratorios / desbloquear nivel siguiente | E4 Certificados | Won't (D-16) | — | Descartada (reemplazada por «Activar», D-15) |
-| 12 | HU-12 | Crear un laboratorio nuevo a partir de un video (equipo) | E5 Contenido | Should | 5 | Pendiente |
-| 13 | HU-13 | Accesibilidad y uso en celular | E6 Calidad | Must | 5 (y transversal) | Pendiente |
-| 14 | HU-14 | Publicar la app en internet | E6 Calidad | Could | 5 (opcional) | Pendiente |
+| 12 | HU-12 | Crear un laboratorio nuevo a partir de un video (equipo) | E5 Contenido | Should | — | Fuera del proyecto (D-23) |
+| 13 | HU-13 | Accesibilidad y uso en celular (revisión general + ajustes del Sprint 4) | E6 Calidad | Must | 5 | Planificada (S5) |
+| 14 | HU-14 | Publicar la app en internet | E6 Calidad | Could | — | Fuera del proyecto (D-23) |
+| 19 | HU-19 | Abrir y cerrar la app sin consola | E6 Calidad | Must | 5 | Planificada (S5) |
 | 15 | HU-15 | Generación automática de laboratorios con IA | E5 Contenido | Could | Post-MVP | Pendiente |
 | 16 | HU-16 | Cuenta de usuario y progreso en la nube | E7 Cuentas | Could | Post-MVP | Pendiente |
 | 17 | HU-17 | Verificar la validez de un certificado | E4 Certificados | Could | Post-MVP | Pendiente |
@@ -211,7 +212,9 @@
 
 ## E5 — Contenido
 
-### HU-12 · Crear un laboratorio nuevo a partir de un video (proceso del equipo) — *Should*
+### HU-12 · Crear un laboratorio nuevo a partir de un video (proceso del equipo) — *Fuera del proyecto (D-23)*
+> **Fuera del proyecto por decisión del PO (2026-11-23, D-23).** Se conserva el texto como referencia; no se trabaja.
+
 **Como** Product Owner, **quiero** entregar un video y que el equipo arme el laboratorio completo sin programar, **para** ampliar la oferta rápidamente.
 
 - **HU-12-CA1** Existe una guía paso a paso (`docs/guia-nuevo-laboratorio.md`): entregar video + transcripción → el Contenidista genera objetivo y examen → el PO aprueba → se agrega el archivo al catálogo.
@@ -230,19 +233,51 @@ Interfaz para cargar videos y editar exámenes desde el navegador. Se reevalúa 
 
 ## E6 — Calidad y publicación
 
-### HU-13 · Accesibilidad y uso en celular — *Must (transversal)*
+### HU-13 · Accesibilidad y uso en celular — *Must (Sprint 5: revisión general)*
 **Como** usuario (incluidas personas mayores o con baja visión), **quiero** una app fácil de leer y usar, **para** no quedar afuera.
 
-- **HU-13-CA1** Texto base ≥ 16 px y la app funciona con zoom del navegador al 200 %.
-- **HU-13-CA2** Contraste mínimo AA (WCAG 2.1) en textos y botones.
-- **HU-13-CA3** Botones y áreas táctiles de al menos 44 × 44 px.
-- **HU-13-CA4** Todo se puede usar solo con teclado y tiene etiquetas para lectores de pantalla.
-- **HU-13-CA5** Auditoría automática de accesibilidad (axe/Lighthouse) sin errores críticos.
+*Sprint 5: revisión de **todas** las pantallas. «Todas las pantallas» = P1 `/`, P2 `/introduccion/1` a `/5`, P3 `/laboratorios`, P4 `/laboratorios/:labId`, P5 examen (incluido el diálogo D2), P6 resultado, P7 `/niveles/1/certificado` (formulario, vista previa, vista ampliada), P8 no encontrada, P9 error inesperado, y los diálogos (D1 reinicio, D2 salir del examen). No se agregan requisitos de diseño nuevos: se verifica lo ya definido en `ux.md`.*
 
-### HU-14 · Publicar la app en internet — *Could (requiere aprobación explícita)*
+- **HU-13-CA1** (refinado S5) **Texto y zoom 200 %.** Dado que el texto base mide ≥ 16 px (medido en el navegador, en cada pantalla), cuando aplico zoom del navegador al 200 % (en escritorio de 1280 px, equivale a ~640 px de ancho), entonces en todas las pantallas no hay scroll horizontal en la página, no se corta ni se superpone ningún texto o botón, y todas las acciones siguen alcanzables. Verifica Playwright (zoom 200 % o ancho equivalente) más revisión manual del Tester.
+- **HU-13-CA2** (refinado S5) **Contraste AA.** Dado cualquier pantalla y estado visible (normal, foco, deshabilitado «no disponible», error, éxito, insignias), entonces textos y botones cumplen contraste mínimo AA de WCAG 2.1 (4,5:1 texto normal; 3:1 texto grande e iconos/bordes de controles). La regla `color-contrast` de axe no reporta violaciones.
+- **HU-13-CA3** (refinado S5) **Áreas táctiles.** Dado que abro cada pantalla en 375 px, entonces botones, enlaces de acción, pestañas de navegación, opciones del examen y controles de los diálogos miden al menos 44 × 44 px (examen: opciones ≥ 56 px de alto, HU-07-CA13). Test que mide los elementos interactivos. Quedan exceptuados los enlaces dentro de un párrafo de texto corrido.
+- **HU-13-CA4** (refinado S5) **Solo teclado.** Dado que uso solo teclado (Tab, Shift+Tab, Enter, Espacio, flechas, Esc), entonces en cada pantalla puedo llegar y activar todas las acciones; el orden de foco sigue el orden visual («Saltar al contenido» → navegación → contenido → pie); el foco se ve siempre (indicador visible con contraste suficiente); no hay trampas de foco; los diálogos D1 y D2 retienen el foco mientras están abiertos, se cierran con `Esc` y devuelven el foco a quien los abrió. Recorrido completo punta a punta con teclado (Playwright): inicio → introducción → laboratorio → examen → resultado → certificado.
+- **HU-13-CA5** (refinado S5) **Auditoría axe.** Dado cada pantalla y diálogo de la lista anterior (también en 375 px y con zoom 200 %), cuando se corre axe (reglas WCAG 2.1 A y AA), entonces hay **0 violaciones** críticas y serias (objetivo: 0 en cualquier impacto; las moderadas/menores que queden se listan y justifican en el plan de pruebas).
+- **HU-13-CA6** (refinado S5) **Lectores de pantalla.** Dado cada pantalla, entonces tiene un único `h1`, jerarquía de títulos sin saltos, regiones (`header`, `nav`, `main`, `footer`) con etiqueta cuando hay más de una del mismo tipo, imágenes informativas con texto alternativo (las decorativas, vacío), campos de formulario con etiqueta, iconos con significado acompañados de texto, y los cambios de estado (éxito, error, «Sección N de M») anunciados con `role="status"` o `role="alert"` según corresponda. Ningún `aria-*` inválido (lo verifica axe).
+- **HU-13-CA7** (refinado S5) **Celular 375 px.** Dado cada pantalla a 375 × 667 px (y 320 px), entonces no hay scroll horizontal, el contenido principal y la acción principal son legibles y alcanzables sin zoom, la barra de navegación inferior no tapa contenido ni el pie, y en escritorio (768 y 1280 px) la disposición definida en `ux.md` se mantiene.
+- **HU-13-CA8** (refinado S5) **Foco al entrar por dirección (OBS-S4-03).** Dado que entro a cualquier pantalla escribiendo su dirección en el navegador o recargando (carga inicial, sin navegar dentro de la app), entonces el foco va al título (`h1`) de esa pantalla, igual que cuando se llega navegando dentro de la app (HU-03-CA9). Aplica a todas las pantallas con `h1`, incluidas P8 y P9. Test por cada ruta.
+- **HU-13-CA9** (refinado S5) **Sin regresiones.** Los criterios de disposición y accesibilidad ya aprobados en HU-01 a HU-10 siguen cumpliéndose tras los ajustes (la suite de tests de Sprints 1 a 4 sigue verde).
+
+#### Ajustes del Sprint 4 (OBS-S4-01/03/04/05/06)
+*Observaciones surgidas en la review del Sprint 4. OBS-S4-03 está cubierta por HU-13-CA8. Se agrupan en HU-13 por ser de pulido y accesibilidad.*
+
+- **HU-13-CA10** (OBS-S4-01) **El aviso del nivel sin completar no reaparece al recargar.** Dado que entré al catálogo (`/laboratorios`) mediante la redirección desde `/niveles/:nivel/certificado` y veo el aviso «Todavía no completaste el Nivel N», cuando recargo la página (F5), entonces **el aviso ya no aparece** (hoy reaparece). Tampoco se muestra al entrar al catálogo por otro camino (menú, inicio). *(Resuelto por el Director según la definición aprobada, D-24.)*
+- **HU-13-CA11** (OBS-S4-04) **Test HU-07-CA4 estable.** Dado que el test unitario que verifica el mezclado de preguntas/opciones (HU-07-CA4) se corre con la PC cargada, entonces **no falla por tiempo**: tiene un tiempo máximo mayor (ej. 15 s en vez del por defecto de 5 s). Criterio de cierre: 5 corridas seguidas de la suite completa sin que falle por tiempo. No cambia el comportamiento de la app.
+- **HU-13-CA12** (OBS-S4-05) **Hoja ampliada sin blanco sobrante en celular.** Dado que abro la vista ampliada del certificado en celular (375 px, vertical y horizontal), entonces la hoja se ve ajustada a su contenido, **sin franjas blancas de más arriba y abajo**; la hoja entera sigue visible sin recortar y legible, y sin scroll horizontal.
+- **HU-13-CA13** (OBS-S4-06) **Vista ampliada: textos solo para lectores y «Cerrar» abajo a la derecha.** Dado que abro la vista ampliada del certificado (doble clic / toque en la vista previa), entonces **no se ven** en pantalla los textos «Vista ampliada del certificado» ni «Se va a incluir…», pero **siguen disponibles para lectores de pantalla** (ocultos visualmente, no eliminados del árbol de accesibilidad); el botón **«Cerrar»** queda **abajo a la derecha**, mide ≥ 44 × 44 px, se alcanza con teclado, `Esc` también cierra y el foco vuelve a quien abrió la vista. Axe sin violaciones en la vista ampliada.
+
+### HU-14 · Publicar la app en internet — *Fuera del proyecto (D-23)*
+> **Fuera del proyecto por decisión del PO (2026-11-23, D-23).** Se conserva el texto como referencia; no se trabaja.
+
 **Como** PO, **quiero** un link público de la app, **para** compartirla con otras personas.
 - **HU-14-CA1** La app se publica en Netlify (plan gratuito) solo tras aprobación del PO.
 - **HU-14-CA2** Los videos se sirven sin superar los límites del plan (YouTube no listado si hace falta).
+
+### HU-19 · Abrir y cerrar la app sin consola — *Must (Sprint 5, pedido del PO 2026-11-23, D-23)*
+**Como** persona sin conocimientos técnicos, **quiero** abrir EnseñaIA con doble clic en un ícono del escritorio y cerrarla desde un ícono junto al reloj, sin ver ventanas negras, **para** usarla como cualquier otro programa.
+
+*Sin pantalla nueva en la app: es el lanzador de Windows (`iniciar_app.bat` queda como alternativa). Usa herramientas ya instaladas en Windows (PowerShell); no se instala nada nuevo. Textos de avisos: los redacta el Contenidista y los aprueba el PO.*
+
+- **HU-19-CA1** (S5) **Acceso directo.** Dado que la app está preparada, entonces hay un acceso directo **«EnseñaIA»** en el escritorio, con ícono propio, y se puede (re)crear con un paso simple y documentado en el manual.
+- **HU-19-CA2** (S5) **Apertura sin consola.** Dado que hago doble clic en el acceso directo, cuando la app se inicia, entonces se abre la app en el navegador (`http://localhost:<puerto>`) y **en ningún momento se ve una ventana de consola** (ni parpadeo visible de una ventana negra). Verificación: ejecución real en Windows por DevOps y el Tester, con captura.
+- **HU-19-CA3** (S5) **Ícono junto al reloj.** Dado que la app está en marcha, entonces hay un ícono de EnseñaIA en el área de notificación (junto al reloj de Windows) con un menú de dos opciones: **«Abrir EnseñaIA»** (abre el navegador en la app) y **«Cerrar EnseñaIA»**.
+- **HU-19-CA4** (S5) **Cerrar.** Dado que elijo «Cerrar EnseñaIA», entonces se detiene la app (el servidor deja de responder, el puerto queda libre), el ícono junto al reloj desaparece y **no queda ningún proceso de la app** en segundo plano. Al volver a hacer doble clic en el acceso directo, la app abre de nuevo normalmente.
+- **HU-19-CA5** (S5) **App ya abierta.** Dado que la app ya estaba en marcha, cuando hago doble clic otra vez en el acceso directo, entonces solo se abre (o se trae) el navegador en la app; **no** aparece error de puerto ocupado ni se inicia una segunda copia ni un segundo ícono junto al reloj.
+- **HU-19-CA6** (S5) **Primera instalación.** Dado que la primera vez se deben preparar componentes (puede tardar varios minutos), cuando se está preparando, entonces se muestra un aviso en español **«Preparando EnseñaIA…»** (ventanita de Windows o notificación) para que no parezca colgada, y al terminar se abre la app. Las veces siguientes, con todo preparado, este aviso no aparece.
+- **HU-19-CA7** (S5) **Errores con aviso en español.** Dado que algo falla, entonces aparece una **ventanita de Windows con un aviso en español** que dice qué pasó y qué hacer, sin términos técnicos ni detalles de consola, para estos casos: (a) falta Node.js; (b) sin internet en la primera instalación; (c) error al preparar la app; (d) la app no arrancó o el puerto está ocupado por otro programa. Tras el aviso no queda ningún proceso colgado. Cada caso se prueba (simulándolo) y los textos salen de `content/` o de un archivo de textos del lanzador (no escritos «a mano» en el script, si es técnicamente viable).
+- **HU-19-CA8** (S5) **Alternativa con consola.** `iniciar_app.bat` sigue funcionando como antes (con consola) para diagnosticar problemas, y el manual de uso explica cuándo usarlo. Convive con el lanzador sin conflicto (si uno está abierto y se usa el otro, se comporta como en CA5).
+- **HU-19-CA9** (S5) **Rutas con espacios y acentos.** El lanzador funciona desde la carpeta real del proyecto (`Proyecto_AppWeb_ensenaIA`, sin «ñ» desde D-26; el lanzador igual tolera espacios, «ñ» y tildes en la ruta, p. ej. en el nombre de usuario de Windows) y desde un acceso directo en el escritorio del usuario.
+- **HU-19-CA10** (S5) **Manual y seguridad.** El manual de uso final explica en lenguaje simple: abrir, cerrar, qué hacer si un antivirus avisa la primera vez que se abre el acceso directo (cómo permitirlo) y qué significa cada aviso. El lanzador no pide permisos de administrador ni instala nada en el sistema fuera de la carpeta del proyecto y el acceso directo.
 
 ## E7 — Cuentas (post-MVP)
 

@@ -193,28 +193,32 @@
   white-space: pre;
 }
 
-/* Diálogo de vista ampliada (ux.md §9.1.2, D-22): casi a pantalla completa; la hoja se ve completa
-   al mayor tamaño que entra en el área (ancho y alto, proporción A4 apaisada), sin desplazamiento.
-   En celular eso la dejaría chica: se mantiene el mínimo de 640 px con desplazamiento propio
-   (D-21 b); la página no se desplaza de costado. */
+/* Diálogo de vista ampliada (ux.md §9.1.2 y §19, D-22). Sin encabezado visible: zona de la hoja y,
+   debajo, un pie con «Cerrar» a la derecha (OBS-S4-06).
+   Celular (< 768 px, OBS-S4-05): el diálogo va arriba y toma el alto de su contenido; la hoja mide
+   640 px (D-21 b), pegada arriba a la izquierda de un área con desplazamiento propio; la página no se
+   desplaza de costado.
+   Escritorio (≥ 768 px): casi a pantalla completa; la hoja se ve completa al mayor tamaño que entra
+   en el área (ancho y alto, proporción A4 apaisada), centrada y sin desplazamiento. */
 .zoomBackdrop {
   position: fixed;
   inset: 0;
   z-index: 100;
   display: grid;
-  place-items: center;
+  align-items: start;
+  justify-items: center;
   padding: var(--esp-4);
   background: rgba(31, 41, 55, 0.6);
 }
 
 .zoomDialog {
-  display: grid;
-  grid-template-rows: auto auto minmax(0, 1fr);
+  position: relative;
+  display: flex;
+  flex-direction: column;
   gap: var(--esp-3);
   width: 100%;
-  /* Alto fijo: el área de la hoja ocupa todo lo que queda debajo del encabezado. */
-  height: calc(100vh - 2 * var(--esp-4));
-  height: calc(100dvh - 2 * var(--esp-4));
+  max-height: calc(100vh - 2 * var(--esp-4));
+  max-height: calc(100dvh - 2 * var(--esp-4));
   min-width: 0;
   padding: var(--esp-4);
   border-radius: var(--radio);
@@ -222,26 +226,9 @@
   box-shadow: var(--sombra-tarjeta-hover);
 }
 
-.zoomHeader {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--esp-3);
-}
-
-.zoomHeader .zoomClose {
-  width: auto;
-}
-
-.zoomTitle {
-  font-size: var(--texto-h3);
-}
-
 .zoomScroll {
-  /* Contenedor de tamaño: la hoja se calcula con su ancho (cqw) y su alto (cqh). */
-  container-type: size;
   display: flex;
+  flex: 0 1 auto;
   min-height: 0;
   overflow: auto;
   border: 1px solid var(--color-borde-suave);
@@ -250,20 +237,51 @@
 
 .sheetZoomed {
   flex: none;
-  /* El mayor ancho que entra a lo ancho y a lo alto (alto × 297/210), nunca menos de 640 px. */
-  width: max(640px, min(100cqw, 100cqh * 297 / 210));
+  width: 640px;
   max-width: none;
-  /* margin: auto centra sin dejar parte de la hoja fuera del alcance del desplazamiento. */
-  margin: auto;
+  margin: 0;
   border: 0;
   box-shadow: none;
   cursor: zoom-out;
+}
+
+.zoomFooter {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+}
+
+.zoomFooter .zoomClose {
+  width: auto;
 }
 
 @media (min-width: 768px) {
   .actions {
     display: flex;
     flex-wrap: wrap;
+  }
+
+  .zoomBackdrop {
+    align-items: center;
+  }
+
+  .zoomDialog {
+    /* Alto fijo: el área de la hoja ocupa todo lo que queda arriba del pie. */
+    height: calc(100vh - 2 * var(--esp-4));
+    height: calc(100dvh - 2 * var(--esp-4));
+  }
+
+  .zoomScroll {
+    /* Contenedor de tamaño: la hoja se calcula con su ancho (cqw) y su alto (cqh). */
+    container-type: size;
+    flex: 1 1 auto;
+  }
+
+  .sheetZoomed {
+    /* El mayor ancho que entra a lo ancho y a lo alto (alto × 297/210), nunca menos de 640 px. */
+    width: max(640px, min(100cqw, 100cqh * 297 / 210));
+    /* margin: auto centra sin dejar parte de la hoja fuera del alcance del desplazamiento. */
+    margin: auto;
   }
 
   .previewColumn {

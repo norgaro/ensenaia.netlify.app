@@ -1,7 +1,8 @@
 // Comportamiento común de los diálogos modales (docs/ux.md §3.5): foco inicial, foco atrapado
 // con Tab y Mayús+Tab, Esc cierra y, al cerrar, el foco vuelve al elemento que abrió el diálogo
 // (o a `returnFocusRef`, si se indica: sirve cuando el diálogo se abre sin un elemento enfocado,
-// por ejemplo con doble clic sobre algo que no recibe foco).
+// por ejemplo con doble clic sobre algo que no recibe foco). Mientras está abierto, la página de
+// atrás no se desplaza (ux.md §18, A-5).
 import { useEffect, useRef, type RefObject } from 'react';
 
 const FOCUSABLE = 'button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -25,6 +26,16 @@ export function useModalFocus(
     initialFocusRef.current?.focus();
     return () => returnTarget?.focus();
   }, [initialFocusRef, returnFocusRef]);
+
+  useEffect(() => {
+    // Se bloquea el desplazamiento de la página y, al cerrar, se restaura el valor que tenía
+    // (si hay un diálogo sobre otro, cada uno restaura el anterior).
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, []);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {

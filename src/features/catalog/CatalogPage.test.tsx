@@ -259,6 +259,30 @@ describe('HU-09 — Nivel completado en el catálogo', () => {
     expect(screen.getByText(formatTemplate(interfaz.nivel.avisoNoCompletado, { nivel: 2 }))).toBeInTheDocument();
   });
 
+  it('HU-13-CA10: el aviso se borra del historial: al recargar (F5) ya no aparece', async () => {
+    const notice = formatTemplate(interfaz.nivel.avisoNoCompletado, { nivel: 2 });
+    const { router, unmount } = await openCatalog({ state: { aviso: NOTICE_LEVEL_NOT_COMPLETED, nivel: 2 } });
+    // La entrada del historial queda sin el aviso, pero en pantalla se sigue viendo.
+    await waitFor(() => expect(router.state.location.state).toBeNull());
+    expect(router.state.location.pathname).toBe('/laboratorios');
+    expect(screen.getByText(notice)).toBeInTheDocument();
+    // Recargar: la app arranca otra vez con la misma entrada del historial.
+    const reloadedState: unknown = router.state.location.state;
+    unmount();
+    await openCatalog({ state: reloadedState });
+    expect(screen.queryByText(notice)).toBeNull();
+  });
+
+  it('HU-13-CA10: el aviso no reaparece al volver al catálogo con «Atrás»', async () => {
+    const notice = formatTemplate(interfaz.nivel.avisoNoCompletado, { nivel: 2 });
+    const { router } = await openCatalog({ state: { aviso: NOTICE_LEVEL_NOT_COMPLETED, nivel: 2 } });
+    await waitFor(() => expect(router.state.location.state).toBeNull());
+    await act(() => router.navigate('/'));
+    await act(() => router.navigate(-1));
+    await screen.findByRole('heading', { level: 1, name: texts.titulo });
+    expect(screen.queryByText(notice)).toBeNull();
+  });
+
   it('sin aviso en la navegación no se muestra el aviso de nivel no completado', async () => {
     await openCatalog();
     expect(screen.queryByText(formatTemplate(interfaz.nivel.avisoNoCompletado, { nivel: 1 }))).toBeNull();

@@ -1,5 +1,9 @@
 // Al cambiar de pantalla (o de sección): la vista vuelve arriba y el <h1> recibe el foco,
 // así los lectores de pantalla anuncian el cambio (docs/ux.md §4.1, HU-03-CA9).
+// También en la primera carga (dirección escrita, favorito o recarga): el foco va al <h1>
+// (docs/ux.md §19.3, OBS-S4-03, HU-13-CA8). En la entrada inicial del historial (clave "default")
+// no se sube la vista, para respetar la posición que restaura el navegador al recargar; si el marco
+// se vuelve a montar al navegar (p. ej. del examen al resultado), sí.
 // Si la pantalla se carga en diferido, el <h1> todavía no existe: se espera a que aparezca.
 import { useEffect, useRef, type RefObject } from 'react';
 import { useLocation } from 'react-router';
@@ -10,16 +14,11 @@ export function useFocusOnRouteChange(containerRef: RefObject<HTMLElement | null
   const startedOnInitialEntry = useRef(key === 'default');
 
   useEffect(() => {
-    // En la primera carga de la app (entrada inicial del historial, clave "default") no se mueve
-    // el foco: el primer Tab debe llegar a «Saltar al contenido». Si el marco se vuelve a montar al
-    // navegar (p. ej. del examen al resultado), sí se lleva el foco al <h1>.
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      if (startedOnInitialEntry.current) return undefined;
-    }
-    window.scrollTo(0, 0);
+    const isInitialLoad = isFirstRender.current && startedOnInitialEntry.current;
+    isFirstRender.current = false;
     const container = containerRef.current;
     if (container === null) return undefined;
+    if (!isInitialLoad) window.scrollTo(0, 0);
 
     const focusHeading = (): boolean => {
       const heading = container.querySelector<HTMLElement>('h1');

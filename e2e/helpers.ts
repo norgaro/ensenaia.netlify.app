@@ -1,6 +1,6 @@
 // Utilidades comunes de los tests E2E. Los textos se leen de content/ (no se copian a mano).
 import { readFileSync } from 'node:fs';
-import { test as base, expect, type Page } from '@playwright/test';
+import { test as base, expect, type Locator, type Page } from '@playwright/test';
 import { FakeYouTube } from './youtube';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -78,6 +78,15 @@ export { expect };
 export const mainNav = (page: Page) => page.getByRole('navigation', { name: interfaz.comun.nav.etiqueta });
 export const h1 = (page: Page) => page.getByRole('heading', { level: 1 });
 export const isMobile = (page: Page) => (page.viewportSize()?.width ?? 0) < 768;
+
+/** Retrocede con Mayús+Tab (desde donde esté el foco) hasta llegar a `target`; falla si no llega. */
+export async function reachBackwards(page: Page, target: Locator, maxSteps = 30): Promise<void> {
+  for (let i = 0; i < maxSteps; i++) {
+    if (await target.evaluate((el) => el === document.activeElement)) return;
+    await page.keyboard.press('Shift+Tab');
+  }
+  await expect(target).toBeFocused();
+}
 
 /** Un laboratorio guardado en el progreso. */
 export interface SeedLab {

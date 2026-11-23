@@ -90,6 +90,12 @@ describe('P7 — Certificado: acceso', () => {
     expect(screen.queryByRole('button', { name: formulario.botones.descargar })).toBeNull();
   });
 
+  it('HU-13-CA8: al entrar por dirección al certificado el foco va al título', async () => {
+    await openCertificate();
+    const heading = screen.getByRole('heading', { level: 1 });
+    await waitFor(() => expect(heading).toHaveFocus());
+  });
+
   it('HU-10-CA5: el Nivel 2 (sin laboratorios) también lleva al catálogo con aviso', async () => {
     const { store } = storeWith();
     renderApp('/niveles/2/certificado', { progressStore: store });
@@ -331,6 +337,32 @@ describe('P7 — Vista previa: nota y «Ver más grande» (ux.md §9.1.2)', () =
     const zoomed = within(dialog).getByTestId('certificate-preview-zoomed');
     expect(zoomed).toHaveAttribute('aria-hidden', 'true');
     expect([...zoomed.querySelectorAll('text')].map((node) => node.textContent)).toContain('Ana Paz');
+  });
+
+  it('HU-13-CA13: título y «Se va a incluir» solo para lectores; «Cerrar» en el pie, después de la hoja', async () => {
+    const { user } = await openCertificate();
+    await user.click(zoomButton());
+    const dialog = screen.getByRole('dialog', { name: formulario.vistaPrevia.ampliadaEtiqueta });
+    // Siguen en el árbol de accesibilidad (nombre y descripción del diálogo), ocultos a la vista.
+    const title = within(dialog).getByRole('heading', { level: 2, name: formulario.vistaPrevia.ampliadaEtiqueta });
+    expect(title).toHaveClass('visually-hidden');
+    const description = within(dialog).getByText(formatTemplate(formulario.vistaPrevia.seIncluye, { total: labs.length }));
+    expect(description).toHaveClass('visually-hidden');
+    // Orden: hoja y después el pie con «Cerrar» (abajo; a la derecha lo verifica el E2E).
+    const area = within(dialog).getByRole('region');
+    const close = within(dialog).getByRole('button', { name: formulario.vistaPrevia.cerrar });
+    expect(area.compareDocumentPosition(close) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(close.parentElement).not.toBe(dialog);
+    expect(close).toHaveFocus();
+  });
+
+  it('A-5: con la vista ampliada abierta la página no se desplaza; al cerrar se restaura', async () => {
+    const { user } = await openCertificate();
+    expect(document.body.style.overflow).toBe('');
+    await user.click(zoomButton());
+    expect(document.body.style.overflow).toBe('hidden');
+    await user.keyboard('{Escape}');
+    expect(document.body.style.overflow).toBe('');
   });
 
   it('el foco queda atrapado entre «Cerrar» y el área con desplazamiento', async () => {

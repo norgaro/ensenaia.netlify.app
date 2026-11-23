@@ -1,6 +1,8 @@
-// Diálogo «Ver más grande» (ux.md §9.1.2, D-22): la hoja completa al mayor tamaño que entra en la
-// ventana; en celular, mínimo 640 px en un área con desplazamiento propio (D-21 b). Foco atrapado;
-// Esc, «Cerrar» y doble clic sobre la hoja lo cierran y devuelven el foco a «Ver más grande».
+// Diálogo «Ver más grande» (ux.md §9.1.2 y §19, D-22): la hoja completa al mayor tamaño que entra en
+// la ventana; en celular, 640 px arriba a la izquierda, en un área con desplazamiento propio
+// (D-21 b, OBS-S4-05). Sin encabezado visible; «Cerrar» en un pie abajo a la derecha, con el foco
+// inicial (OBS-S4-06). Foco atrapado; Esc, «Cerrar» y doble clic sobre la hoja lo cierran y
+// devuelven el foco a «Ver más grande».
 // La hoja sigue oculta a lectores (D-20 a): se describe con «Se va a incluir».
 import { useId, useRef, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
@@ -44,15 +46,12 @@ export function CertificateZoomDialog({
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
       >
-        <div className={styles.zoomHeader}>
-          <h2 id={titleId} className={styles.zoomTitle}>
-            {texts.ampliadaEtiqueta}
-          </h2>
-          <Button ref={closeRef} variant="secondary" className={styles.zoomClose} onClick={onClose}>
-            {texts.cerrar}
-          </Button>
-        </div>
-        <p id={descriptionId} className={styles.help}>
+        {/* Título y descripción solo para lectores de pantalla (ux.md §19.1, OBS-S4-06): dan nombre y
+            descripción al diálogo, pero no se ven. */}
+        <h2 id={titleId} className="visually-hidden">
+          {texts.ampliadaEtiqueta}
+        </h2>
+        <p id={descriptionId} className="visually-hidden">
           {description}
         </p>
         {/* Área con desplazamiento propio (solo se desplaza en pantallas chicas): enfocable para moverla con las flechas del teclado
@@ -60,6 +59,11 @@ export function CertificateZoomDialog({
         {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
         <div className={styles.zoomScroll} role="region" aria-label={texts.ampliadaEtiqueta} tabIndex={0}>
           <CertificatePreview layout={layout} zoomed onDoubleClick={onClose} />
+        </div>
+        <div className={styles.zoomFooter}>
+          <Button ref={closeRef} variant="secondary" className={styles.zoomClose} onClick={onClose}>
+            {texts.cerrar}
+          </Button>
         </div>
       </div>
     </div>,

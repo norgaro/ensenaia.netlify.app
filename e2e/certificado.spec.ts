@@ -1,6 +1,6 @@
 // HU-09 (nivel completado) y HU-10 (certificado, P7). Textos desde content/. El PDF se descarga de verdad
 // y se lee su texto (e2e/pdf-text.ts). Ver docs/sprints/sprint-04/03-plan-de-pruebas.md.
-import { test, expect, interfaz, labs, fmt, h1, seedProgress, storedProgress } from './helpers';
+import { test, expect, interfaz, labs, fmt, h1, isMobile, seedProgress, storedProgress } from './helpers';
 import { counter, openExamFromLab, takeExam, questionsOf, labPath, R } from './examen-helpers';
 import type { Page } from '@playwright/test';
 import { pdfPageCount, pdfPageSize } from './pdf-text';
@@ -268,7 +268,7 @@ test.describe('HU-10 Formulario, validaciones y vista previa (P7)', () => {
 });
 
 test.describe('HU-10 Descarga del PDF (P7)', () => {
-  test('HU-10-CA2 / CA3 / CA8 el PDF trae nombre con acentos y ñ, Nivel 1, los 3 laboratorios, fecha y código; archivo sin tildes', async ({ page }, testInfo) => {
+  test('HU-10-CA2 / CA3 / CA8 el PDF trae nombre con acentos y ñ, Nivel 1, los 3 laboratorios, fecha y código; archivo sin tildes', async ({ page }) => {
     await seedCompleted(page);
     await page.goto(CERT_PATH);
     await fillNames(page, '  María   José ', 'Núñez Güemes  ');
@@ -300,12 +300,8 @@ test.describe('HU-10 Descarga del PDF (P7)', () => {
     const saved = (await savedCertificates(page))['1'];
     expect(saved).toMatchObject({ nombre: 'María José', apellido: 'Núñez Güemes', codigo: code });
     expect(new Date(saved.emitidoEn).getTime()).not.toBeNaN();
-    // Un ejemplar para el documento de capacitación (solo en Chrome de escritorio).
-    if (testInfo.project.name === 'chrome-1280') {
-      const { copyFileSync, mkdirSync } = await import('node:fs');
-      mkdirSync('docs/sprints/sprint-04/capturas', { recursive: true });
-      copyFileSync(pdf.path, `docs/sprints/sprint-04/capturas/${pdf.fileName}`);
-    }
+    // El ejemplar para el manual ya no se copia a docs/ en cada corrida (modificaba un archivo versionado):
+    // se genera en e2e/capturas-sprint5.spec.ts (@captura).
   });
 
   test('HU-10-CA3 nombre de archivo sin tildes ni símbolos: «María Pérez», «Ñandú O\'Connor»', async ({ page }) => {
@@ -657,6 +653,84 @@ test.describe('HU-10 Vista ampliada, diseño y accesibilidad', () => {
     await zoomed.dblclick();
     await expect(dialog).toHaveCount(0);
     await expect(zoomButton(page)).toBeFocused();
+    await noOverflow(page);
+  });
+
+  test('HU-13-CA13 vista ampliada: textos solo para lectores, «Cerrar» abajo a la derecha y página sin desplazamiento', async ({ page }) => {
+    await seedCompleted(page);
+    await page.goto(CERT_PATH);
+    await zoomButton(page).click();
+    const dialog = page.getByRole('dialog', { name: F.vistaPrevia.ampliadaEtiqueta });
+    await expect(dialog).toBeVisible();
+    // Título y «Se va a incluir…» siguen en el árbol de accesibilidad, pero ocultos a la vista (1 × 1 px recortado).
+    const title = dialog.getByRole('heading', { level: 2, name: F.vistaPrevia.ampliadaEtiqueta });
+    const description = dialog.getByText(fmt(F.vistaPrevia.seIncluye, { total: 3 }), { exact: true });
+    for (const hidden of [title, description]) {
+      const box = (await hidden.boundingBox())!;
+      expect(box.width).toBeLessThanOrEqual(1);
+      expect(box.height).toBeLessThanOrEqual(1);
+    }
+    await expect(dialog).toHaveAccessibleDescription(fmt(F.vistaPrevia.seIncluye, { total: 3 }));
+    // «Cerrar» debajo de la hoja, alineado a la derecha del diálogo, ≥ 44 × 44 px y con el foco inicial.
+    const close = dialog.getByRole('button', { name: F.vistaPrevia.cerrar, exact: true });
+    await expect(close).toBeFocused();
+    const area = dialog.getByRole('region', { name: F.vistaPrevia.ampliadaEtiqueta });
+    const dialogBox = (await dialog.boundingBox())!;
+    const areaBox = (await area.boundingBox())!;
+    const closeBox = (await close.boundingBox())!;
+    expect(closeBox.y).toBeGreaterThanOrEqual(areaBox.y + areaBox.height);
+    expect(Math.abs(closeBox.x + closeBox.width - (areaBox.x + areaBox.width))).toBeLessThanOrEqual(2);
+    expect(closeBox.x).toBeGreaterThan(dialogBox.x + dialogBox.width / 2);
+    expect(closeBox.width).toBeGreaterThanOrEqual(44);
+    expect(closeBox.height).toBeGreaterThanOrEqual(44);
+    // A-5: con el diálogo abierto la página de atrás no se desplaza; al cerrar se restaura.
+    await expect(page.locator('body')).toHaveCSS('overflow', 'hidden');
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+    await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');
+  });
+
+  test('HU-13-CA12 en celular la hoja ampliada queda arriba, sin blanco de más; en escritorio, completa y centrada', async ({ page }) => {
+    await seedCompleted(page);
+    await page.goto(CERT_PATH);
+    await zoomButton(page).click();
+    const dialog = page.getByRole('dialog', { name: F.vistaPrevia.ampliadaEtiqueta });
+    const area = dialog.getByRole('region', { name: F.vistaPrevia.ampliadaEtiqueta });
+    const zoomed = page.getByTestId('certificate-preview-zoomed');
+    await expectZoomedSheetSize(page);
+    const viewport = page.viewportSize()!;
+    const dialogBox = (await dialog.boundingBox())!;
+    const areaBox = (await area.boundingBox())!;
+    const sheetBox = (await zoomed.boundingBox())!;
+    if (isMobile(page)) {
+      // Hoja pegada arriba a la izquierda del área y el área ajustada al alto de la hoja (+ barra de desplazamiento).
+      expect(Math.abs(sheetBox.y - areaBox.y)).toBeLessThanOrEqual(2);
+      expect(Math.abs(sheetBox.x - areaBox.x)).toBeLessThanOrEqual(2);
+      expect(areaBox.height - sheetBox.height).toBeLessThanOrEqual(24);
+      // El diálogo va arriba y toma el alto de su contenido (no toda la pantalla).
+      expect(dialogBox.y).toBeLessThanOrEqual(20);
+      expect(dialogBox.y + dialogBox.height).toBeLessThan(viewport.height - 40);
+    } else {
+      // D-22 sin cambios: diálogo casi a pantalla completa y la hoja centrada en el área.
+      expect(dialogBox.height).toBeGreaterThan(viewport.height - 40);
+      const left = sheetBox.x - areaBox.x;
+      const right = areaBox.x + areaBox.width - (sheetBox.x + sheetBox.width);
+      expect(Math.abs(left - right)).toBeLessThanOrEqual(3);
+    }
+    await noOverflow(page);
+  });
+
+  test('HU-13-CA12 en celular horizontal la hoja ampliada entra con desplazamiento propio y «Cerrar» visible', async ({ page }) => {
+    await page.setViewportSize({ width: 667, height: 375 });
+    await seedCompleted(page);
+    await page.goto(CERT_PATH);
+    await zoomButton(page).click();
+    const dialog = page.getByRole('dialog', { name: F.vistaPrevia.ampliadaEtiqueta });
+    const close = dialog.getByRole('button', { name: F.vistaPrevia.cerrar, exact: true });
+    await expect(close).toBeInViewport({ ratio: 1 });
+    const dialogBox = (await dialog.boundingBox())!;
+    expect(dialogBox.y + dialogBox.height).toBeLessThanOrEqual(375);
+    expect(Math.round((await page.getByTestId('certificate-preview-zoomed').boundingBox())!.width)).toBe(640);
     await noOverflow(page);
   });
 

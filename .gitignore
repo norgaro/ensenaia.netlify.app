@@ -8,3 +8,8 @@ test-results/
 .claude/settings.local.json
 .claude/worktrees/
 ~$*
+
+# Registro del lanzador de Windows (HU-19)
+.launcher/
+
+compartir/

@@ -65,6 +65,12 @@ svg {
   outline-offset: var(--foco-separacion);
 }
 
+/* El título de pantalla recibe el foco por programa al cargar o cambiar de pantalla (ux.md §19.3):
+   no es un control, no se le dibuja anillo. Los controles conservan su foco visible. */
+h1[tabindex='-1']:focus {
+  outline: none;
+}
+
 /* Texto solo para lectores de pantalla. */
 .visually-hidden {
   position: absolute;
@@ -76,6 +82,14 @@ svg {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* En celular la barra de navegación inferior es fija: al tabular, el elemento enfocado no debe
+   quedar tapado por ella (ux.md §18, A-2). */
+@media (max-width: 767.98px) {
+  html {
+    scroll-padding-bottom: calc(var(--nav-inferior-alto) + var(--esp-4));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

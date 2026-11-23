@@ -1,6 +1,6 @@
 # UX/UI — EnseñaIA (MVP, HU-01 a HU-13)
 
-> **Versión 1.2** · 2026-11-23 · Autora: UX/UI · Estado: v1 **APROBADA por el PO el 2026-11-19** (decisión 4 → D-10); cambios de v1.1 y v1.2 en §14, pendientes de aprobación del PO
+> **Versión 1.4** · 2026-11-23 · Autora: UX/UI · Estado: v1 **APROBADA por el PO el 2026-11-19** (decisión 4 → D-10); cambios de v1.1 a v1.4 en §14 a §17 y §18 a §20 (Sprint 5), pendientes de aprobación del PO
 > Producto: web responsive, **celular primero (375 px)** y escritorio. Público: adultos, incluidas personas mayores, sin conocimientos técnicos.
 > Detalle completo: **Sprint 1** (HU-01, HU-02, HU-03, §5). Sprints 2 a 5: diseño de referencia, se afina en cada sprint (§6 a §10).
 > **Todos los textos entre «comillas» son EJEMPLOS** para ilustrar el diseño. Los textos finales los redacta el Contenidista y salen de `content/`.
@@ -984,3 +984,160 @@ Aparece en dos lugares: P7 (al completar) y en el encabezado del Nivel 1 complet
 - **§9.1.2:** doble clic sobre la vista previa abre la vista ampliada en cualquier ancho (cursor `zoom-in`); en la ampliada la hoja se ve completa al mayor tamaño que entra en la ventana, sin desplazamiento (en celular, mínimo 640 px con desplazamiento, D-21 b; cursor `zoom-out`); doble clic sobre la hoja, «Cerrar» o Esc la cierran y el foco vuelve a «Ver más grande». El botón «Ver más grande» se muestra también en escritorio (≥ 1024 px).
 - **§9.1 (boceto) y §9.1.3:** se ajustan la nota del botón y la mención al doble clic como atajo de mouse.
 - **§9.1.2 y §9.1.3:** corrección: la hoja se dibuja en **SVG** (coordenadas en mm), no con HTML ni medidas `cqw`.
+
+## 17. Cambios de la versión 1.4 (2026-11-23, Sprint 5, D-23)
+
+- **§18:** revisión de accesibilidad y celular (HU-13) con lista de problemas para Dev Web.
+- **§19:** vista ampliada del certificado sin textos visibles y «Cerrar» abajo a la derecha (OBS-S4-06); hoja sin blanco de más en celular (OBS-S4-05); foco al `<h1>` también al entrar por dirección (OBS-S4-03). **Reemplaza** lo de §9.1.2 sobre el encabezado de la vista ampliada, y lo de §4.1 y de `useFocusOnRouteChange` sobre «no mover el foco en la primera carga».
+- **§20:** avisos del lanzador sin consola (HU-19): ventana «Preparando», avisos de error, menú del ícono junto al reloj e ícono.
+
+---
+
+## 18. Revisión de accesibilidad y celular (HU-13) — Sprint 5
+
+**Cómo se hizo:** lectura del código de `src/` (CSS Modules, componentes, hooks) y de las capturas de los Sprints 1 a 4 (375 y 1280 px). **No se ejecutó la app ni axe**: lo que sigue se deduce del código y las capturas; el Tester lo confirma con axe, zoom 200 % y teclado. Valores revisados: texto ≥ 16 px (todos los `font-size` usan `--texto-chico` 16 px o más: **sin hallazgos**), contraste (los pares de §3.1 se respetan, sin colores sueltos: **sin hallazgos**), áreas táctiles, foco visible global (`:focus-visible` en `global.css`, sin `outline: none`: **sin hallazgos**).
+
+### 18.1 Resultado por pantalla
+
+| Pantalla | Resultado |
+|---|---|
+| P1 Bienvenida | Sin problemas encontrados (tarjetas ≥ 96 px, texto ≥ 16 px, 375 px sin desplazamiento). Solo aplica A-1 y A-2. |
+| P2 Introducción | Sin problemas encontrados (botones 52 px, índice de 44 px, solo desde 1024 px). Aplica A-1 y A-2. |
+| P3 Catálogo | Sin problemas encontrados (tarjeta entera = enlace; insignias 16 px; «Reiniciar» 52 px). Aplica A-1 y A-2. |
+| P4 Laboratorio | **Problema A-3** (video diminuto con poca altura o zoom). Aplica A-1 y A-2. |
+| P5 Examen | Sin problemas encontrados (opciones ≥ 56 px, toda la tarjeta clicable, foco con `:has`, «Salir» 44 px). Aplica A-1. |
+| P6 Resultado | Sin problemas encontrados (texto ≥ 16 px, ícono + texto). Aplica A-1. |
+| P7 Certificado | **Problema A-4** (vista ampliada en celular; ver §19). Formulario sin problemas (campos 44 px+, etiqueta visible, error con ícono). |
+| P8 / P9 | Sin problemas encontrados. Aplica A-1. |
+| Diálogos D1, D2 | **Problema A-5** (leve). |
+| Marco (cabecera, navegación, pie) | **Problema A-2** (foco oculto bajo la barra inferior). |
+
+### 18.2 Lista de problemas para Dev Web (en orden de prioridad)
+
+| Id | Pantalla | Qué pasa | Qué debería pasar | Archivo probable | Prioridad |
+|---|---|---|---|---|---|
+| A-1 | Todas (entrada por dirección o recarga) | El foco no va al `<h1>` en la primera carga: `useFocusOnRouteChange` lo evita a propósito (entrada con clave `default`). | OBS-S4-03: también en la primera carga el foco va al `<h1>` (§19.3). | `src/hooks/useFocusOnRouteChange.ts` (+ su test) | Media |
+| A-2 | Todas, en celular (< 768 px) | La barra inferior es fija (64 px). Al tabular, el navegador puede dejar el botón o enlace enfocado **tapado por la barra** (sobre todo con zoom 200 %, donde queda poca altura). | Ningún elemento enfocado queda tapado: `html { scroll-padding-bottom: calc(var(--nav-inferior-alto) + var(--esp-4)); }` solo en < 768 px. | `src/styles/global.css` | Media |
+| A-3 | P4 Laboratorio | El marco del video usa `width: min(100%, calc(75svh * 9 / 16))`; en ≥ 768 px, `calc((100svh - 180px) * 9 / 16)`. Con ventana baja o zoom 125–150 % en escritorio (ej. 480 px CSS de alto) el video queda de ≈ 170 px de ancho: los controles de YouTube se vuelven inusables. | Ancho mínimo de **240 px** (la página se desplaza en vertical si no entra): `width: min(100%, max(240px, calc(75svh * 9 / 16)))` y la misma idea con `max(240px, …)` en ≥ 768 px. | `src/features/video/VideoPlayer.module.css` | Alta |
+| A-4 | P7, vista ampliada, celular | Blanco de más arriba y abajo de la hoja; encabezado visible (OBS-S4-05/06). | Ver §19.1 y §19.2. | `CertificatePage.module.css`, `CertificateZoomDialog.tsx` | Alta (pedido del PO) |
+| A-5 | Diálogos (D1, D2, vista ampliada) | Con el diálogo abierto, la página de atrás se puede desplazar con la rueda o el dedo; en celular el fondo se «mueve» detrás. | Mientras hay un diálogo abierto, `document.body` sin desplazamiento (`overflow: hidden`), y se restaura al cerrar. | `src/hooks/useModalFocus.ts` | Baja |
+
+**Notas para el Tester (verificar, no son hallazgos confirmados):** (a) 320 px sin desplazamiento horizontal en las 9 pantallas; (b) con zoom 200 % en 1280 px (≈ 640 px CSS) el diseño es el de celular, la barra inferior no tapa el contenido final (el `padding-bottom` de `AppLayout` ya lo prevé); (c) tabulación completa de cada pantalla en el orden visual, y `Esc` en los 3 diálogos; (d) NVDA anuncia el `<h1>` al cargar y al navegar; (e) en P7, con el nombre largo, la hoja no corta texto.
+
+**Aceptado sin cambio (no es un problema):** texto interno de la hoja de vista previa chico en celular (D-21 b; se compensa con «Ver más grande» y el formulario); botón «Cerrar» de 52 px.
+
+---
+
+## 19. Vista ampliada del certificado y foco inicial — Sprint 5
+
+### 19.1 OBS-S4-06 — Vista ampliada sin textos de arriba y «Cerrar» abajo a la derecha
+
+**Cambios (reemplazan el encabezado de §9.1.2):**
+- **No se ven** el título «Vista ampliada del certificado» ni el texto «Se va a incluir…». Siguen en el DOM **solo para lectores de pantalla** (D-20): el título como `<h2 class="visually-hidden">` enlazado con `aria-labelledby`, y el texto con `class="visually-hidden"` enlazado con `aria-describedby`. No se quitan del marcado: sin ellos el diálogo quedaría sin nombre.
+- Orden y diseño del diálogo: **1.** zona de la hoja (ocupa todo el espacio disponible), **2.** pie con el botón **«Cerrar»** alineado **a la derecha** (secundario, 52 px de alto, ancho automático, mínimo 120 px). El diálogo ya no tiene fila de encabezado.
+- Foco inicial: en «Cerrar» (opción segura; se mantiene). Orden de Tab: zona desplazable (si existe desplazamiento) → «Cerrar». `Esc` y doble clic sobre la hoja siguen cerrando.
+
+```
+Escritorio (≥ 768 px)                      Celular (375 px)
+┌──────────────────────────────────┐       ┌─────────────────────────┐
+│ ┌──────────────────────────────┐ │       │ ┌─────────────────────┐ │
+│ │      hoja completa,          │ │       │ │hoja 640 px, arriba  │ │ ← desplaza de costado
+│ │      centrada                │ │       │ │a la izquierda…      │ │
+│ │                              │ │       │ └─────────────────────┘ │ ← sin blanco debajo
+│ └──────────────────────────────┘ │       │              [ Cerrar ] │
+│                      [ Cerrar ]  │       └─────────────────────────┘
+└──────────────────────────────────┘
+```
+
+Esquema CSS sugerido: `.zoomDialog { grid-template-rows: minmax(0, 1fr) auto; }`, `.zoomFooter { display: flex; justify-content: flex-end; }`.
+
+### 19.2 OBS-S4-05 — Celular: hoja alineada arriba, sin blanco de más
+
+**Causa (vista en la captura `sprint-04/capturas/certificado-ver-mas-grande-375.png`):** el diálogo tiene el alto de toda la pantalla (`100dvh`) y la hoja se centra con `margin: auto`, por eso queda muy lejos del borde superior.
+
+**Diseño (solo < 768 px):**
+- El diálogo toma el **alto de su contenido** (hoja + «Cerrar»), con `max-height: calc(100dvh - 32px)`; ya no tiene alto fijo, y va **arriba** de la pantalla (`.zoomBackdrop { align-items: start }` en celular).
+- La hoja mide 640 px de ancho (alto ≈ 452 px), **pegada arriba a la izquierda** del área desplazable (`margin: 0`), sin centrar. En esa área ya no se usa `container-type: size` (con alto automático colapsaría): se usa `width: 640px`.
+- En celular horizontal (alto ≈ 375 px) el área se desplaza en vertical y horizontal; «Cerrar» queda visible abajo.
+- En ≥ 768 px no cambia: hoja completa al mayor tamaño, centrada (D-22).
+
+### 19.3 OBS-S4-03 — Foco al título al entrar por dirección
+
+- Al cargar cualquier pantalla (por dirección escrita, favorito o recarga), el foco va al `<h1>` (con `preventScroll`), igual que al navegar dentro de la app. Se quita la excepción de la primera carga de §4.1.
+- Efecto aceptado: el primer `Tab` ya no llega a «Saltar al contenido» sino al primer control **después del título**; con `Mayús + Tab` se llega a «Saltar al contenido» y a la navegación. Es el mismo comportamiento que al navegar.
+- El `<h1>` no es un control: no se le dibuja anillo de foco (`h1:focus { outline: none; }`, solo `h1[tabindex="-1"]`); los controles siguen con anillo visible. Lo anuncia el lector de pantalla.
+- En el examen el foco ya va al enunciado (`QuestionView`): sin cambio.
+
+---
+
+## 20. Avisos del lanzador sin consola (HU-19) — Sprint 5
+
+Estas piezas son de **Windows** (no de la app web): las muestra un script de PowerShell con ventanas y avisos nativos de Windows. Reglas comunes: español, frases cortas, sin términos técnicos ni códigos en pantalla (el detalle técnico va a un archivo de registro, no al aviso), tamaño de letra del sistema (Segoe UI 12 pt como mínimo), todo operable con teclado, y nada que desaparezca solo salvo el globo informativo del ícono. **Los textos son propuesta; los ajusta la Contenidista.**
+
+### 20.1 Ventana «Preparando EnseñaIA…»
+
+Solo se muestra cuando hay trabajo largo (**primera instalación** o actualización de componentes). En un arranque normal no hay ventana: el navegador se abre en pocos segundos.
+
+```
+┌──────────────────────────────────────────┐
+│ EnseñaIA                                 │  ← título de la ventana (sin botón de cerrar)
+├──────────────────────────────────────────┤
+│  ✦  Preparando EnseñaIA…                 │  ← 14 pt, negrita
+│                                          │
+│  La primera vez puede tardar unos        │  ← 12 pt
+│  minutos. No hace falta que hagas nada.  │
+│                                          │
+│  [▓▓▓▓▓░░░░░░░░░]  (barra que se mueve)  │  ← barra continua, sin porcentaje
+└──────────────────────────────────────────┘
+```
+
+- Tamaño ≈ 440 × 190 px, centrada, siempre al frente, sin botones (no se puede cancelar a mitad: evita dejar la instalación a medias). Se cierra sola al abrir el navegador.
+- Fondo blanco, texto `#1F2937` (14,7:1); ícono ✦ azul `#1D4ED8`.
+- Para lectores de pantalla: la ventana lleva nombre «EnseñaIA» y el texto como descripción.
+- Si pasan más de 10 minutos: mismo aviso, con una línea más: «Está tardando más de lo normal. Si ya pasó mucho tiempo, cerrá y probá de nuevo.» (propuesta; con la opción «Cerrar»).
+- Textos: `preparando.titulo` «Preparando EnseñaIA…», `preparando.detalle` «La primera vez puede tardar unos minutos. No hace falta que hagas nada.».
+
+### 20.2 Avisos de error
+
+Ventana de mensaje de Windows, con título «EnseñaIA», ícono de error o de pregunta, un solo párrafo corto y qué hacer. Botón por defecto = el seguro («Aceptar» o «No»). Enter y Esc funcionan.
+
+| Caso | Tipo | Texto propuesto | Botones |
+|---|---|---|---|
+| **Falta Node.js** | Pregunta | «Falta instalar un programa gratuito (Node.js) para abrir EnseñaIA. Se instala una sola vez. ¿Querés abrir la página de descarga? Cuando termines de instalarlo, hacé doble clic de nuevo en el ícono de EnseñaIA.» | «Sí» (abre la página) · «No» |
+| **Sin internet en la primera instalación** | Error | «La primera vez, EnseñaIA necesita internet para prepararse. Conectate a internet y hacé doble clic de nuevo en el ícono de EnseñaIA.» | «Aceptar» |
+| **Error al preparar** | Error | «No pudimos preparar EnseñaIA. Cerrá este aviso y probá de nuevo. Si sigue pasando, abrí «iniciar_app.bat»: muestra más detalles que le servirán a quien te ayude.» | «Aceptar» |
+| **No se pudo abrir (lugar ocupado por otro programa)** — propuesta adicional | Error | «EnseñaIA no pudo abrirse porque otro programa está usando su lugar. Reiniciá la computadora o pedí ayuda.» | «Aceptar» |
+
+Notas: el detalle técnico (qué falló) se guarda en un archivo de registro y no se muestra. Si la app **ya estaba abierta**, no hay aviso de error: solo se abre el navegador (HU-19).
+
+### 20.3 Ícono junto al reloj (área de notificación)
+
+- **Ícono:** el logo ✦ (§20.4), con la pista (tooltip) «EnseñaIA».
+- **Menú** (clic derecho o clic izquierdo), en este orden:
+
+```
+┌────────────────────┐
+│ Abrir EnseñaIA     │  ← en negrita (acción principal); doble clic al ícono hace lo mismo
+├────────────────────┤
+│ Cerrar EnseñaIA    │
+└────────────────────┘
+```
+
+- **«Abrir EnseñaIA»:** abre la app en el navegador (si ya hay una pestaña, abre otra).
+- **«Cerrar EnseñaIA»:** detiene la app y quita el ícono. Sin pregunta de confirmación (no se pierde nada: el avance está guardado en el navegador). Muestra un globo breve: «EnseñaIA se cerró. Para usarla de nuevo, hacé doble clic en el ícono del escritorio.» (Si había una pestaña abierta, deja de funcionar: el globo ayuda a entenderlo.)
+- **Al abrirse la app:** globo único «EnseñaIA está lista. Podés cerrarla desde el ícono junto al reloj.» (que enseña dónde está; no se repite en cada «Abrir»).
+- Windows puede esconder el ícono dentro de la flecha «^» de la barra de tareas: el manual de uso (Contenidista) debe explicarlo con una captura.
+
+### 20.4 Ícono del acceso directo y del ícono junto al reloj
+
+- **Imagen:** el logo de D-17: símbolo ✦ de cuatro puntas, **blanco**, sobre un **cuadrado de esquinas redondeadas azul `#1D4ED8`** (el mismo trazo vectorial de `src/features/certificate/logoShape.ts`; relación 1:1). Sin texto dentro del ícono (no se lee en 16 px).
+- **Archivo `.ico` con tamaños 16, 24, 32, 48, 64 y 256 px.** En 16 y 24 px el ✦ se simplifica y engorda un poco para que se vea nítido; el cuadrado ocupa casi todo el lienzo (margen de 1 px en 16 px).
+- Contraste: blanco sobre azul 6,7:1; se ve bien sobre fondos de escritorio claros y oscuros y sobre la barra de tareas oscura (el azul se distingue del negro).
+- **Nombre del acceso directo:** «EnseñaIA» (sin «.bat» ni «.lnk» visibles).
+- Dónde queda: archivo `.ico` en el repositorio, por ejemplo `public/` o `scripts/` (lo define DevOps/Arquitecta); lo genera quien tenga la herramienta: UX/UI entrega la especificación, **no el archivo** (no escribe código ni binarios).
+
+### 20.5 Para decidir (PO)
+
+1. **Cerrar sin confirmar** (propuesta) o con pregunta «¿Cerrar EnseñaIA?» Recomendación UX: sin pregunta + globo informativo.
+2. **Globo «EnseñaIA está lista…» la primera vez**: sí (recomendado, enseña dónde está el ícono).
+3. **Dirección fija de la app (puerto):** el avance se guarda **por dirección** en el navegador. Si el lanzador cambiara de puerto entre usos, la persona **perdería su avance y su certificado**. Debe usarse siempre el mismo puerto (hoy el de `iniciar_app.bat`) y avisar «lugar ocupado» (§20.2) si no está libre. **Para DevOps/Director, no solo para el PO.**

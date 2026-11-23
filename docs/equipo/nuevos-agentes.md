@@ -13,8 +13,8 @@
 Los agentes de Claude Code se cargan desde la carpeta `.claude/agents/` **del proyecto abierto** (o de `%USERPROFILE%\.claude\agents\` para todos los proyectos). Copiamos el equipo a este proyecto:
 
 ```powershell
-Copy-Item -Recurse "C:\Users\norbe\proyectos\equipo_proyectos\.claude" "C:\Users\norbe\proyectos\Proyecto_AppWeb_enseñaIA\.claude"
-Remove-Item -Recurse -Force "C:\Users\norbe\proyectos\Proyecto_AppWeb_enseñaIA\.claude\worktrees"
+Copy-Item -Recurse "C:\Users\norbe\proyectos\equipo_proyectos\.claude" "C:\Users\norbe\proyectos\Proyecto_AppWeb_ensenaIA\.claude"
+Remove-Item -Recurse -Force "C:\Users\norbe\proyectos\Proyecto_AppWeb_ensenaIA\.claude\worktrees"
 ```
 
 ### Paso 2 — Crear `dev-web`

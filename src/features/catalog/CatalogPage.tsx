@@ -1,5 +1,6 @@
 // P3 — Catálogo de laboratorios (`/laboratorios`) — HU-04, HU-06 (docs/ux.md §6.1).
-import { useLocation } from 'react-router';
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router';
 import { Alert } from '@/components/Alert.tsx';
 import { BackLink } from '@/components/BackLink.tsx';
 import { ContentErrorPage } from '@/components/ContentErrorPage.tsx';
@@ -36,8 +37,7 @@ interface CatalogProps {
 function Catalog({ levels, labs }: CatalogProps) {
   const { comun, laboratorios, nivel } = useInterface();
   const { progress } = useProgressState();
-  // Se llegó desde el certificado de un nivel sin completar (HU-10-CA5).
-  const notCompletedLevel = levelNotCompletedFrom(useLocation().state);
+  const notCompletedLevel = useLevelNotCompletedNotice();
   useDocumentTitle(comun.tituloPagina.laboratorios);
 
   return (
@@ -64,4 +64,23 @@ function Catalog({ levels, labs }: CatalogProps) {
       <ResetProgress />
     </div>
   );
+}
+
+/**
+ * Nivel del aviso «Todavía no completaste el Nivel N», si se llegó desde el certificado de un nivel
+ * sin completar (HU-10-CA5). Se lee una sola vez y se borra del historial: al recargar (F5) o al
+ * volver a esta entrada el aviso ya no aparece (HU-13-CA10, D-24 a).
+ */
+function useLevelNotCompletedNotice(): number | null {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [level] = useState(() => levelNotCompletedFrom(location.state));
+  const hasNoticeInHistory = levelNotCompletedFrom(location.state) !== null;
+  const { pathname, search, hash } = location;
+
+  useEffect(() => {
+    if (hasNoticeInHistory) void navigate({ pathname, search, hash }, { replace: true, state: null });
+  }, [hasNoticeInHistory, navigate, pathname, search, hash]);
+
+  return level;
 }

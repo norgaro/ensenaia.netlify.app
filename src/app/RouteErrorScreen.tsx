@@ -1,10 +1,11 @@
 // P9 — Error inesperado (errorElement de React Router). Sin detalles técnicos visibles (HU-03-CA6).
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useRouteError } from 'react-router';
 import { Button } from '@/components/Button.tsx';
 import { MessageScreen } from '@/components/MessageScreen.tsx';
 import { useInterface } from '@/content/ContentProvider.tsx';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle.ts';
+import { useFocusOnRouteChange } from '@/hooks/useFocusOnRouteChange.ts';
 import { reloadPage } from '@/lib/reloadPage.ts';
 import buttonStyles from '@/components/Button.module.css';
 import styles from './RouteErrorScreen.module.css';
@@ -18,6 +19,9 @@ export function RouteErrorScreen({ standalone = false }: RouteErrorScreenProps) 
   const error = useRouteError();
   const { comun, errorInesperado } = useInterface();
   useDocumentTitle(comun.tituloPagina.error);
+  // Sola (sin el marco común), la pantalla lleva el foco a su <h1> igual que las demás (HU-13-CA8).
+  const standaloneMainRef = useRef<HTMLElement>(null);
+  useFocusOnRouteChange(standaloneMainRef);
 
   useEffect(() => {
     // El detalle queda solo en la consola, para el equipo.
@@ -45,7 +49,7 @@ export function RouteErrorScreen({ standalone = false }: RouteErrorScreenProps) 
 
   if (!standalone) return screen;
   return (
-    <main id="contenido" className={styles.standalone}>
+    <main id="contenido" ref={standaloneMainRef} className={styles.standalone}>
       {screen}
     </main>
   );
